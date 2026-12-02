@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+.env
+# Private league files: never shared
+2026 Fantasy Golf Examples/
+Tips for Building*
+league/*
+!league/example.json
+imports/*
+!imports/.gitkeep
+backups/
+~$*

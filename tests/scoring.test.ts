@@ -1,0 +1,105 @@
+import { PGlite } from '@electric-sql/pglite';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { contest, entry, names, pool } from './fake.ts';
+
+async function league(n = 31) {
+  const db = new PGlite();
+  await db.exec('create role anon; create role authenticated; create role service_role bypassrls;');
+  for (const f of readdirSync('supabase/migrations').sort()) await db.exec(readFileSync('supabase/migrations/' + f, 'utf8'));
+  await db.exec('set role service_role');
+  await db.query('select setup_season($1)', [{ year: 2030, name: 'Test', members: names(n) }]);
+  return {
+    db,
+    q: async (s: string, p: any[] = []) => (await db.query(s, p)).rows as any[],
+    imp: async (c: any) => ((await db.query('select import_contest($1) r', [c])).rows as any[])[0].r,
+    res: async () => Object.fromEntries(((await db.query('select * from event_results')).rows as any[]).map(r => [r.member, r])) as any,
+  };
+}
+const chart = async (l: any, name: string) => (await l.q('select points from point_chart_rows r join point_charts c on c.id=r.chart_id where c.name=$1 order by finish', [name])).map((r: any) => +r.points);
+
+test('charts for 31 and 25 members', async () => {
+  const a = await league(31), b = await league(25);
+  const r = await chart(a, 'Regular'), m = await chart(a, 'Major'), s = await chart(b, 'Regular');
+  assert.deepEqual(r.slice(0, 6), [34, 32, 30, 28, 27, 26]); assert.equal(r[30], 1);
+  assert.deepEqual(m.slice(0, 7), [36, 34, 32, 29, 28, 26, 25]); assert.equal(m[30], 1);
+  assert.equal(s[0], 28); assert.equal(s[24], 1);
+});
+
+test('ties of 2, ties of 3, ties for last, and no lineup', async () => {
+  const l = await league(7); // chart: 10 8 6 4 3 2 1
+  await l.imp(contest([entry('team1', 100), entry('team2', 100), entry('team3', 90), entry('team4', 90), entry('team5', 90), entry('team6', 10)]));
+  let r = await l.res();
+  assert.equal(+r.team1.total, 9); assert.equal(+r.team2.total, 9);
+  assert.equal(+r.team4.total, 4.33); assert.equal(+r.team4.finish, 3);
+  assert.equal(+r.team6.total, 2); assert.equal(r.team7.missed, true); assert.equal(+r.team7.total, 0);
+  const k = await league(7);
+  await k.imp(contest([entry('team1', 100), entry('team2', 5), entry('team3', 5)]));
+  r = await k.res(); assert.equal(+r.team2.total, 7); assert.equal(+r.team3.total, 7);
+});
+
+test('a withdrawal pays every team with that golfer and re-ranks', async () => {
+  const l = await league(5);
+  const other = [...pool.slice(6, 12)];
+  await l.imp(contest([entry('team1', 100, other), entry('team2', 95), entry('team3', 90)]));
+  await l.q("insert into withdrawals (event_golfer_id, points) select id, 12.5 from event_golfers where golfer_name='Golfer A'");
+  const r = await l.res();
+  assert.equal(+r.team2.finish, 1); assert.equal(+r.team2.adjusted_score, 107.5);
+  assert.equal(+r.team3.finish, 2); assert.equal(+r.team1.finish, 3); assert.equal(+r.team1.wd_points, 0);
+});
+
+test('winner, cut, no-cut, and extra bonuses; old weeks keep old amounts', async () => {
+  const l = await league(5);
+  await l.imp(contest([entry('team1', 100), entry('team2', 90, pool.slice(6, 12))]));
+  await l.q("update events set winner_golfer_id=(select id from golfers where name='Golfer A')");
+  await l.q('update entries set all_made_cut=true');
+  await l.q("insert into bonus_awards (entry_id, points) select id, -2 from entries where username='team2'");
+  await l.q("update bonus_rules set points=50");
+  let r = await l.res();
+  assert.equal(+r.team1.total, 8 + 3 + 3); assert.equal(+r.team2.total, 6 + 3 - 2);
+  await l.q('update events set has_cut=false');
+  r = await l.res(); assert.equal(+r.team1.total, 11);
+});
+
+test('drafts stay out of standings; any date order works', async () => {
+  const l = await league(3);
+  await l.imp(contest([entry('team1', 9)], { name: 'Late', start_date: '2030-05-01', end_date: '2030-05-04' }));
+  await l.imp(contest([entry('team2', 9)], { name: 'Early', start_date: '2030-01-01', end_date: '2030-01-04' }));
+  assert.equal(+(await l.q("select sum(points) p from season_standings"))[0].p, 0);
+  assert.deepEqual((await l.q('select name, week from schedule order by week')).map(e => e.name), ['Early', 'Late']);
+  await l.q("update events set status='final' where name='Late'");
+  const s = await l.q('select * from season_standings order by rank, member');
+  assert.equal(s[0].member, 'team1'); assert.equal(+s[0].points, 6); assert.equal(+s[1].missed, 1);
+  assert.equal((await l.q('select * from segment_standings')).length, 3);
+});
+
+test('imports are safe to repeat and all-or-nothing', async () => {
+  const l = await league(3);
+  const c = contest([entry('team1', 9), entry('team2', 8)]);
+  await l.imp(c); assert.match((await l.imp(c)).result, /already/);
+  assert.equal(+(await l.q('select count(*) n from lineup_golfers'))[0].n, 12);
+  await assert.rejects(l.imp({ ...c, file_hash: 'b' }), /different file/);
+  await assert.rejects(l.imp(contest([entry('team1', 9), entry('stranger', 8)], { name: 'Bad' })), /Unknown username/);
+  assert.equal(+(await l.q("select count(*) n from events where name='Bad'"))[0].n, 0);
+  await l.q("update entries set all_made_cut=true where username='team1'");
+  await l.imp({ ...contest([entry('team1', 10)]), replace: true });
+  const e = await l.q('select * from entries'); assert.equal(e.length, 1); assert.equal(e[0].all_made_cut, true); assert.equal(+e[0].dk_score, 10);
+  await l.q("update events set status='final'");
+  await assert.rejects(l.imp({ ...contest([entry('team1', 11)]), replace: true }), /already published/);
+});
+
+test('the public sees final results only and cannot write', async () => {
+  const l = await league(3);
+  await l.imp(contest([entry('team1', 9)], { name: 'Draft' }));
+  await l.imp(contest([entry('team2', 9)], { name: 'Final' }));
+  await l.q("update events set status='final' where name='Final'");
+  for (const role of ['anon', 'authenticated']) {
+    await l.db.exec('reset role; set role ' + role);
+    for (const t of ['events', 'entries']) assert.equal((await l.q(`select * from ${t}`)).length, 1);
+    assert.equal((await l.q('select * from lineups')).length, 6);
+    assert.equal((await l.q('select * from event_results')).length, 3);
+    for (const bad of ['select * from imports', 'update events set counts=false', 'delete from entries', "insert into golfers(name) values ('x')", "select setup_season('{}')", "select import_contest('{}')"])
+      await assert.rejects(l.q(bad), /permission denied/, bad);
+  }
+});

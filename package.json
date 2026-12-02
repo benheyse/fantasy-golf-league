@@ -1,0 +1,22 @@
+{
+  "name": "fantasy-golf-league",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "league": "node --env-file=.env scripts/league.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "csv-parse": "^7.0.3",
+    "read-excel-file": "^9.3.20"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
