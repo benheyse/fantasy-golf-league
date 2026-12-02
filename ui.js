@@ -1,0 +1,47 @@
+// Small building blocks shared by the pages.
+export function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key in node) node[key] = value;
+    else node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+export const num = (value) =>
+  value === null ? '–' : Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+export function date(start, end) {
+  const format = (d) => new Date(`${d}T00:00:00Z`)
+    .toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  return start === end ? format(start) : `${format(start)} – ${format(end)}`;
+}
+
+// Adds the "T" to tied ranks.
+export function tiedRanks(rows) {
+  const count = {};
+  for (const row of rows) count[row.rank] = (count[row.rank] ?? 0) + 1;
+  return (row) => (count[row.rank] > 1 ? `T${row.rank}` : `${row.rank}`);
+}
+
+// columns: { label, get: row => text, type: 'text' | 'number' | 'total' }
+export function table(caption, columns, rows, rowClass = () => '') {
+  if (!rows.length) return el('p', { className: 'message' }, 'No results yet.');
+  const kind = (column) => column.type ?? 'number';
+  return el('div', { className: 'table-wrap' }, el('table', {},
+    el('caption', {}, caption),
+    el('thead', {}, el('tr', {}, ...columns.map((c) =>
+      el('th', { scope: 'col', className: kind(c) }, c.label)))),
+    el('tbody', {}, ...rows.map((row) =>
+      el('tr', { className: rowClass(row) }, ...columns.map((c) =>
+        el('td', { className: kind(c) }, c.get(row)))))),
+  ));
+}
+
+export function picker(label, options, selected, onPick) {
+  const select = el('select', {}, ...options.map(([value, text]) => el('option', { value }, text)));
+  select.value = selected;
+  select.addEventListener('change', () => onPick(select.value));
+  return el('label', { className: 'picker' }, label, select);
+}
