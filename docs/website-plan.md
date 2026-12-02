@@ -1,6 +1,6 @@
 # Website plan
 
-**Status: not designed or built. Talk with the owner first. Do not build until they say so.**
+**Status: first version is in `site/`. Public link: https://benheyse.github.io/fantasy-golf-league/2026/. GitHub shows the `gh-pages` branch, which holds a copy of `site/`. To update it: commit, then `git subtree push --prefix site origin gh-pages`.**
 
 ## Decided
 - One website, one set of code, one link per season (`/2026`, `/2027`). The home page goes to the current season. A "Past Seasons" menu links them. Each season may have its own colors and logo later.
@@ -11,18 +11,21 @@
 - Works for any league: names, colors, and links go in a config file.
 - Season 2026 has real data. 2027 is not set up yet.
 
-## Suggested first version (not agreed yet)
-1. Standings: rank, team, points, wins, missed weeks
-2. Events: each team's finish, points, and bonuses
-3. Lineups: pick a team to see its six golfers
-Phones first. No prize money, beer tracker, charts, or themes yet.
+## First version (owner's answers, 2026-12-02)
+- Goal: prove the Supabase data works for standings and week history.
+- Include: season standings, segment standings, events (week history). Published events only.
+- Leave out: lineups, stats, beer tracker, playoffs, and other extras.
+- Desktop first for the next couple of weeks. The final site must work well on phones.
+- Names: as saved in the database.
+- Host on a public GitHub link now, with a "Partial results" note.
+- Look: clean and simple. The owner would like the 2026 look, unless its design file is messy. It is, so keep it simple for now.
+- Original 2026 site: https://benheyse.github.io/2026-golf-league/
 
-## Ask the owner
-- Which three 2026 features did people use most?
-- Phone or computer? DraftKings usernames or real names? What look?
-- Can the test site be public with only a few events loaded?
-- GitHub link or own domain? Where is the original 2026 site's link?
-- Finished seasons: save results as files with the site, so pages work when the free Supabase project pauses?
+## Roadmap
+- Thorough review of the presentation layer (2026 and new site), then clean up the design.
+- Phone layout.
+- Lineups: the owner has a different goal for this and will plan it separately.
+- Finished seasons saved as files, after 2026 is fully loaded. Until then, show a clear message if data can't load.
 
 ## Data
 Use only the public (publishable) key and these views:

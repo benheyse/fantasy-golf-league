@@ -1,0 +1,65 @@
+// Draws the page frame and shows the chosen page.
+// Addresses look like: /2026/#standings, /2026/#events/12
+import config from './config.js';
+import { el } from './ui.js';
+import standings from './pages/standings.js';
+import segments from './pages/segments.js';
+import events from './pages/events.js';
+
+const pages = {
+  standings: ['Standings', standings],
+  segments: ['Segments', segments],
+  events: ['Events', events],
+};
+const year = Number(document.documentElement.dataset.season);
+const season = config.seasons[year] ?? {};
+
+document.title = `${config.leagueName} ${year}`;
+document.documentElement.style.setProperty('--main', season.colors?.main ?? '#006747');
+document.documentElement.style.setProperty('--accent', season.colors?.accent ?? '#fce300');
+
+const links = [
+  ...Object.keys(config.seasons).filter((y) => Number(y) !== year)
+    .map((y) => ({ name: `${y} season`, url: `../${y}/` })),
+  ...config.pastSeasons,
+];
+const tabs = Object.entries(pages).map(([key, [name]]) => el('a', { href: `#${key}` }, name));
+const main = el('main', { id: 'main' });
+document.body.append(
+  el('header', {}, el('div', { className: 'inner' },
+    el('h1', {}, `${config.leagueName} `, el('span', {}, `${year}`)),
+    el('nav', { 'aria-label': 'Pages' }, ...tabs,
+      el('details', {}, el('summary', {}, 'Past Seasons'),
+        el('div', { className: 'menu' }, ...links.map((l) => el('a', { href: l.url }, l.name))))))),
+);
+if (season.notice) document.body.append(el('p', { className: 'notice' }, season.notice));
+document.body.append(main);
+
+const go = (page, id) => { location.hash = `${page}/${id}`; };
+let latest = 0;
+
+async function show() {
+  document.querySelector('details').open = false;
+  const ticket = ++latest; // ignore slow answers for a page the visitor already left
+  const [asked, id] = location.hash.slice(1).split('/');
+  const key = Object.hasOwn(pages, asked) ? asked : 'standings';
+  for (const tab of tabs) {
+    if (tab.hash === `#${key}`) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  }
+  main.replaceChildren(el('p', { className: 'message', role: 'status' }, 'Loading…'));
+  let content;
+  try {
+    content = await pages[key][1]({ year, id, go });
+  } catch (error) {
+    console.error(error);
+    const retry = el('button', { type: 'button' }, 'Try again');
+    retry.addEventListener('click', show);
+    content = [el('div', { className: 'message', role: 'alert' },
+      el('p', {}, "We can't load the results right now. Please try again later."), retry)];
+  }
+  if (ticket === latest) main.replaceChildren(...content);
+}
+
+addEventListener('hashchange', show);
+show();
