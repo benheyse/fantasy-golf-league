@@ -49,6 +49,21 @@ test('a withdrawal pays every team with that golfer and re-ranks', async () => {
   assert.equal(+r.team3.finish, 2); assert.equal(+r.team1.finish, 3); assert.equal(+r.team1.wd_points, 0);
 });
 
+test('an exception removes a withdrawal credit for one team only', async () => {
+  const l = await league(5);
+  await l.imp(contest([entry('team1', 100, pool.slice(6, 12)), entry('team2', 95), entry('team3', 90)]));
+  await l.q("insert into withdrawals (event_golfer_id, points) select id, 12.5 from event_golfers where golfer_name='Golfer A'");
+  await l.q("insert into withdrawal_exceptions select w.id, e.id, 'test' from withdrawals w, entries e where e.username='team2'");
+  await l.q("update events set status='final'");
+  await l.db.exec('reset role; set role anon');
+  const r = await l.res();
+  assert.equal(+r.team2.wd_points, 0); assert.equal(+r.team2.adjusted_score, 95); assert.equal(+r.team2.finish, 3);
+  assert.equal(+r.team3.adjusted_score, 102.5); assert.equal(+r.team3.finish, 1);
+  const w = await l.q("select member, wd_points from lineups where golfer_name='Golfer A' order by member");
+  assert.equal(w[0].wd_points, null); assert.equal(+w[1].wd_points, 12.5);
+  await assert.rejects(l.q('delete from withdrawal_exceptions'), /permission denied/);
+});
+
 test('winner, cut, no-cut, and extra bonuses; old weeks keep old amounts', async () => {
   const l = await league(5);
   await l.imp(contest([entry('team1', 100), entry('team2', 90, pool.slice(6, 12))]));

@@ -12,7 +12,7 @@ for (const r of data) {
   const k = key.results.find((x: any) => x.player === r.member);
   if (!k) { bad.push({ team: r.member, what: 'team', ours: 'present', key: 'missing' }); continue; }
   const sides: [string, any, any][] = [['missed', r.missed, !!k.dns]];
-  if (!r.missed && !k.dns) sides.push(['DK', r.dk_score, k.dkIncludesWd ? k.dk - k.wd : k.dk], ['WD', r.wd_points, k.wd], ['finish points', r.finish_points, k.lp],
+  if (!r.missed && !k.dns) sides.push(['DK', r.dk_score, key.dkIncludesWd ? k.dk - k.wd : k.dk], ['WD', r.wd_points, k.wd], ['finish points', r.finish_points, k.lp],
     ['cut bonus', r.made_cut_bonus, k.ncb], ['winner bonus', r.winner_bonus, k.wb]);
   sides.push(['total', r.total, k.total]);
   for (const [what, ours, theirs] of sides) { checked++; if (typeof ours === 'boolean' ? ours !== theirs : Math.abs(Number(ours) - Number(theirs)) > 0.001) bad.push({ team: r.member, what, ours, key: theirs }); }

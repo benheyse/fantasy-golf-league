@@ -179,8 +179,9 @@ switch (cmd) {
   case 'backup': {
     const out: Record<string, unknown[]> = {};
     const keys: Record<string, string[]> = { member_usernames: ['username'], season_members: ['season_id', 'member_id'],
-      point_chart_rows: ['chart_id', 'finish'], golfer_aliases: ['alias'], lineup_golfers: ['entry_id', 'event_golfer_id'] };
-    for (const t of ['seasons','members','member_usernames','season_members','point_charts','point_chart_rows','bonus_rules','golfers','golfer_aliases','events','imports','entries','event_golfers','lineup_golfers','withdrawals','bonus_awards']) {
+      point_chart_rows: ['chart_id', 'finish'], golfer_aliases: ['alias'], lineup_golfers: ['entry_id', 'event_golfer_id'],
+      withdrawal_exceptions: ['withdrawal_id', 'entry_id'] };
+    for (const t of ['seasons','members','member_usernames','season_members','point_charts','point_chart_rows','bonus_rules','golfers','golfer_aliases','events','imports','entries','event_golfers','lineup_golfers','withdrawals','withdrawal_exceptions','bonus_awards']) {
       out[t] = [];
       for (let i = 0; ; i += 500) {
         let q = db.from(t).select('*');
