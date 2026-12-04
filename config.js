@@ -8,7 +8,7 @@ export default {
   // Each season needs a folder with the same name (copy 2026/ to add one).
   seasons: {
     2026: {
-      notice: 'Partial results: more events are still being loaded.', // '' hides it
+      notice: '', // a short message shown under the header; '' hides it
       colors: { main: '#006747', accent: '#fce300' },
     },
   },
