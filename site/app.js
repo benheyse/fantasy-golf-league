@@ -15,8 +15,7 @@ const year = Number(document.documentElement.dataset.season);
 const season = config.seasons[year] ?? {};
 
 document.title = `${config.leagueName} ${year}`;
-document.documentElement.style.setProperty('--main', season.colors?.main ?? '#006747');
-document.documentElement.style.setProperty('--accent', season.colors?.accent ?? '#fce300');
+if (season.colors?.main) document.documentElement.style.setProperty('--main', season.colors.main);
 
 const links = [
   ...Object.keys(config.seasons).filter((y) => Number(y) !== year)
@@ -26,13 +25,16 @@ const links = [
 const tabs = Object.entries(pages).map(([key, [name]]) => el('a', { href: `#${key}` }, name));
 const main = el('main', { id: 'main' });
 document.body.append(
-  el('header', {}, el('div', { className: 'inner' },
-    el('h1', {}, `${config.leagueName} `, el('span', {}, `${year}`)),
-    el('nav', { 'aria-label': 'Pages' }, ...tabs,
-      el('details', {}, el('summary', {}, 'Past Seasons'),
-        el('div', { className: 'menu' }, ...links.map((l) => el('a', { href: l.url }, l.name))))))),
+  el('header', {}, el('div', { className: 'inner bar' },
+    el('a', { className: 'brand', href: './' }, config.leagueName),
+    el('details', {}, el('summary', {}, 'Past Seasons'),
+      el('div', { className: 'menu' }, ...links.map((l) => el('a', { href: l.url }, l.name)))))),
+  el('div', { className: 'inner title' },
+    el('p', { className: 'badge' }, `${year} Season`),
+    el('h1', {}, config.leagueName),
+    el('nav', { 'aria-label': 'Pages', className: 'tabs' }, ...tabs)),
 );
-if (season.notice) document.body.append(el('p', { className: 'notice' }, season.notice));
+if (season.notice) document.body.append(el('p', { className: 'inner notice' }, season.notice));
 document.body.append(main);
 
 const go = (page, id) => { location.hash = `${page}/${id}`; };
