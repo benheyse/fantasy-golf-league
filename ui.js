@@ -26,16 +26,26 @@ export function tiedRanks(rows) {
 }
 
 // columns: { label, get: row => text, type: 'text' | 'number' | 'total' }
-export function table(caption, columns, rows, rowClass = () => '') {
+// options.rowClass: row => class name. options.onOpen: row => void makes each row
+// tappable; the 'text' column becomes a button so keyboards and screen readers can use it.
+export function table(caption, columns, rows, { rowClass = () => '', onOpen } = {}) {
   if (!rows.length) return el('p', { className: 'message' }, 'No results yet.');
   const kind = (column) => column.type ?? 'number';
+  const cell = (column, row) => {
+    const value = column.get(row);
+    if (!onOpen || kind(column) !== 'text') return value;
+    return el('button', { type: 'button', className: 'row-open', 'aria-haspopup': 'dialog' }, value);
+  };
   return el('div', { className: 'table-wrap' }, el('table', {},
     el('caption', {}, caption),
     el('thead', {}, el('tr', {}, ...columns.map((c) =>
       el('th', { scope: 'col', className: kind(c) }, c.label)))),
-    el('tbody', {}, ...rows.map((row) =>
-      el('tr', { className: rowClass(row) }, ...columns.map((c) =>
-        el('td', { className: kind(c) }, c.get(row)))))),
+    el('tbody', {}, ...rows.map((row) => {
+      const tr = el('tr', { className: [rowClass(row), onOpen ? 'tappable' : ''].join(' ').trim() },
+        ...columns.map((c) => el('td', { className: kind(c) }, cell(c, row))));
+      if (onOpen) tr.addEventListener('click', () => onOpen(row));
+      return tr;
+    })),
   ));
 }
 
