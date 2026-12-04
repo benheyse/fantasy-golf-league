@@ -68,7 +68,9 @@ export function parseContest(text: string): Contest {
       const sum = picks.reduce((t, p) => t + golfers.get(p)!.points, 0);
       if (Math.abs(sum - score) > 0.01) problems.push(`${username}: golfers add up to ${sum}, but the score says ${score}`);
     }
-    entries.push({ username, entry_id: (r[c.id] ?? '').trim(), rank: num(r[c.rank], username), score, golfers: picks });
+    // Rank is only for show, and some files leave it blank
+    const rank = (r[c.rank] ?? '').trim() === '' ? null : num(r[c.rank], username);
+    entries.push({ username, entry_id: (r[c.id] ?? '').trim(), rank, score, golfers: picks });
   }
   if (!entries.length) problems.push('No teams found');
   return { entries, golfers: [...golfers.values()], problems, noLineup };

@@ -42,3 +42,9 @@ test('withdrawal floor: 18% or 27% of the winner, rounded to 0.5, minus own poin
   assert.deepEqual(wdFloor(124, false, 0), { pct: 27, target: 33.5, credit: 33.5 });
   assert.equal(wdFloor(100, true, 40).credit, 0); // already scored more than the floor
 });
+
+test('a blank rank is allowed', () => {
+  const t = file().split('\n'); t[1] = ',' + t[1].split(',').slice(1).join(',');
+  const c = parseContest(t.join('\n'));
+  assert.equal(c.problems.length, 0); assert.equal(c.entries[0].rank, null);
+});
