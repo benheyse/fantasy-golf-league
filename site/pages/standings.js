@@ -12,6 +12,5 @@ export default async function standings({ year }) {
     { label: 'Missed', get: (r) => num(r.missed) },
     { label: 'Cut bonus', get: (r) => num(r.made_cut_bonus) },
     { label: 'Winner bonus', get: (r) => num(r.winner_bonus) },
-    { label: 'Other bonus', get: (r) => num(r.other_bonus) },
   ], rows)];
 }
