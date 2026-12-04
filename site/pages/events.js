@@ -23,6 +23,6 @@ export default async function events({ year, id, go }) {
       { label: 'Cut bonus', get: score('made_cut_bonus') },
       { label: 'Winner bonus', get: score('winner_bonus') },
       { label: 'Total', get: (r) => num(r.total), type: 'total' },
-    ], rows, (r) => (r.missed ? 'missed' : '')),
+    ], rows, { rowClass: (r) => (r.missed ? 'missed' : '') }),
   ];
 }
