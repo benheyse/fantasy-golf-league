@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { parseArgs } from 'node:util';
 import readExcel from 'read-excel-file/node';
-import { addManual, missedCutBonus, parseContest, rowsToCsv } from './lib/parse.ts';
+import { addManual, missedCutBonus, parseContest, rowsToCsv, wdFloor } from './lib/parse.ts';
 
 const HELP = `Commands (add --year and --event to all weekly ones):
   setup league/2026.json                 create a season
@@ -14,8 +14,15 @@ const HELP = `Commands (add --year and --event to all weekly ones):
                 [--manual FILE.json]       lineups for people who could not use DraftKings
   winner "Golfer" --year --event         set the tournament winner
   cut team1 team2 --year --event         set the full list of 6-of-6 teams (none = clear)
-  wd "Golfer" POINTS [--note] --year --event    add or change a withdrawal (POINTS "remove" undoes it)
+  wd "Golfer" floor [--points WINNER_PTS]       qualified withdrawal: 18% (cut) or 27% (no cut) of the winner's
+                                         DK points, rounded to 0.5, minus the golfer's own points.
+                                         --points only if nobody drafted the winner
+  wd "Golfer" unqualified                unqualified withdrawal: 0 points
+  wd "Golfer" POINTS [--note]            type a credit yourself ("remove" undoes it)
   bonus TEAM POINTS --note "why"         one-off points or penalty
+  replace TEAM "Withdrawn" "Substitute" [--note "why"]   substitute's DK points replace the withdrawn golfer's
+                                         ("remove" undoes it). Nobody drafted the substitute? add
+                                         --points SUB_PTS (and --new-golfer if never seen before)
   show | publish | unpublish             --year --event
   alias "Bad ?ame" "Real Name"           fix a golfer's spelling
   username NEW EXISTING                  add another username for a member
@@ -25,7 +32,8 @@ const { positionals, values: o } = parseArgs({
   allowPositionals: true,
   options: { year: { type: 'string' }, event: { type: 'string' }, start: { type: 'string' }, end: { type: 'string' },
     segment: { type: 'string' }, chart: { type: 'string', default: 'Regular' }, note: { type: 'string' },
-    'no-cut': { type: 'boolean' }, 'no-count': { type: 'boolean' }, replace: { type: 'boolean' }, manual: { type: 'string' } },
+    'no-cut': { type: 'boolean' }, 'no-count': { type: 'boolean' }, replace: { type: 'boolean' }, manual: { type: 'string' },
+    points: { type: 'string' }, 'new-golfer': { type: 'boolean' } },
 });
 const [cmd, ...args] = positionals;
 if (!cmd) { console.log(HELP); process.exit(0); }
@@ -141,14 +149,50 @@ switch (cmd) {
     await show(ev); break;
   }
   case 'wd': {
-    const ev = await getDraft(), name = need(args[0], 'golfer name'), pts = need(args[1], 'points');
-    const gs: any[] = await run(db.from('event_golfers').select('id').eq('event_id', ev.id).eq('golfer_name', name)) as any[];
+    const ev = await getDraft(), name = need(args[0], 'golfer name'), pts = need(args[1], 'points or floor or unqualified');
+    const gs: any[] = await run(db.from('event_golfers').select('id, dk_points').eq('event_id', ev.id).eq('golfer_name', name)) as any[];
     if (!gs[0]) fail(`Nobody drafted "${name}" this week`);
-    if (pts === 'remove') await run(db.from('withdrawals').delete().eq('event_golfer_id', gs[0].id).select());
-    else {
+    let row: any;
+    if (pts === 'remove') { await run(db.from('withdrawals').delete().eq('event_golfer_id', gs[0].id).select()); await show(ev); break; }
+    else if (pts === 'unqualified') row = { points: 0, how_calculated: 'Unqualified withdrawal: 0 points' };
+    else if (pts === 'floor') {
+      if (!ev.winner_golfer_id) fail('Set the tournament winner first.');
+      const ws: any[] = await run(db.from('event_golfers').select('dk_points').eq('event_id', ev.id).eq('golfer_id', ev.winner_golfer_id)) as any[];
+      const winPts = ws[0] ? Number(ws[0].dk_points) : o.points !== undefined ? Number(o.points) : fail("Nobody drafted the winner. Add --points with the winner's DK points.");
+      if (!Number.isFinite(winPts)) fail('--points must be a number');
+      const f = wdFloor(winPts, ev.has_cut, Number(gs[0].dk_points));
+      row = { points: f.credit, how_calculated: `${f.pct}% of winner's ${winPts} = ${f.target}, minus own ${gs[0].dk_points}` };
+      console.log('Floor: ' + row.how_calculated + ` = ${f.credit}`);
+    } else {
       if (pts.trim() === '' || !Number.isFinite(Number(pts))) fail('Points must be a number');
-      await run(db.from('withdrawals').upsert({ event_golfer_id: gs[0].id, points: Number(pts), how_calculated: 'typed in', note: o.note }, { onConflict: 'event_golfer_id' }).select());
+      row = { points: Number(pts), how_calculated: 'typed in' };
     }
+    await run(db.from('withdrawals').upsert({ event_golfer_id: gs[0].id, ...row, note: o.note }, { onConflict: 'event_golfer_id' }).select());
+    await show(ev); break;
+  }
+  case 'replace': {
+    const ev = await getDraft(), e = await findEntry(ev.id, need(args[0], 'team'));
+    const gid = async (n: string) => {
+      const gs: any[] = await run(db.from('event_golfers').select('id').eq('event_id', ev.id).eq('golfer_name', n)) as any[];
+      return gs[0]?.id;
+    };
+    const out = await gid(need(args[1], 'withdrawn golfer')) ?? fail(`"${args[1]}" is not in this event's file. Check the spelling.`);
+    if (args[2] === 'remove') { await run(db.from('replacement_golfers').delete().eq('entry_id', e.id).eq('withdrawn_event_golfer_id', out).select()); await show(ev); break; }
+    const subName = need(args[2], 'substitute golfer');
+    let sub = await gid(subName);
+    if (!sub) {
+      // Nobody drafted the substitute, so DraftKings left them out of the file.
+      if (o.points === undefined) fail(`Nobody drafted "${subName}". Add --points with their DK points for this event.`);
+      const p = Number(o.points); if (!Number.isFinite(p)) fail('--points must be a number');
+      const al: any[] = await run(db.from('golfer_aliases').select('golfer_id').eq('alias', subName)) as any[];
+      const gs: any[] = await run(db.from('golfers').select('id, name').eq('name', subName)) as any[];
+      const g: any = al[0] ? { id: al[0].golfer_id } : gs[0] ?? (o['new-golfer'] ? await run(db.from('golfers').insert({ name: subName }).select('id').single())
+        : fail(`No golfer spelled "${subName}". Check the spelling, or add --new-golfer.`));
+      const name: any = await run(db.from('golfers').select('name').eq('id', g.id).single());
+      sub = ((await run(db.from('event_golfers').insert({ event_id: ev.id, golfer_id: g.id, golfer_name: name.name, drafted_pct: 0, dk_points: p }).select('id').single())) as any).id;
+    }
+    await run(db.from('replacement_golfers').upsert({ event_id: ev.id, entry_id: e.id, withdrawn_event_golfer_id: out,
+      replacement_event_golfer_id: sub, note: o.note }, { onConflict: 'entry_id,withdrawn_event_golfer_id' }).select());
     await show(ev); break;
   }
   case 'bonus': {
@@ -180,8 +224,8 @@ switch (cmd) {
     const out: Record<string, unknown[]> = {};
     const keys: Record<string, string[]> = { member_usernames: ['username'], season_members: ['season_id', 'member_id'],
       point_chart_rows: ['chart_id', 'finish'], golfer_aliases: ['alias'], lineup_golfers: ['entry_id', 'event_golfer_id'],
-      withdrawal_exceptions: ['withdrawal_id', 'entry_id'] };
-    for (const t of ['seasons','members','member_usernames','season_members','point_charts','point_chart_rows','bonus_rules','golfers','golfer_aliases','events','imports','entries','event_golfers','lineup_golfers','withdrawals','withdrawal_exceptions','bonus_awards']) {
+      withdrawal_exceptions: ['withdrawal_id', 'entry_id'], replacement_golfers: ['entry_id', 'withdrawn_event_golfer_id'] };
+    for (const t of ['seasons','members','member_usernames','season_members','point_charts','point_chart_rows','bonus_rules','golfers','golfer_aliases','events','imports','entries','event_golfers','lineup_golfers','withdrawals','withdrawal_exceptions','replacement_golfers','bonus_awards']) {
       out[t] = [];
       for (let i = 0; ; i += 500) {
         let q = db.from(t).select('*');

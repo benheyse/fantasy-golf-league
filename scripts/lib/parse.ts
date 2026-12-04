@@ -104,3 +104,11 @@ export function missedCutBonus(teams: { name: string; golfers: string[]; ticked:
   const safe = new Set(teams.filter(t => t.ticked).flatMap(t => t.golfers));
   return teams.filter(t => !t.ticked && t.golfers.length === 6 && t.golfers.every(g => safe.has(g))).map(t => t.name);
 }
+
+// Withdrawal floor: 18% (cut week) or 27% (no-cut week) of the winner's DK points,
+// rounded to the nearest 0.5. The credit is the floor minus the golfer's own points.
+export function wdFloor(winnerPoints: number, hasCut: boolean, ownPoints: number) {
+  const pct = hasCut ? 18 : 27;
+  const target = Math.round(winnerPoints * pct / 100 * 2) / 2;
+  return { pct, target, credit: Math.max(0, target - ownPoints) };
+}

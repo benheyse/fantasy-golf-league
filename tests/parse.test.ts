@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addManual, missedCutBonus, parseContest, rowsToCsv } from '../scripts/lib/parse.ts';
+import { addManual, missedCutBonus, parseContest, rowsToCsv, wdFloor } from '../scripts/lib/parse.ts';
 
 const head = 'Rank,EntryId,EntryName,TimeRemaining,Points,Lineup,,Player,Roster Position,%Drafted,FPTS\n';
 const right = ['A a', 'B b', 'C c', 'D d', 'E e', 'F f'];
@@ -34,4 +34,11 @@ test('manual entries: score check, new golfer, and score with no lineup', () => 
   assert.deepEqual(c.problems, []); assert.equal(c.entries[1].score, 55); assert.equal(c.golfers.length, 7);
   c = start(); addManual(c, [{ username: 'kim', golfers: [...g.slice(0, 5), { name: 'New Guy' }] }]); assert.match(c.problems.join(), /points are needed/);
   c = start(); addManual(c, [{ username: 'kim', golfers: [...g.slice(0, 5), { name: 'New Guy', points: 6 }] }]); assert.match(c.problems.join(), /add up to 56, not 55/);
+});
+
+test('withdrawal floor: 18% or 27% of the winner, rounded to 0.5, minus own points', () => {
+  assert.deepEqual(wdFloor(158.5, true, 12), { pct: 18, target: 28.5, credit: 16.5 });
+  assert.deepEqual(wdFloor(109.5, true, 0.5), { pct: 18, target: 19.5, credit: 19 });
+  assert.deepEqual(wdFloor(124, false, 0), { pct: 27, target: 33.5, credit: 33.5 });
+  assert.equal(wdFloor(100, true, 40).credit, 0); // already scored more than the floor
 });

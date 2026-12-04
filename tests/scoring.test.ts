@@ -64,6 +64,45 @@ test('an exception removes a withdrawal credit for one team only', async () => {
   await assert.rejects(l.q('delete from withdrawal_exceptions'), /permission denied/);
 });
 
+test('a replacement golfer gives one team its points instead of the withdrawal credit', async () => {
+  const l = await league(5);
+  const c = contest([entry('team1', 100, pool.slice(6, 12)), entry('team2', 95), entry('team3', 90)]);
+  c.golfers = pool.map((name, i) => ({ name, drafted_pct: 10, points: i === 0 ? 0 : 10 + i }));
+  await l.imp(c);
+  await l.q("insert into withdrawals (event_golfer_id, points) select id, 12.5 from event_golfers where golfer_name='Golfer A'");
+  // team3 swaps Golfer A for Golfer B (11 points), a golfer it already has
+  await l.q(`insert into replacement_golfers (event_id, entry_id, withdrawn_event_golfer_id, replacement_event_golfer_id, note)
+    select e.event_id, e.id, a.id, b.id, 'test' from entries e, event_golfers a, event_golfers b
+    where e.username='team3' and a.golfer_name='Golfer A' and b.golfer_name='Golfer B'`);
+  let r = await l.res();
+  assert.equal(+r.team2.wd_points, 12.5); assert.equal(+r.team3.wd_points, 11);
+  assert.equal(+r.team3.adjusted_score, 101); assert.equal(+r.team3.finish, 2); assert.equal(+r.team1.wd_points, 0);
+  await assert.rejects(l.q(`insert into replacement_golfers (event_id, entry_id, withdrawn_event_golfer_id, replacement_event_golfer_id)
+    select e.event_id, e.id, g.id, g.id from entries e, event_golfers g where e.username='team1' and g.golfer_name='Golfer A'`), /foreign key/);
+  await l.q("update events set status='final'");
+  await l.db.exec('reset role; set role anon');
+  const w = await l.q("select member, wd_points, replaced_by, replacement_points from lineups where golfer_name='Golfer A' order by member");
+  assert.equal(+w[0].wd_points, 12.5); assert.equal(w[0].replaced_by, null);
+  assert.equal(w[1].wd_points, null); assert.equal(w[1].replaced_by, 'Golfer B'); assert.equal(+w[1].replacement_points, 11);
+  assert.equal(+(await l.res()).team3.wd_points, 11);
+  await assert.rejects(l.q('delete from replacement_golfers'), /permission denied/);
+});
+
+test('a substitute replaces the withdrawn golfer\'s points and can earn the winner bonus', async () => {
+  const l = await league(5);
+  const c = contest([entry('team1', 100, pool.slice(6, 12)), entry('team2', 95)]);
+  c.golfers = pool.map((name, i) => ({ name, drafted_pct: 10, points: i === 0 ? 4 : 10 + i }));
+  await l.imp(c);
+  // team2 had Golfer A (4 points before withdrawing) and subs in Golfer L (21 points), who won
+  await l.q(`insert into replacement_golfers (event_id, entry_id, withdrawn_event_golfer_id, replacement_event_golfer_id)
+    select e.event_id, e.id, a.id, b.id from entries e, event_golfers a, event_golfers b
+    where e.username='team2' and a.golfer_name='Golfer A' and b.golfer_name='Golfer L'`);
+  await l.q("update events set winner_golfer_id=(select id from golfers where name='Golfer L')");
+  const r = await l.res();
+  assert.equal(+r.team2.wd_points, 17); assert.equal(+r.team2.adjusted_score, 112);
+  assert.equal(+r.team2.winner_bonus, 3); assert.equal(+r.team1.winner_bonus, 3);
+});
+
 test('winner, cut, no-cut, and extra bonuses; old weeks keep old amounts', async () => {
   const l = await league(5);
   await l.imp(contest([entry('team1', 100), entry('team2', 90, pool.slice(6, 12))]));

@@ -8,7 +8,8 @@ Open your project at supabase.com, then click **Table Editor** on the left. A ta
 |---|---|---|
 | Set the tournament winner | `events` | Find the golfer's `id` in `golfers`. Put it in `winner_golfer_id` |
 | Give the 6-of-6 bonus | `entries` | Filter `event_id` to your event. Turn on `all_made_cut` for each team |
-| Add withdrawal points | `withdrawals` | Find the golfer in `event_golfers` (filter by event) and copy its `id`. Insert a row with that as `event_golfer_id`, plus `points` |
+| Add withdrawal points | `withdrawals` | Find the golfer in `event_golfers` (filter by event) and copy its `id`. Insert a row with that as `event_golfer_id`, plus `points`: the floor (18% cut week, 27% no-cut week, of the winner's DK points, rounded to 0.5, minus the golfer's own points), or 0 if unqualified |
+| Give one team a substitute | `replacement_golfers` | Insert a row: `event_id`, `entry_id` (the team's `id` in `entries`), `withdrawn_event_golfer_id` and `replacement_event_golfer_id` (both from `event_golfers`, filtered by event), and a `note`. The substitute's DK points replace the withdrawn golfer's. If nobody drafted the substitute, ask Claude |
 | Add or take away points | `bonus_awards` | Insert a row: `entry_id` (the team's `id` in `entries`), `points`, `note`. Negative is a penalty |
 | Change the point chart | `point_chart_rows` | Edit `points`. **This changes every event using that chart.** For new events only, make a new chart |
 | Change bonus amounts | `bonus_rules` | Edit `points`. Only events added later change |
