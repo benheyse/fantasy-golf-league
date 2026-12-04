@@ -70,14 +70,13 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 caption { padding: 8px 0 16px; text-align: left; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.4px; }
 th { padding: 6px 10px; border-bottom: 1px solid var(--line); color: var(--soft);
   font-size: .6875rem; font-weight: 700; letter-spacing: .55px; text-transform: uppercase; line-height: 1.2; }
-td { height: 42px; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { height: 42px; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; font-size: .9375rem; }
 th, td { text-align: center; }
 th:first-child, td:first-child { padding-left: 0; }
 th:last-child, td:last-child { padding-right: 0; }
 .text, .rank { text-align: left; }
 .rank { width: 64px; }
-td.text { font-weight: 500; }
-td.total { font-weight: 700; color: var(--black); }
+td.total { color: var(--black); }
 tbody tr:hover { background: var(--hover); }
 tr.missed td { color: var(--faint); }
 
@@ -88,5 +87,7 @@ tr.missed td { color: var(--faint); }
   .tabs { gap: 20px; }
   .tabs a { font-size: 1rem; }
   caption { font-size: 1.375rem; }
+  td { height: 40px; padding: 6px 8px; font-size: .875rem; }
+  th { padding: 6px 8px; }
   .menu { right: 0; }
 }

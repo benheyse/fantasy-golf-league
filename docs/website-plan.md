@@ -15,7 +15,7 @@
 - Goal: prove the Supabase data works for standings and week history.
 - Include: season standings, segment standings, events (week history). Published events only.
 - Leave out: lineups, stats, beer tracker, playoffs, and other extras.
-- Desktop first for the next couple of weeks. The final site must work well on phones.
+- Most people will use phones (owner, 2026-12-04). Design for phones first. The look follows the PGA Tour leaderboard.
 - Names: as saved in the database.
 - Host on a public GitHub link now, with a "Partial results" note.
 - Look: clean and simple. The owner would like the 2026 look, unless its design file is messy. It is, so keep it simple for now.
