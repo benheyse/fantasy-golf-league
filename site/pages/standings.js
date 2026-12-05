@@ -15,7 +15,7 @@ export default async function standings({ year }) {
     ])],
   });
   return [table(`${year} season standings`, [
-    { label: 'Rank', get: rank, type: 'rank' },
+    { label: 'Pos', get: rank, type: 'rank' },
     { label: 'Team', get: (r) => r.member, type: 'text' },
     { label: 'Points', get: (r) => num(r.points), type: 'total' },
     { label: 'Wins', get: (r) => num(r.wins) },

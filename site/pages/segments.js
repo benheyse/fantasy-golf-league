@@ -11,7 +11,7 @@ export default async function segments({ year, id, go }) {
   return [
     picker('Segment', list.map((s) => [s, `Segment ${s}`]), segment, (v) => go('segments', v)),
     table(`Segment ${segment} standings`, [
-      { label: 'Rank', get: rank, type: 'rank' },
+      { label: 'Pos', get: rank, type: 'rank' },
       { label: 'Team', get: (r) => r.member, type: 'text' },
       { label: 'Points', get: (r) => num(r.points), type: 'total' },
       { label: 'Wins', get: (r) => num(r.wins) },

@@ -14,7 +14,7 @@ export default async function events({ year, id, go }) {
     picker('Event', list.map((e) => [e.id, `${e.week}. ${e.name}`]), event.id, (v) => go('events', v)),
     el('p', { className: 'detail' }, parts.join(' · ')),
     table(`${event.name} results`, [
-      { label: 'Finish', get: (r) => (r.missed ? '–' : `${r.is_tied ? 'T' : ''}${r.finish}`), type: 'rank' },
+      { label: 'Pos', get: (r) => (r.missed ? '–' : `${r.is_tied ? 'T' : ''}${r.finish}`), type: 'rank' },
       { label: 'Team', get: (r) => r.member + (r.missed ? ' (missed)' : ''), type: 'text' },
       { label: 'DK score', get: score('dk_score') },
       { label: 'WD points', get: score('wd_points') },
