@@ -10,6 +10,7 @@
 - Reads live from Supabase, so publishing an event updates the site.
 - Works for any league: names, colors, and links go in a config file.
 - Season 2026 has real data. 2027 is not set up yet.
+- Rules tab: each season's rules are in `site/<year>/rules.js` (format explained at the top of the 2026 file). To start 2027, copy the 2026 file into `site/2027/` and edit it. No team names in it: the repo is public.
 
 ## First version (owner's answers, 2026-12-02)
 - Goal: prove the Supabase data works for standings and week history.

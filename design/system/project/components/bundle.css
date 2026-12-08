@@ -150,3 +150,18 @@ tr.tappable { cursor: pointer; }
   .sheet-close { top: var(--space-16); }
 }
 @media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } }
+
+/* Rules page: reading text, one block per section */
+.rules { max-width: var(--prose-max); }
+.rules section { margin-bottom: var(--space-40); }
+.rules h2 { margin: 0 0 var(--space-12); }
+.rules h3 { margin: var(--space-24) 0 var(--space-8); }
+.rules p { margin: 0 0 var(--space-12); }
+.rules ul { margin: 0 0 var(--space-12); padding-left: var(--space-20); }
+.rules li { margin-bottom: var(--space-8); }
+.rules li ul { margin: var(--space-8) 0 0; }
+.rules strong { color: var(--ink-strong); }
+.rules .note { color: var(--ink-muted); }
+.rules .details { margin-bottom: var(--space-8); }
+.rules .details dt { text-transform: none; }
+.rules caption { padding-top: 0; }
