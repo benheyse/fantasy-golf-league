@@ -3,10 +3,11 @@
 The bar across the top of every page: a round "PS" (Past Seasons) badge with a down arrow on the left; its menu opens to the right.
 
 **Markup** (built by `site/app.js`):
-`header > .inner.bar > details.seasons > summary[aria-label="Past seasons"] > span.seasons-badge.t-button + svg.seasons-caret`, then `.menu > a.t-menu` (one per link).
+`header > .inner.bar > details.seasons > summary[aria-label="Past seasons"] > span.seasons-badge.t-button + svg.seasons-caret`, then `.menu > a.t-menu` (one per link). The page tabs (`.inner.page-nav`) sit inside the same `header`.
 
 **Tokens:** `header-height`, `control-height` (badge size), `border-hairline` + `line` (badge border, `line-strong` on hover), `shadow-raised` (badge), `ink-strong` (badge text and arrow), `menu-min-width`, `radius-lg`, `shadow-menu`, `surface-hover` (item hover), `space-6`/`space-8`/`space-12`/`space-16`.
 
+- Sticky: the `header` (bar plus page tabs) stays at the top while the page scrolls. It has `surface` behind it and sits above the page (z-index 3); the menu and the team panel still open on top.
 - No bottom rule: the page tabs below carry the line.
 - The menu lists other seasons and outside links from `site/config.js`. The consumer supplies only those links.
 - The arrow turns over while the menu is open. The menu closes when the page changes.

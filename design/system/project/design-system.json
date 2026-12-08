@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-08T22:29:42Z",
+    "at": "2026-12-08T22:40:49Z",
     "by": "Claude",
-    "note": "New MessageRow component and t-line type style",
+    "note": "Sticky header: top bar and page tabs stay at the top",
     "via": "Claude Code"
   },
   "layout": "files",
