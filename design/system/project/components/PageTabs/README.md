@@ -9,3 +9,4 @@ The row of page links (Standings, Segments, Events), directly under the top bar 
 - Lives inside the sticky `header` with the TopBar, so the tabs stay visible while scrolling.
 - Add a page by adding one entry to the `pages` list in `site/app.js`; the tabs follow.
 - Tabs scroll sideways on narrow screens instead of wrapping.
+- The same look is used for tabs inside the TeamPanel, where each tab is a `button[role=tab]` and the selected one has `aria-selected="true"`.

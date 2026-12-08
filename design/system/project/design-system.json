@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-08T22:57:40Z",
+    "at": "2026-12-08T23:34:37Z",
     "by": "Claude",
-    "note": "MessageRow can carry a link; playoff line turned on",
+    "note": "TeamPanel tabs: Money, 6/6 Bonus, Winner Bonus, Wins",
     "via": "Claude Code"
   },
   "layout": "files",

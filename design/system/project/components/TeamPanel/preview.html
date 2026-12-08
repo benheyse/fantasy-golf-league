@@ -1,13 +1,16 @@
-<!-- @dsCard group="Overlays" height=330 width=390 subtitle="Phone bottom panel (static rendering)" -->
-<div class="t-body" style="position:relative;height:310px;background:var(--scrim);overflow:hidden">
+<!-- @dsCard group="Overlays" height=460 width=390 subtitle="Phone bottom panel with tabs (static rendering)" -->
+<div class="t-body" style="position:relative;height:440px;background:var(--scrim);overflow:hidden">
   <dialog class="sheet" open style="position:absolute;inset:auto 0 0 0;animation:none">
     <div class="sheet-grip"></div>
     <button type="button" class="sheet-close t-icon" aria-label="Close"></button>
     <div class="sheet-body">
       <header class="sheet-head"><h2 class="t-sheet-title">sandsave21</h2>
-        <p class="sheet-stats t-sheet-stat"><span><span class="label t-sheet-stat-label">Pos</span> 2</span><span><span class="label t-sheet-stat-label">Pts</span> 535.5</span><span><span class="label t-sheet-stat-label">Wins</span> 2</span></p></header>
-      <section class="sheet-section"><h3 class="t-sheet-heading">2026 season</h3>
-        <dl class="details"><dt class="t-detail-label">Missed weeks</dt><dd class="t-body">0</dd><dt class="t-detail-label">Cut bonus</dt><dd class="t-body">3</dd></dl></section>
+        <p class="sheet-stats t-sheet-stat"><span><span class="label t-sheet-stat-label">Pos</span> 2</span><span><span class="label t-sheet-stat-label">Pts</span> 535.5</span><span><span class="label t-sheet-stat-label">Wins</span> 2</span><span><span class="label t-sheet-stat-label">Earned</span> $450</span><span><span class="label t-sheet-stat-label">Missed</span> 0</span></p></header>
+      <section class="sheet-tabs">
+        <div role="tablist" aria-label="2026 season details" class="tabs"><button type="button" role="tab" class="t-tab" aria-selected="true">Money</button><button type="button" role="tab" class="t-tab" aria-selected="false">6/6 Bonus</button><button type="button" role="tab" class="t-tab" aria-selected="false">Winner Bonus</button><button type="button" role="tab" class="t-tab" aria-selected="false">Wins</button></div>
+        <div class="sheet-tab-panels"><div role="tabpanel"><section class="sheet-section">
+          <dl class="details"><dt class="t-detail-label">Masters - 1st</dt><dd class="t-body">$150</dd><dt class="t-detail-label">Seg 1 - 2nd</dt><dd class="t-body">$125</dd><dt class="t-detail-label">Total</dt><dd class="t-body">$275</dd></dl></section></div></div>
+      </section>
     </div>
   </dialog>
 </div>

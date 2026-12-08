@@ -19,7 +19,7 @@ a:focus-visible, .row-open:focus-visible { border-radius: var(--radius-focus); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; /* token-exempt: standard visually-hidden pattern */ }
 
 /* Top bar and page tabs: stay at the top while the page scrolls */
-header { position: sticky; top: 0; z-index: 3; background: var(--surface); }
+body > header { position: sticky; top: 0; z-index: 3; background: var(--surface); }
 .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-height); }
 details { position: relative; }
 summary { list-style: none; cursor: pointer; }
@@ -55,10 +55,11 @@ h1 { margin: 0 0 var(--space-20); }
 /* Page tabs */
 .page-nav { padding-top: var(--space-4); }
 .tabs { display: flex; gap: 0; box-shadow: inset 0 calc(-1 * var(--border-hairline)) var(--line); overflow-x: auto; scrollbar-width: none; }
-.tabs a { padding: var(--space-5) var(--space-7) var(--space-14); border-bottom: var(--border-track) solid transparent;
-  color: var(--ink-faint); text-decoration: none; white-space: nowrap; }
-.tabs a:hover { color: var(--ink-strong); }
-.tabs a[aria-current] { color: var(--ink-strong); border-bottom-color: var(--ink-strong); }
+/* Also used inside the team panel, where the tabs are buttons */
+.tabs a, .tabs button { height: auto; padding: var(--space-5) var(--space-7) var(--space-14); border: 0; border-bottom: var(--border-track) solid transparent;
+  border-radius: 0; background: none; color: var(--ink-faint); text-decoration: none; white-space: nowrap; }
+.tabs a:hover, .tabs button:hover { color: var(--ink-strong); }
+.tabs a[aria-current], .tabs button[aria-selected="true"] { color: var(--ink-strong); border-bottom-color: var(--ink-strong); }
 
 .notice { margin-top: var(--space-16); color: var(--ink-muted); }
 main { padding-block: var(--space-28) var(--space-64); }
@@ -140,6 +141,11 @@ tr.tappable { cursor: pointer; }
 .sheet-stats { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-24); margin: 0; }
 .sheet-stats .label { color: var(--ink-muted); text-transform: uppercase; }
 .sheet-section h3 { margin: 0 0 var(--space-8); }
+.sheet-tabs .tabs { margin-bottom: var(--space-4); }
+.sheet-tabs .details { border-top: 0; }
+.sheet-tab-panels { display: grid; }
+.sheet-tab-panels > * { grid-area: 1 / 1; }
+.sheet-tab-panels > [inert] { visibility: hidden; }
 .details { display: grid; grid-template-columns: 1fr auto; margin: 0; border-top: var(--border-rule) solid var(--ink-strong); }
 .details dt, .details dd { margin: 0; padding: var(--space-12) 0; border-bottom: var(--border-hairline) solid var(--line); }
 .details dt { color: var(--ink-muted); text-transform: uppercase; }
