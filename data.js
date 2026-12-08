@@ -33,6 +33,17 @@ export const seasonResults = (year) =>
   read('event_results', { year: `eq.${year}`, status: 'eq.final', counts: 'is.true', select: 'event_id,start_date,segment,member,total' },
     'start_date,event_id,member');
 
+// Events where a team won or got a bonus, for the team panel. Only events that count,
+// so the lists add up to the standings.
+export const seasonHighlights = (year) =>
+  read('event_results', { year: `eq.${year}`, status: 'eq.final', counts: 'is.true',
+    or: '(finish.eq.1,made_cut_bonus.gt.0,winner_bonus.gt.0)',
+    select: 'event_id,event_name,end_date,member_id,finish,made_cut_bonus,winner_bonus' }, 'start_date,event_id');
+
+// Prize money won in a season, one row per prize.
+export const seasonPayouts = (seasonId) =>
+  read('payouts', { season_id: `eq.${seasonId}`, select: 'member_id,amount,reason,won_on' }, 'won_on,id');
+
 // Places each team moved since the last event: { member: +2 } means up two.
 // Ranks ties the same way the standings do (equal points share a place).
 export function movement(results) {

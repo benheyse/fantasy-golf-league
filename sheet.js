@@ -27,10 +27,27 @@ export function openSheet({ title, stats = [], content = [] }) {
   body.scrollTop = 0;
 }
 
-// A titled list of [label, value] rows, styled like a golf scorecard.
+// A list of [label, value] rows, styled like a golf scorecard. title is optional.
 export function detailList(title, items) {
   return el('section', { className: 'sheet-section' },
-    el('h3', { className: 't-sheet-heading' }, title),
+    ...(title ? [el('h3', { className: 't-sheet-heading' }, title)] : []),
     el('dl', { className: 'details' }, ...items.flatMap(([label, value]) =>
       [el('dt', { className: 't-detail-label' }, label), el('dd', { className: 't-body' }, value)])));
+}
+
+// Tabs inside the panel, styled like the page tabs. sections: [{ name, content }].
+// The first tab starts selected; tapping a tab shows its content. All tabs take the
+// height of the longest one, so the panel doesn't jump when switching.
+export function sheetTabs(label, sections) {
+  const buttons = sections.map(({ name }) => el('button', { type: 'button', role: 'tab', className: 't-tab' }, name));
+  const panels = sections.map(({ content }) => el('div', { role: 'tabpanel' }, content));
+  const pick = (index) => {
+    buttons.forEach((b, i) => b.setAttribute('aria-selected', String(i === index)));
+    panels.forEach((p, i) => { p.inert = i !== index; });
+  };
+  buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+  pick(0);
+  return el('section', { className: 'sheet-tabs' },
+    el('div', { role: 'tablist', 'aria-label': label, className: 'tabs' }, ...buttons),
+    el('div', { className: 'sheet-tab-panels' }, ...panels));
 }
