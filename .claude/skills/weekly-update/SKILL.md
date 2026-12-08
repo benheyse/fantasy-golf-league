@@ -20,5 +20,6 @@ Contest files live in `imports/YEAR/Segment N/`, named `C1 Event`, `C2 Event`, a
 6. **Show** the full table. For 2026 weeks, then run `node --env-file=.env scripts/compare.ts "Event"` and explain each difference before going on.
 7. **Publish** only after the user says to publish this event. To fix a published week: ask, `unpublish`, fix, show, ask, publish.
 8. Run `backup`.
+9. **Prize money:** if this week paid out (or a segment ended), ask who won how much and record it with `money TEAM AMOUNT "Reason" --year --date --event "Event"` (or `--segment N`). Check it against the finishes. Split ties = one line each.
 
 Never print or ask for the secret key.

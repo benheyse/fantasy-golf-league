@@ -23,6 +23,9 @@ const HELP = `Commands (add --year and --event to all weekly ones):
   replace TEAM "Withdrawn" "Substitute" [--note "why"]   substitute's DK points replace the withdrawn golfer's
                                          ("remove" undoes it). Nobody drafted the substitute? add
                                          --points SUB_PTS (and --new-golfer if never seen before)
+  money TEAM AMOUNT "Reason" --year --date 2026-03-15 [--event "Masters" | --segment 1 | --kind final|playoff|side]
+                                         record prize money won (a split prize = one line per person)
+  money list --year | money remove ID    see or undo prize money
   show | publish | unpublish             --year --event
   alias "Bad ?ame" "Real Name"           fix a golfer's spelling
   username NEW EXISTING                  add another username for a member
@@ -33,7 +36,7 @@ const { positionals, values: o } = parseArgs({
   options: { year: { type: 'string' }, event: { type: 'string' }, start: { type: 'string' }, end: { type: 'string' },
     segment: { type: 'string' }, chart: { type: 'string', default: 'Regular' }, note: { type: 'string' },
     'no-cut': { type: 'boolean' }, 'no-count': { type: 'boolean' }, replace: { type: 'boolean' }, manual: { type: 'string' },
-    points: { type: 'string' }, 'new-golfer': { type: 'boolean' } },
+    points: { type: 'string' }, 'new-golfer': { type: 'boolean' }, kind: { type: 'string' }, date: { type: 'string' } },
 });
 const [cmd, ...args] = positionals;
 if (!cmd) { console.log(HELP); process.exit(0); }
@@ -201,6 +204,37 @@ switch (cmd) {
     await run(db.from('bonus_awards').insert({ entry_id: e.id, points: pts, note: need(o.note, '--note') }).select());
     await show(ev); break;
   }
+  case 'money': {
+    const year = need(o.year, '--year');
+    const season: any = await run(db.from('seasons').select('id').eq('year', year).single());
+    const list = async () => {
+      const ps: any[] = await run(db.from('payouts').select('id, amount, kind, reason, won_on, member_id').eq('season_id', season.id).order('won_on').order('id')) as any[];
+      const all: any[] = await run(db.from('money_won').select('rank, member_id, member, total, payouts').eq('season_id', season.id).order('rank')) as any[];
+      const name = Object.fromEntries(all.map(x => [x.member_id, x.member]));
+      console.table(ps.map(p => ({ ID: p.id, Date: p.won_on, Team: name[p.member_id], Amount: +p.amount, Kind: p.kind, Reason: p.reason })));
+      const t = all.filter(x => +x.total > 0);
+      console.table(t.map(x => ({ Rank: x.rank, Team: x.member, Total: +x.total, Prizes: x.payouts })));
+      console.log(`League total paid: $${t.reduce((a, x) => a + +x.total, 0)}`);
+    };
+    if (args[0] === 'list') { await list(); break; }
+    if (args[0] === 'remove') {
+      await run(db.from('payouts').delete().eq('id', Number(need(args[1], 'ID'))).eq('season_id', season.id).select());
+      await list(); break;
+    }
+    const team = need(args[0], 'team'), amount = Number(need(args[1], 'amount')), reason = need(args[2], 'reason');
+    if (!(amount > 0)) fail('Amount must be a number above 0');
+    const date = need(o.date, '--date'); if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail('Date must look like 2026-03-15');
+    const t = team.toLowerCase();
+    const ms: any[] = await run(db.from('season_members').select('member:members(id, display_name, member_usernames(username))').eq('season_id', season.id)) as any[];
+    const m = ms.map(x => x.member).find(m => m.display_name.toLowerCase() === t || m.member_usernames.some((u: any) => u.username.toLowerCase() === t))
+      ?? fail(`No team "${team}" in ${year}`);
+    let event_id = null, segment = o.segment ? Number(o.segment) : null, kind = o.kind;
+    if (o.event) { const ev = await getEvent(); event_id = ev.id; segment ??= ev.segment; kind ??= 'event'; }
+    else if (segment && !kind) kind = 'segment';
+    if (!kind) fail('Add --event, --segment, or --kind final|playoff|side');
+    await run(db.from('payouts').insert({ season_id: season.id, member_id: m.id, amount, kind, reason, won_on: date, event_id, segment }).select());
+    await list(); break;
+  }
   case 'show': await show(await getEvent()); break;
   case 'publish': case 'unpublish': {
     const ev = await getEvent();
@@ -225,7 +259,7 @@ switch (cmd) {
     const keys: Record<string, string[]> = { member_usernames: ['username'], season_members: ['season_id', 'member_id'],
       point_chart_rows: ['chart_id', 'finish'], golfer_aliases: ['alias'], lineup_golfers: ['entry_id', 'event_golfer_id'],
       withdrawal_exceptions: ['withdrawal_id', 'entry_id'], replacement_golfers: ['entry_id', 'withdrawn_event_golfer_id'] };
-    for (const t of ['seasons','members','member_usernames','season_members','point_charts','point_chart_rows','bonus_rules','golfers','golfer_aliases','events','imports','entries','event_golfers','lineup_golfers','withdrawals','withdrawal_exceptions','replacement_golfers','bonus_awards']) {
+    for (const t of ['seasons','members','member_usernames','season_members','point_charts','point_chart_rows','bonus_rules','golfers','golfer_aliases','events','imports','entries','event_golfers','lineup_golfers','withdrawals','withdrawal_exceptions','replacement_golfers','bonus_awards','payouts']) {
       out[t] = [];
       for (let i = 0; ; i += 500) {
         let q = db.from(t).select('*');

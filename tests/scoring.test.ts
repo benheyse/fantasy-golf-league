@@ -157,3 +157,22 @@ test('the public sees final results only and cannot write', async () => {
       await assert.rejects(l.q(bad), /permission denied/, bad);
   }
 });
+
+test('money won: split prizes, everyone listed, public can read', async () => {
+  const l = await league(4);
+  const id = async (n: string) => (await l.q('select id from members where display_name=$1', [n]))[0].id;
+  const s = (await l.q('select id from seasons'))[0].id;
+  const add = (m: any, amt: number, kind: string, reason: string) =>
+    l.q('insert into payouts (season_id, member_id, amount, kind, reason, won_on) values ($1,$2,$3,$4,$5,$6)', [s, m, amt, kind, reason, '2030-03-01']);
+  await add(await id('team1'), 250, 'segment', 'Seg 1 - 1st');
+  await add(await id('team2'), 62.5, 'event', 'Masters - 2nd (tie)');
+  await add(await id('team1'), 62.5, 'event', 'Masters - 2nd (tie)');
+  await assert.rejects(add(await id('team3'), 0, 'event', 'zero'));
+  await assert.rejects(add(await id('team3'), 10, 'bribe', 'bad kind'));
+  await l.db.exec('set role anon');
+  const r = Object.fromEntries((await l.q('select * from money_won')).map((x: any) => [x.member, x]));
+  assert.equal(+r.team1.total, 312.5); assert.equal(+r.team1.payouts, 2); assert.equal(+r.team1.rank, 1);
+  assert.equal(+r.team2.total, 62.5); assert.equal(+r.team4.total, 0);
+  assert.equal((await l.q('select * from payouts')).length, 3);
+  await assert.rejects(l.q("insert into payouts (season_id, member_id, amount, kind, reason, won_on) values (1,1,5,'side','x','2030-01-01')"));
+});

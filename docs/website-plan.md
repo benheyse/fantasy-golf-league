@@ -37,10 +37,13 @@ Use only the public (publishable) key and these views:
 | `schedule` | Events, dates, week number |
 | `event_results` | One row per team per event, with points and bonuses |
 | `lineups` | Golfers each team picked |
+| `money_won` | Prize money per team per season: `rank`, `total`, `payouts` (count). Filter by `year` |
+| `payouts` (table) | Each prize: `member_id`, `amount`, `kind` (event, segment, final, playoff, side), `reason`, `won_on`, `event_id`, `segment` |
 
 - The public sees published events only. Supabase returns at most 1,000 rows per request, so filter or page.
 - Get the publishable key from the Supabase tools. The project address is the `SUPABASE_URL` line in `.env`.
 - **Never read, print, or use the secret key in the website.**
+- Prize money is public. Where it goes on the site is not decided yet: wait for the owner's requirements.
 - `drafted_pct` is DraftKings' number and does not count manual entries.
 
 ## Working alongside event loading
