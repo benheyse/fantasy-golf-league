@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-08T21:32:44Z",
+    "at": "2026-12-08T21:52:09Z",
     "by": "Claude",
-    "note": "Movement colors (move-up, move-down); row lines show on phones",
+    "note": "Totals centered; movement column nudged 2px toward Pos",
     "via": "Claude Code"
   },
   "layout": "files",
