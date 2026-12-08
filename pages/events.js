@@ -15,7 +15,7 @@ export default async function events({ year, id, go }) {
     el('p', { className: 'detail t-small' }, parts.join(' · ')),
     table(`${event.name} results`, [
       { label: 'Pos', get: (r) => (r.missed ? '–' : `${r.is_tied ? 'T' : ''}${r.finish}`), type: 'rank' },
-      { label: 'Team', get: (r) => r.member + (r.missed ? ' (missed)' : ''), type: 'text' },
+      { label: 'Player', get: (r) => r.member + (r.missed ? ' (missed)' : ''), type: 'text' },
       { label: 'DK score', get: score('dk_score') },
       { label: 'WD points', get: score('wd_points') },
       { label: 'Adjusted', get: score('adjusted_score') },
