@@ -76,7 +76,7 @@ export function moveColumn(change) {
     get: (r) => {
       const n = change[r.member];
       if (!n) return el('span', {}, el('span', { 'aria-hidden': 'true' }, '–'), el('span', { className: 'sr-only' }, 'No change'));
-      return el('span', {}, el('span', { 'aria-hidden': 'true' }, `${n > 0 ? '↑' : '↓'}${Math.abs(n)}`),
+      return el('span', { className: n > 0 ? 'up' : 'down' }, el('span', { 'aria-hidden': 'true' }, `${n > 0 ? '↑' : '↓'}${Math.abs(n)}`),
         el('span', { className: 'sr-only' }, `${n > 0 ? 'Up' : 'Down'} ${Math.abs(n)}`));
     },
   };
