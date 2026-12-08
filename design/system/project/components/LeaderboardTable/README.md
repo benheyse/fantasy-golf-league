@@ -4,9 +4,9 @@ The leaderboard: a heading, small capital column labels over a black rule, then 
 
 **Markup** (built by `table()` in `site/ui.js`): `.table-wrap > table > caption.t-heading`, `th.<kind>.t-label`, `td.<kind>.t-cell`. Column kinds: `rank` (left, `rank-width`), `move` (movement since the last event, `move-width`), `text` (player, left), `number` (centered), `total` (right, `ink-strong`). Rows that open the team panel get `tr.tappable` and the name becomes `button.row-open`. A missed event gets `tr.missed`.
 
-**Movement column** (`moveColumn()` in `site/ui.js`): header `th.move.t-label-arrows` showing ↑↓; cells show ↑2, ↓1 or – in `ink-faint`, each with hidden words for screen readers. Standings and Segments use it; it compares places now with places before the last event.
+**Movement column** (`moveColumn()` in `site/ui.js`): header `th.move.t-label-arrows` showing ↑↓; cells show ↑2 in `move-up` (green, `span.up`), ↓1 in `move-down` (red, `span.down`) or – in `ink-faint`, each with hidden words for screen readers. Standings and Segments use it; it compares places now with places before the last event.
 
-**Tokens:** `t-heading`/`t-heading-wide`, `t-label` (capitals from the component), `t-label-arrows`, `t-cell`/`t-cell-wide`, `ink-muted` (labels), `ink-strong` (header rule and totals), `ink-faint` (movement, missed rows), `border-track` (header rule), `border-row` + `line` (row dividers), `row-height`/`row-height-wide`, `move-width`/`move-width-wide`, `surface-hover` (row hover), `space-6`…`space-24` (cell padding; first and last columns are inset).
+**Tokens:** `t-heading`/`t-heading-wide`, `t-label` (capitals from the component), `t-label-arrows`, `t-cell`/`t-cell-wide`, `ink-muted` (labels), `ink-strong` (header rule and totals), `ink-faint` (movement, missed rows), `border-track` (header rule), `border-row` + `line` (row dividers; the table uses separate borders so half-pixel lines show on phones), `row-height`/`row-height-wide`, `move-width`/`move-width-wide`, `surface-hover` (row hover), `space-6`…`space-24` (cell padding; first and last columns are inset).
 
 - The consumer supplies the heading, the columns (label, value, kind) and the rows.
 - On phones keep a table to about four or five columns; put the rest in the TeamPanel.

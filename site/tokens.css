@@ -11,6 +11,8 @@
   --grip: #d8d8d8;
   --accent: #25845d;
   --on-accent: #ffffff;
+  --move-up: #1a7f45;
+  --move-down: #d32f2f;
   --focus-ring: rgba(0, 0, 0, 0.1);
   --scrim: rgba(0, 0, 0, 0.35);
   --shadow-menu: 0 6px 20px rgba(0, 0, 0, 0.12);

@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-08T20:48:05Z",
+    "at": "2026-12-08T21:32:44Z",
     "by": "Claude",
-    "note": "Canvas polish: PS badge top bar, tabs above title, segment pills, movement column, header rule, thinner row lines",
+    "note": "Movement colors (move-up, move-down); row lines show on phones",
     "via": "Claude Code"
   },
   "layout": "files",

@@ -78,7 +78,8 @@ main { padding-block: var(--space-28) var(--space-64); }
 
 /* Tables */
 .table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+/* separate, not collapse: phones drop half-pixel borders in collapsed tables */
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
 caption { padding: var(--space-8) 0 var(--space-16); text-align: left; }
 /* Header: extra room under the labels, then a bold black rule */
 th { padding: var(--space-6) var(--space-8) var(--space-12); border-bottom: var(--border-track) solid var(--ink-strong); color: var(--ink-muted); text-transform: uppercase; }
@@ -94,6 +95,8 @@ th:last-child, td:last-child { padding-right: var(--space-16); }
 td.total { color: var(--ink-strong); }
 /* Movement since last week, between Pos and Player */
 .move { width: var(--move-width); color: var(--ink-faint); }
+.move .up { color: var(--move-up); }
+.move .down { color: var(--move-down); }
 tbody tr:hover { background: var(--surface-hover); }
 tr.missed td { color: var(--ink-faint); }
 
