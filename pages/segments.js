@@ -17,7 +17,7 @@ export default async function segments({ year, id, go }) {
       { label: 'Player', get: (r) => r.member, type: 'text' },
       { label: 'Points', get: (r) => num(r.points), type: 'total' },
       { label: 'Wins', get: (r) => num(r.wins) },
-      { label: 'Missed', get: (r) => num(r.missed) },
+      { label: 'Missed', get: (r) => (Number(r.missed) ? num(r.missed) : '–') },
     ], rows),
   ];
 }

@@ -91,10 +91,10 @@ th:first-child, td:first-child { padding-left: var(--space-12); }
 th:last-child, td:last-child { padding-right: var(--space-16); }
 .text, .rank { text-align: left; }
 .rank { width: var(--rank-width); }
-.total { text-align: right; }
 td.total { color: var(--ink-strong); }
 /* Movement since last week, between Pos and Player */
-.move { width: var(--move-width); color: var(--ink-faint); }
+/* Movement sits 2px nearer Pos than Player: uneven side padding moves the centered arrow left */
+.move { width: var(--move-width); padding-left: var(--space-6); padding-right: var(--space-10); color: var(--ink-faint); }
 .move .up { color: var(--move-up); }
 .move .down { color: var(--move-down); }
 tbody tr:hover { background: var(--surface-hover); }
@@ -110,7 +110,7 @@ tr.missed td { color: var(--ink-faint); }
   th { padding: var(--space-6) var(--space-10) var(--space-12); }
   th:first-child, td:first-child { padding-left: var(--space-16); }
   th:last-child, td:last-child { padding-right: var(--space-24); }
-  .move { width: var(--move-width-wide); }
+  .move { width: var(--move-width-wide); padding-left: var(--space-8); padding-right: var(--space-12); }
   .pills { gap: var(--space-12); }
   .pill { padding: 0 var(--space-22); }
 }
