@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-08T21:52:09Z",
+    "at": "2026-12-08T22:29:42Z",
     "by": "Claude",
-    "note": "Totals centered; movement column nudged 2px toward Pos",
+    "note": "New MessageRow component and t-line type style",
     "via": "Claude Code"
   },
   "layout": "files",

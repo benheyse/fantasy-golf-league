@@ -29,7 +29,8 @@ export function tiedRanks(rows) {
 //   labelStyle: type style for the header (default t-label) }
 // options.rowClass: row => class name. options.onOpen: row => void makes each row
 // tappable; the 'text' column becomes a button so keyboards and screen readers can use it.
-export function table(caption, columns, rows, { rowClass = () => '', onOpen } = {}) {
+// options.line: { place, text } adds a message row under the last row ranked at or above place.
+export function table(caption, columns, rows, { rowClass = () => '', onOpen, line } = {}) {
   if (!rows.length) return el('p', { className: 'message' }, 'No results yet.');
   const kind = (column) => column.type ?? 'number';
   const cell = (column, row) => {
@@ -41,13 +42,20 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen } = 
     el('caption', { className: 't-heading' }, caption),
     el('thead', {}, el('tr', {}, ...columns.map((c) =>
       el('th', { scope: 'col', className: `${kind(c)} ${c.labelStyle ?? 't-label'}` }, ...[c.label].flat())))),
-    el('tbody', {}, ...rows.map((row) => {
+    el('tbody', {}, ...rows.flatMap((row, i) => {
       const tr = el('tr', { className: [rowClass(row), onOpen ? 'tappable' : ''].join(' ').trim() },
         ...columns.map((c) => el('td', { className: `${kind(c)} t-cell` }, cell(c, row))));
       if (onOpen) tr.addEventListener('click', () => onOpen(row));
-      return tr;
+      const next = rows[i + 1];
+      const lineHere = line && row.rank <= line.place && next && next.rank > line.place;
+      return lineHere ? [tr, messageRow(line.text, columns.length)] : [tr];
     })),
   ));
+}
+
+// A full-width message row inside a table, such as the paid or playoff line.
+export function messageRow(text, span) {
+  return el('tr', { className: 'line-row' }, el('td', { className: 'line t-line', colSpan: span }, text));
 }
 
 export function picker(label, options, selected, onPick) {

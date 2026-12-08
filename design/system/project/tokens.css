@@ -175,6 +175,13 @@
   font-weight: 700;
   letter-spacing: 2px;
 }
+.t-line {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
 .t-cell {
   font-family: var(--font-sans);
   font-size: 14px;
