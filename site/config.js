@@ -13,7 +13,8 @@ export default {
       // Message rows inside tables. A line goes under the last player at or above its place
       // (players tied at that place stay above it).
       paidLine: { place: 3, text: 'Top 3 are paid' }, // Segments; null hides it
-      playoffLine: { place: 18, text: 'The following players failed to make the playoffs', show: false }, // Standings; turn on with show: true
+      playoffLine: { place: 18, text: 'The following players failed to make the playoffs', show: true, // Standings; hide with show: false
+        link: { text: 'Go to the playoff league', url: 'https://benheyse.github.io/2026-Golf-Playoffs/' } }, // link is optional
     },
   },
   pastSeasons: [
