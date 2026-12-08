@@ -7,7 +7,9 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.ts",
-    "league": "node --env-file=.env scripts/league.ts"
+    "league": "node --env-file=.env scripts/league.ts",
+    "design": "node design/build.mjs",
+    "design:check": "node design/build.mjs --check"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

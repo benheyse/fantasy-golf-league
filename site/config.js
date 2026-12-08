@@ -9,7 +9,6 @@ export default {
   seasons: {
     2026: {
       notice: '', // a short message shown under the header; '' hides it
-      colors: { main: '#25845d' }, // badge color
     },
   },
   pastSeasons: [

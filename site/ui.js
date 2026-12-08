@@ -37,12 +37,12 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen } = 
     return el('button', { type: 'button', className: 'row-open', 'aria-haspopup': 'dialog' }, value);
   };
   return el('div', { className: 'table-wrap' }, el('table', {},
-    el('caption', {}, caption),
+    el('caption', { className: 't-heading' }, caption),
     el('thead', {}, el('tr', {}, ...columns.map((c) =>
-      el('th', { scope: 'col', className: kind(c) }, c.label)))),
+      el('th', { scope: 'col', className: `${kind(c)} t-label` }, c.label)))),
     el('tbody', {}, ...rows.map((row) => {
       const tr = el('tr', { className: [rowClass(row), onOpen ? 'tappable' : ''].join(' ').trim() },
-        ...columns.map((c) => el('td', { className: kind(c) }, cell(c, row))));
+        ...columns.map((c) => el('td', { className: `${kind(c)} t-cell` }, cell(c, row))));
       if (onOpen) tr.addEventListener('click', () => onOpen(row));
       return tr;
     })),
@@ -50,8 +50,8 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen } = 
 }
 
 export function picker(label, options, selected, onPick) {
-  const select = el('select', {}, ...options.map(([value, text]) => el('option', { value }, text)));
+  const select = el('select', { className: 't-small' }, ...options.map(([value, text]) => el('option', { value }, text)));
   select.value = selected;
   select.addEventListener('change', () => onPick(select.value));
-  return el('label', { className: 'picker' }, label, select);
+  return el('label', { className: 'picker t-button' }, label, select);
 }

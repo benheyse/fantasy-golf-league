@@ -1,0 +1,125 @@
+/* Component styles for the league site. This file is also the design system's
+   components/bundle.css, so it must work in Claude Design's previews too.
+   Rules (checked by `npm run design`):
+   - Every color, space, radius, shadow, border width and size is a token: var(--name).
+   - Text size, weight, line height, letter spacing and font come ONLY from the
+     t-* type classes in tokens.css (put the class on the element in the markup).
+   - A literal value needs a `token-exempt` comment on the same line saying why.
+   Tokens live in design/system/project/tokens.json; tokens.css is generated from it. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink); }
+a { color: inherit; }
+.inner, main { max-width: var(--content-max); margin: 0 auto; padding: 0 var(--space-16); }
+/* Keyboard focus: a soft gray halo instead of a hard black outline */
+:focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
+a:focus-visible, .row-open:focus-visible { border-radius: var(--radius-focus); }
+
+/* Top bar */
+header { border-bottom: var(--border-hairline) solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-height); }
+.brand { text-decoration: none; }
+details { position: relative; }
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '▾'; margin-left: var(--space-6); font-size: .75em; /* token-exempt: arrow scales with its button text */ }
+.menu { position: absolute; right: 0; z-index: 2; min-width: var(--menu-min-width); margin-top: var(--space-8); padding: var(--space-6);
+  background: var(--surface); border: var(--border-hairline) solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-menu); }
+.menu a { display: block; padding: var(--space-8) var(--space-12); border-radius: var(--radius-md); text-decoration: none; }
+.menu a:hover { background: var(--surface-hover); }
+
+/* Pill buttons: Past Seasons, pickers, Try again (markup adds t-button) */
+summary, .picker, button {
+  display: inline-flex; align-items: center; gap: var(--space-8); height: var(--control-height); padding: 0 var(--space-18);
+  border: var(--border-hairline) solid var(--line); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink);
+}
+summary:hover, .picker:hover, button:hover { border-color: var(--line-strong); }
+button { cursor: pointer; }
+
+/* Title area */
+.title { padding-top: var(--space-24); }
+.badge { display: inline-block; margin: 0 0 var(--space-10); padding: var(--space-2) var(--space-8); border-radius: var(--radius-sm);
+  background: var(--accent); color: var(--on-accent); text-transform: uppercase; }
+h1 { margin: 0 0 var(--space-20); }
+
+/* Page tabs */
+.tabs { display: flex; gap: var(--space-20); box-shadow: inset 0 calc(-1 * var(--border-track)) var(--line-track); overflow-x: auto; scrollbar-width: none; }
+.tabs a { padding: var(--space-5) 0 var(--space-12); border-bottom: var(--border-tab) solid transparent;
+  color: var(--ink-faint); text-decoration: none; white-space: nowrap; }
+.tabs a:hover { color: var(--ink-strong); }
+.tabs a[aria-current] { color: var(--ink-strong); border-bottom-color: var(--ink-strong); }
+
+.notice { margin-top: var(--space-16); color: var(--ink-muted); }
+main { padding-block: var(--space-28) var(--space-64); }
+
+/* Pickers (Segment / Event) */
+.picker { margin-bottom: var(--space-16); padding-right: var(--space-8); }
+.picker select { height: 100%; border: 0; background: transparent; color: var(--ink-muted); cursor: pointer; }
+.picker select:focus-visible { box-shadow: none; }
+.picker:has(select:focus-visible) { box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
+.detail { margin: calc(-1 * var(--space-4)) 0 var(--space-20); color: var(--ink-muted); }
+.message { padding: var(--space-48) 0; text-align: center; color: var(--ink-muted); }
+.message p { margin: 0 0 var(--space-16); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { padding: var(--space-8) 0 var(--space-16); text-align: left; }
+th { padding: var(--space-6) var(--space-8); border-bottom: var(--border-hairline) solid var(--line); color: var(--ink-muted); text-transform: uppercase; }
+td { height: var(--row-height); padding: var(--space-6) var(--space-8); border-bottom: var(--border-hairline) solid var(--line); white-space: nowrap; }
+th, td { text-align: center; }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+.text, .rank { text-align: left; }
+.rank { width: var(--rank-width); }
+td.total { color: var(--ink-strong); }
+tbody tr:hover { background: var(--surface-hover); }
+tr.missed td { color: var(--ink-faint); }
+
+/* Wider screens. Keep 601px in step with the breakpoint-wide token. */
+@media (min-width: 601px) {
+  .inner, main { padding-inline: var(--space-24); }
+  .title { padding-top: var(--space-40); }
+  h1 { margin-bottom: var(--space-28); }
+  .tabs { gap: var(--space-28); }
+  td { height: var(--row-height-wide); padding: var(--space-7) var(--space-10); }
+  th { padding: var(--space-6) var(--space-10); }
+}
+
+/* Tappable rows (open the team panel) */
+tr.tappable { cursor: pointer; }
+.row-open { all: unset; cursor: pointer; }
+
+/* Team panel: slides up from the bottom on phones, centered card on wider screens */
+.sheet-open { overflow: hidden; }
+.sheet { width: 100%; max-width: none; max-height: var(--sheet-max-height); margin: auto 0 0; padding: 0; border: 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sheet); overflow: hidden; }
+.sheet[open] { display: flex; flex-direction: column; animation: sheet-up .25s ease-out; /* token-exempt: motion has no token family */ }
+.sheet::backdrop { background: var(--scrim); }
+.sheet-grip { display: block; width: var(--grip-width); height: var(--grip-height); margin: var(--space-10) auto 0; border-radius: var(--radius-xs); background: var(--grip); }
+.sheet-body { overflow-y: auto; padding: var(--space-20) var(--space-16) calc(var(--space-32) + env(safe-area-inset-bottom)); }
+.sheet-close { position: absolute; top: var(--space-24); right: var(--space-16); width: var(--control-height); height: var(--control-height); padding: 0;
+  justify-content: center; background: var(--surface); box-shadow: var(--shadow-raised); }
+.sheet-close::before { content: '✕'; color: var(--ink-strong); }
+.sheet-head { padding-right: var(--space-52); margin-bottom: var(--space-24); }
+.sheet-head h2 { margin: 0 0 var(--space-4); overflow-wrap: anywhere; }
+.sheet-stats { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-24); margin: 0; }
+.sheet-stats .label { color: var(--ink-muted); text-transform: uppercase; }
+.sheet-section h3 { margin: 0 0 var(--space-8); }
+.details { display: grid; grid-template-columns: 1fr auto; margin: 0; border-top: var(--border-rule) solid var(--ink-strong); }
+.details dt, .details dd { margin: 0; padding: var(--space-12) 0; border-bottom: var(--border-hairline) solid var(--line); }
+.details dt { color: var(--ink-muted); text-transform: uppercase; }
+.details dd { text-align: right; font-variant-numeric: tabular-nums; }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(16px); /* token-exempt: motion distance */ } }
+
+@media (min-width: 601px) {
+  .sheet { width: min(var(--sheet-max), 100% - var(--space-32)); max-width: revert; margin: auto; border-radius: var(--radius-xl); }
+  .sheet[open] { animation: sheet-in .2s ease-out; /* token-exempt: motion has no token family */ }
+  .sheet-grip { display: none; }
+  .sheet-body { padding: var(--space-28) var(--space-24) var(--space-32); }
+  .sheet-close { top: var(--space-16); }
+}
+@media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } }

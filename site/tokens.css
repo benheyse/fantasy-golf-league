@@ -1,0 +1,242 @@
+/* Fantasy Golf League — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #ffffff;
+  --surface-hover: #f8f8f8;
+  --ink: #1a202c;
+  --ink-strong: #000000;
+  --ink-muted: #757575;
+  --ink-faint: #949494;
+  --line: rgba(0, 0, 0, 0.2);
+  --line-strong: rgba(0, 0, 0, 0.4);
+  --line-track: #e9e9e9;
+  --grip: #d8d8d8;
+  --accent: #25845d;
+  --on-accent: #ffffff;
+  --focus-ring: rgba(0, 0, 0, 0.1);
+  --scrim: rgba(0, 0, 0, 0.35);
+  --shadow-menu: 0 6px 20px rgba(0, 0, 0, 0.12);
+  --shadow-sheet: 0 12px 40px rgba(0, 0, 0, 0.25);
+  --shadow-raised: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+:root {
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-7: 7px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-52: 52px;
+  --space-64: 64px;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-focus: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+  --border-hairline: 1px;
+  --border-track: 2px;
+  --border-rule: 3px;
+  --border-tab: 5px;
+  --focus-width: 3px;
+  --control-height: 40px;
+  --header-height: 64px;
+  --row-height: 40px;
+  --row-height-wide: 42px;
+  --rank-width: 64px;
+  --menu-min-width: 200px;
+  --grip-width: 40px;
+  --grip-height: 4px;
+  --content-max: 1080px;
+  --sheet-max: 560px;
+  --sheet-max-height: 85vh;
+  --breakpoint-wide: 601px;
+  --font-sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.t-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-brand {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.t-badge {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.t-title {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.t-title-wide {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+.t-tab {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.19px;
+}
+.t-tab-wide {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.19px;
+}
+.t-heading {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.t-heading-wide {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.t-small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-menu {
+  font-family: var(--font-sans);
+  font-size: 14.4px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-button {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0px;
+}
+.t-icon {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0px;
+}
+.t-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+}
+.t-cell {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-cell-wide {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-sheet-title {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.t-sheet-stat {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0px;
+}
+.t-sheet-stat-label {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.t-sheet-heading {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.19px;
+}
+.t-detail-label {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+@media (min-width: 601px) {
+  .t-title {
+    font-family: var(--font-sans);
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+  }
+  .t-tab {
+    font-family: var(--font-sans);
+    font-size: 19px;
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: -0.19px;
+  }
+  .t-heading {
+    font-family: var(--font-sans);
+    font-size: 28px;
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+  }
+  .t-cell {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 0px;
+  }
+}

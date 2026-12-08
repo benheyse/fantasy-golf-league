@@ -15,26 +15,25 @@ const year = Number(document.documentElement.dataset.season);
 const season = config.seasons[year] ?? {};
 
 document.title = `${config.leagueName} ${year}`;
-if (season.colors?.main) document.documentElement.style.setProperty('--main', season.colors.main);
 
 const links = [
   ...Object.keys(config.seasons).filter((y) => Number(y) !== year)
     .map((y) => ({ name: `${y} season`, url: `../${y}/` })),
   ...config.pastSeasons,
 ];
-const tabs = Object.entries(pages).map(([key, [name]]) => el('a', { href: `#${key}` }, name));
+const tabs = Object.entries(pages).map(([key, [name]]) => el('a', { className: 't-tab', href: `#${key}` }, name));
 const main = el('main', { id: 'main' });
 document.body.append(
   el('header', {}, el('div', { className: 'inner bar' },
-    el('a', { className: 'brand', href: './' }, config.leagueName),
-    el('details', {}, el('summary', {}, 'Past Seasons'),
-      el('div', { className: 'menu' }, ...links.map((l) => el('a', { href: l.url }, l.name)))))),
+    el('a', { className: 'brand t-brand', href: './' }, config.leagueName),
+    el('details', {}, el('summary', { className: 't-button' }, 'Past Seasons'),
+      el('div', { className: 'menu' }, ...links.map((l) => el('a', { className: 't-menu', href: l.url }, l.name)))))),
   el('div', { className: 'inner title' },
-    el('p', { className: 'badge' }, `${year} Season`),
-    el('h1', {}, config.leagueName),
+    el('p', { className: 'badge t-badge' }, `${year} Season`),
+    el('h1', { className: 't-title' }, config.leagueName),
     el('nav', { 'aria-label': 'Pages', className: 'tabs' }, ...tabs)),
 );
-if (season.notice) document.body.append(el('p', { className: 'inner notice' }, season.notice));
+if (season.notice) document.body.append(el('p', { className: 'inner notice t-small' }, season.notice));
 document.body.append(main);
 
 const go = (page, id) => { location.hash = `${page}/${id}`; };
@@ -55,7 +54,7 @@ async function show() {
     content = await pages[key][1]({ year, id, go });
   } catch (error) {
     console.error(error);
-    const retry = el('button', { type: 'button' }, 'Try again');
+    const retry = el('button', { type: 'button', className: 't-button' }, 'Try again');
     retry.addEventListener('click', show);
     content = [el('div', { className: 'message', role: 'alert' },
       el('p', {}, "We can't load the results right now. Please try again later."), retry)];
