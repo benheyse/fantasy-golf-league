@@ -46,7 +46,9 @@ The canvas uses the site's real CSS and class names, so it looks exactly like th
 Tell Claude: "pull the design". Claude:
 
 1. Reads the canvas artboards into `league/site-canvas/pulled/` and compares them with
-   `league/site-canvas/project/` (what was sent). Reads the design system files into
+   `league/site-canvas/project/` (what was sent). If Claude Design changed the CSS, the
+   artboards point at a new `/_blob/` stylesheet: Claude reads it and compares it with
+   `site/style.css`. Reads the design system files into
    `design/system/project/` and checks `git diff`.
 2. Lists every change it found, and how it will make each one (token value, new token,
    CSS rule, or markup). Anything that would need a one-off is raised with you first.

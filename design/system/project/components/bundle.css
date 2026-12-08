@@ -16,26 +16,33 @@ a { color: inherit; }
 /* Keyboard focus: a soft gray halo instead of a hard black outline */
 :focus-visible { outline: none; box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
 a:focus-visible, .row-open:focus-visible { border-radius: var(--radius-focus); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; /* token-exempt: standard visually-hidden pattern */ }
 
 /* Top bar */
-header { border-bottom: var(--border-hairline) solid var(--line); }
 .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-height); }
-.brand { text-decoration: none; }
 details { position: relative; }
 summary { list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: '▾'; margin-left: var(--space-6); font-size: .75em; /* token-exempt: arrow scales with its button text */ }
 .menu { position: absolute; right: 0; z-index: 2; min-width: var(--menu-min-width); margin-top: var(--space-8); padding: var(--space-6);
   background: var(--surface); border: var(--border-hairline) solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-menu); }
 .menu a { display: block; padding: var(--space-8) var(--space-12); border-radius: var(--radius-md); text-decoration: none; }
 .menu a:hover { background: var(--surface-hover); }
 
-/* Pill buttons: Past Seasons, pickers, Try again (markup adds t-button) */
-summary, .picker, button {
+/* Past seasons: round badge on the left, chevron outside it, menu opens to the right */
+.seasons summary { display: inline-flex; align-items: center; gap: var(--space-6); border-radius: var(--radius-pill); }
+.seasons-badge { display: inline-flex; align-items: center; justify-content: center; width: var(--control-height); height: var(--control-height);
+  border: var(--border-hairline) solid var(--line); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink-strong); box-shadow: var(--shadow-raised); }
+.seasons summary:hover .seasons-badge { border-color: var(--line-strong); }
+.seasons-caret { width: var(--space-16); height: var(--space-16); color: var(--ink-strong); }
+.seasons[open] .seasons-caret { transform: rotate(180deg); }
+.seasons .menu { left: 0; right: auto; }
+
+/* Pill buttons: pickers, Try again (markup adds t-button) */
+.picker, button {
   display: inline-flex; align-items: center; gap: var(--space-8); height: var(--control-height); padding: 0 var(--space-18);
   border: var(--border-hairline) solid var(--line); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink);
 }
-summary:hover, .picker:hover, button:hover { border-color: var(--line-strong); }
+.picker:hover, button:hover { border-color: var(--line-strong); }
 button { cursor: pointer; }
 
 /* Title area */
@@ -45,8 +52,9 @@ button { cursor: pointer; }
 h1 { margin: 0 0 var(--space-20); }
 
 /* Page tabs */
-.tabs { display: flex; gap: var(--space-20); box-shadow: inset 0 calc(-1 * var(--border-track)) var(--line-track); overflow-x: auto; scrollbar-width: none; }
-.tabs a { padding: var(--space-5) 0 var(--space-12); border-bottom: var(--border-tab) solid transparent;
+.page-nav { padding-top: var(--space-4); }
+.tabs { display: flex; gap: 0; box-shadow: inset 0 calc(-1 * var(--border-hairline)) var(--line); overflow-x: auto; scrollbar-width: none; }
+.tabs a { padding: var(--space-5) var(--space-7) var(--space-14); border-bottom: var(--border-track) solid transparent;
   color: var(--ink-faint); text-decoration: none; white-space: nowrap; }
 .tabs a:hover { color: var(--ink-strong); }
 .tabs a[aria-current] { color: var(--ink-strong); border-bottom-color: var(--ink-strong); }
@@ -59,6 +67,11 @@ main { padding-block: var(--space-28) var(--space-64); }
 .picker select { height: 100%; border: 0; background: transparent; color: var(--ink-muted); cursor: pointer; }
 .picker select:focus-visible { box-shadow: none; }
 .picker:has(select:focus-visible) { box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
+/* Pill selector (Segments): one pressed pill picks the table shown */
+.pills { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-bottom: var(--space-24); }
+.pill { height: var(--pill-height); padding: 0 var(--space-14); border-color: var(--line); background: var(--surface); color: var(--ink-strong); box-shadow: var(--shadow-raised); }
+.pill:hover { border-color: var(--line-strong); }
+.pill[aria-pressed="true"] { border-color: var(--ink-strong); background: var(--ink-strong); color: var(--surface); }
 .detail { margin: calc(-1 * var(--space-4)) 0 var(--space-20); color: var(--ink-muted); }
 .message { padding: var(--space-48) 0; text-align: center; color: var(--ink-muted); }
 .message p { margin: 0 0 var(--space-16); }
@@ -67,14 +80,20 @@ main { padding-block: var(--space-28) var(--space-64); }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 caption { padding: var(--space-8) 0 var(--space-16); text-align: left; }
-th { padding: var(--space-6) var(--space-8); border-bottom: var(--border-hairline) solid var(--line); color: var(--ink-muted); text-transform: uppercase; }
-td { height: var(--row-height); padding: var(--space-6) var(--space-8); border-bottom: var(--border-hairline) solid var(--line); white-space: nowrap; }
+/* Header: extra room under the labels, then a bold black rule */
+th { padding: var(--space-6) var(--space-8) var(--space-12); border-bottom: var(--border-track) solid var(--ink-strong); color: var(--ink-muted); text-transform: uppercase; }
+/* Rows: thinner dividers */
+td { height: var(--row-height); padding: var(--space-6) var(--space-8); border-bottom: var(--border-row) solid var(--line); white-space: nowrap; }
 th, td { text-align: center; }
-th:first-child, td:first-child { padding-left: 0; }
-th:last-child, td:last-child { padding-right: 0; }
+/* Inset the first and last columns so the lines run past the numbers */
+th:first-child, td:first-child { padding-left: var(--space-12); }
+th:last-child, td:last-child { padding-right: var(--space-16); }
 .text, .rank { text-align: left; }
 .rank { width: var(--rank-width); }
+.total { text-align: right; }
 td.total { color: var(--ink-strong); }
+/* Movement since last week, between Pos and Player */
+.move { width: var(--move-width); color: var(--ink-faint); }
 tbody tr:hover { background: var(--surface-hover); }
 tr.missed td { color: var(--ink-faint); }
 
@@ -83,9 +102,14 @@ tr.missed td { color: var(--ink-faint); }
   .inner, main { padding-inline: var(--space-24); }
   .title { padding-top: var(--space-40); }
   h1 { margin-bottom: var(--space-28); }
-  .tabs { gap: var(--space-28); }
+  .tabs a { padding-inline: var(--space-10); }
   td { height: var(--row-height-wide); padding: var(--space-7) var(--space-10); }
-  th { padding: var(--space-6) var(--space-10); }
+  th { padding: var(--space-6) var(--space-10) var(--space-12); }
+  th:first-child, td:first-child { padding-left: var(--space-16); }
+  th:last-child, td:last-child { padding-right: var(--space-24); }
+  .move { width: var(--move-width-wide); }
+  .pills { gap: var(--space-12); }
+  .pill { padding: 0 var(--space-22); }
 }
 
 /* Tappable rows (open the team panel) */
@@ -104,7 +128,7 @@ tr.tappable { cursor: pointer; }
   justify-content: center; background: var(--surface); box-shadow: var(--shadow-raised); }
 .sheet-close::before { content: '✕'; color: var(--ink-strong); }
 .sheet-head { padding-right: var(--space-52); margin-bottom: var(--space-24); }
-.sheet-head h2 { margin: 0 0 var(--space-4); overflow-wrap: anywhere; }
+.sheet-head h2 { margin: 0 0 var(--space-6); overflow-wrap: anywhere; }
 .sheet-stats { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-24); margin: 0; }
 .sheet-stats .label { color: var(--ink-muted); text-transform: uppercase; }
 .sheet-section h3 { margin: 0 0 var(--space-8); }

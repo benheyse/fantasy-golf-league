@@ -27,3 +27,25 @@ export const schedule = (year) =>
   read('schedule', { year: `eq.${year}`, status: 'eq.final' }, 'week');
 export const eventResults = (eventId) =>
   read('event_results', { event_id: `eq.${eventId}`, status: 'eq.final' }, 'finish.asc.nullslast,member');
+
+// Every team's points in every final event that counts, for working out movement.
+export const seasonResults = (year) =>
+  read('event_results', { year: `eq.${year}`, status: 'eq.final', counts: 'is.true', select: 'event_id,start_date,segment,member,total' },
+    'start_date,event_id,member');
+
+// Places each team moved since the last event: { member: +2 } means up two.
+// Ranks ties the same way the standings do (equal points share a place).
+export function movement(results) {
+  const events = [...new Set(results.map((r) => r.event_id))];
+  if (events.length < 2) return {};
+  const last = events.at(-1);
+  const rankBy = (rows) => {
+    const totals = {};
+    for (const r of rows) totals[r.member] = (totals[r.member] ?? 0) + Number(r.total);
+    const list = Object.entries(totals).map(([m, t]) => [m, Math.round(t * 100) / 100]);
+    return Object.fromEntries(list.map(([m, t]) => [m, 1 + list.filter(([, o]) => o > t).length]));
+  };
+  const now = rankBy(results);
+  const before = rankBy(results.filter((r) => r.event_id !== last));
+  return Object.fromEntries(Object.keys(now).map((m) => [m, before[m] - now[m]]));
+}

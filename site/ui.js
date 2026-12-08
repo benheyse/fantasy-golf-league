@@ -25,7 +25,8 @@ export function tiedRanks(rows) {
   return (row) => (count[row.rank] > 1 ? `T${row.rank}` : `${row.rank}`);
 }
 
-// columns: { label, get: row => text, type: 'text' | 'number' | 'total' }
+// columns: { label, get: row => text or node, type: 'rank' | 'move' | 'text' | 'number' | 'total',
+//   labelStyle: type style for the header (default t-label) }
 // options.rowClass: row => class name. options.onOpen: row => void makes each row
 // tappable; the 'text' column becomes a button so keyboards and screen readers can use it.
 export function table(caption, columns, rows, { rowClass = () => '', onOpen } = {}) {
@@ -39,7 +40,7 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen } = 
   return el('div', { className: 'table-wrap' }, el('table', {},
     el('caption', { className: 't-heading' }, caption),
     el('thead', {}, el('tr', {}, ...columns.map((c) =>
-      el('th', { scope: 'col', className: `${kind(c)} t-label` }, c.label)))),
+      el('th', { scope: 'col', className: `${kind(c)} ${c.labelStyle ?? 't-label'}` }, ...[c.label].flat())))),
     el('tbody', {}, ...rows.map((row) => {
       const tr = el('tr', { className: [rowClass(row), onOpen ? 'tappable' : ''].join(' ').trim() },
         ...columns.map((c) => el('td', { className: `${kind(c)} t-cell` }, cell(c, row))));
@@ -54,4 +55,29 @@ export function picker(label, options, selected, onPick) {
   select.value = selected;
   select.addEventListener('change', () => onPick(select.value));
   return el('label', { className: 'picker t-button' }, label, select);
+}
+
+// A row of pill buttons; the pressed one is the one shown.
+export function pills(label, options, selected, onPick) {
+  return el('div', { className: 'pills', role: 'group', 'aria-label': label }, ...options.map(([value, text]) => {
+    const pill = el('button', { type: 'button', className: 'pill t-pill', 'aria-pressed': String(String(value) === String(selected)) }, text);
+    pill.addEventListener('click', () => onPick(value));
+    return pill;
+  }));
+}
+
+// Movement column: places gained or lost since the last event.
+// change: { member: number } from data.js movement(); missing = no earlier event.
+export function moveColumn(change) {
+  return {
+    label: [el('span', { 'aria-hidden': 'true' }, '↑↓'), el('span', { className: 'sr-only' }, 'Movement since last week')],
+    labelStyle: 't-label-arrows',
+    type: 'move',
+    get: (r) => {
+      const n = change[r.member];
+      if (!n) return el('span', {}, el('span', { 'aria-hidden': 'true' }, '–'), el('span', { className: 'sr-only' }, 'No change'));
+      return el('span', {}, el('span', { 'aria-hidden': 'true' }, `${n > 0 ? '↑' : '↓'}${Math.abs(n)}`),
+        el('span', { className: 'sr-only' }, `${n > 0 ? 'Up' : 'Down'} ${Math.abs(n)}`));
+    },
+  };
 }

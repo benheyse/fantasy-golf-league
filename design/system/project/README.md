@@ -12,7 +12,7 @@ A fantasy golf league's results site, read mostly on phones. It borrows the calm
 ## Color
 
 - `surface` for every background. `ink` for text, `ink-strong` for what must win (selected tab, totals, the close ✕, the scorecard rule), `ink-muted` for labels and secondary text, `ink-faint` only for unselected tabs and missed rows.
-- Separate things with `line` hairlines, not boxes or shadows. `line-track` is only the tab track.
+- Separate things with `line` hairlines, not boxes or shadows. A black `border-track` rule marks the selected tab and the top of each table.
 - `accent` appears once per page: the season badge, with `on-accent` text. Do not use it for links or buttons.
 - Shadows only on things that float: `shadow-menu`, `shadow-sheet`, `shadow-raised`. `scrim` dims the page behind the team panel.
 

@@ -23,15 +23,21 @@ const links = [
 ];
 const tabs = Object.entries(pages).map(([key, [name]]) => el('a', { className: 't-tab', href: `#${key}` }, name));
 const main = el('main', { id: 'main' });
+// Down-arrow icon beside the Past Seasons badge.
+const caret = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+for (const [k, v] of Object.entries({ class: 'seasons-caret', viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+  'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) caret.setAttribute(k, v);
+caret.innerHTML = '<path d="M4 6l4 4 4-4"/>';
+
 document.body.append(
   el('header', {}, el('div', { className: 'inner bar' },
-    el('a', { className: 'brand t-brand', href: './' }, config.leagueName),
-    el('details', {}, el('summary', { className: 't-button' }, 'Past Seasons'),
+    el('details', { className: 'seasons' },
+      el('summary', { 'aria-label': 'Past seasons' }, el('span', { className: 'seasons-badge t-button' }, 'PS'), caret),
       el('div', { className: 'menu' }, ...links.map((l) => el('a', { className: 't-menu', href: l.url }, l.name)))))),
+  el('div', { className: 'inner page-nav' }, el('nav', { 'aria-label': 'Pages', className: 'tabs' }, ...tabs)),
   el('div', { className: 'inner title' },
     el('p', { className: 'badge t-badge' }, `${year} Season`),
-    el('h1', { className: 't-title' }, config.leagueName),
-    el('nav', { 'aria-label': 'Pages', className: 'tabs' }, ...tabs)),
+    el('h1', { className: 't-title' }, config.leagueName)),
 );
 if (season.notice) document.body.append(el('p', { className: 'inner notice t-small' }, season.notice));
 document.body.append(main);

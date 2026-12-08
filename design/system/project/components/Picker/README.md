@@ -1,6 +1,6 @@
 # Picker
 
-A pill-shaped dropdown for choosing a segment or an event, with a label inside the pill.
+A pill-shaped dropdown for choosing an event (Segments uses SegmentPills), with a label inside the pill.
 
 **Markup** (built by `picker()` in `site/ui.js`): `label.picker.t-button` containing the label text and `select.t-small`. On Events it is followed by `p.detail.t-small` (dates and segment).
 

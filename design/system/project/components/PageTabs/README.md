@@ -1,10 +1,10 @@
 # PageTabs
 
-The row of page links (Standings, Segments, Events) with a heavy underline on the selected page.
+The row of page links (Standings, Segments, Events), directly under the top bar and above the season title, with a black underline on the selected page.
 
-**Markup:** `nav.tabs > a.t-tab` per page; the selected one has `aria-current="page"`.
+**Markup:** `.inner.page-nav > nav.tabs > a.t-tab` per page; the selected one has `aria-current="page"`.
 
-**Tokens:** `ink-faint` (not selected), `ink-strong` (selected and hover), `border-tab` (underline), `border-track` + `line-track` (gray track), `space-20` / `space-28` gap, `t-tab` / `t-tab-wide`.
+**Tokens:** `ink-faint` (not selected), `ink-strong` (selected and hover), `border-track` (underline), `border-hairline` + `line` (rule under the row), `space-5`/`space-7`/`space-14` (tab padding; `space-10` sides on wider screens), `space-4` (above), `t-tab` / `t-tab-wide`.
 
 - Add a page by adding one entry to the `pages` list in `site/app.js`; the tabs follow.
 - Tabs scroll sideways on narrow screens instead of wrapping.
