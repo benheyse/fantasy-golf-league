@@ -1,8 +1,15 @@
 # Design workflow (Claude Code ⇄ Claude Design)
 
-The look of the website lives in one place: `design/system/project/tokens.json`.
-The design system in Claude (Design System artifact, "Fantasy Golf League") is a copy
-of `design/system/project/`. Claude Code knows its link.
+There are two things in Claude Design. Claude Code knows both links.
+
+- **Design system** ("Fantasy Golf League"): tokens (colors, type, spacing, lines)
+  and component cards. A copy of `design/system/project/`.
+- **Site canvas** ("Fantasy Golf League site"): an exact copy of the real site, with
+  real data, on phone (390px) and desktop (1280px) artboards: Standings, Segments,
+  Events and the team panel. Made by `npm run snapshot` into
+  `league/site-canvas/project/` (git ignores it: it holds team names).
+
+The canvas uses the site's real CSS and class names, so it looks exactly like the site.
 
 ## The rules that keep the code clean
 
@@ -14,33 +21,42 @@ of `design/system/project/`. Claude Code knows its link.
   typed color, font setting or length, an unknown token, or an unknown `t-*` class.
   A real exception needs a `token-exempt` comment on its line (there are four today).
 - When a design change has no token, we add a token. We do not add a one-off value.
+- Edits on the canvas are read as design intent, never copied as-is. A change made on
+  one table row means "all rows"; a padding change on the phone header means "the
+  header's padding on phones".
 
 ## 1. Code → Design (Claude Code)
 
-1. Run `npm run design` (refreshes the copy in `design/system/project/`).
-2. Claude publishes the changed files to the design system (index last).
+1. `npm run design` (refreshes the design system copy).
+2. `npm run snapshot` (fresh canvas screens from the real site).
+3. Claude publishes both: the design system's changed files (index last), and the
+   canvas's artboards. The canvas also gets fresh uploads of `tokens.css` and
+   `style.css` when they changed (new `/_blob/` urls go in `league/site-canvas/config.json`,
+   then snapshot again).
 
 ## 2. Polish (owner, in Claude Design)
 
-- Change tokens (colors, type styles, spacing, lines) in the Tokens view.
-- Change a component's look in `components/bundle.css` or its preview.
-- Write notes for bigger ideas in a component's README or as a comment.
+- On the **canvas**: change what you see (spacing, sizes, colors, lines, text, layout).
+  You don't need to ask Claude Design to update the design system.
+- In the **design system**: change token values directly if you prefer.
+- Leave comments or stickies for bigger ideas.
 
 ## 3. Design → Code (Claude Code)
 
-Tell Claude: "pull the design system". Claude:
+Tell Claude: "pull the design". Claude:
 
-1. Reads every file back into `design/system/project/`.
-2. Shows the git diff so we both see what changed.
-3. `bundle.css` changes: copies them into `site/style.css` first, tokens only.
-   (`npm run design` refuses to run while `bundle.css` has edits not yet copied.)
-4. Preview markup changes (new classes, layout): changes the JS in `site/`.
-5. Token changes: `npm run design -- --force` rebuilds the CSS. No code changes needed.
-6. Anything that would need a one-off value is listed and discussed first.
-7. Checks the site at phone and desktop sizes, runs `npm test`, commits, and asks
-   before publishing.
+1. Reads the canvas artboards into `league/site-canvas/pulled/` and compares them with
+   `league/site-canvas/project/` (what was sent). Reads the design system files into
+   `design/system/project/` and checks `git diff`.
+2. Lists every change it found, and how it will make each one (token value, new token,
+   CSS rule, or markup). Anything that would need a one-off is raised with you first.
+3. `bundle.css` changes go into `site/style.css` first (`npm run design` refuses to
+   run while `bundle.css` has edits not yet copied).
+4. Token changes: `npm run design -- --force`.
+5. Checks the site at phone and desktop sizes, runs `npm test`, commits, and asks
+   before publishing. Then step 1 again, so both copies match the new site.
 
 ## 4. New features
 
-Build V1 in code with existing tokens and type styles, add a component preview and
-README for it, then go back to step 1 for polish.
+Build V1 in code with existing tokens and type styles, add a component card for it,
+then go back to step 1 for polish.
