@@ -5,11 +5,13 @@ import { el } from './ui.js';
 import standings from './pages/standings.js';
 import segments from './pages/segments.js';
 import events from './pages/events.js';
+import rules from './pages/rules.js';
 
 const pages = {
   standings: ['Standings', standings],
   segments: ['Segments', segments],
   events: ['Events', events],
+  rules: ['Rules', rules],
 };
 const year = Number(document.documentElement.dataset.season);
 const season = config.seasons[year] ?? {};

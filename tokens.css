@@ -65,6 +65,7 @@
   --grip-height: 4px;
   --content-max: 1080px;
   --sheet-max: 560px;
+  --prose-max: 720px;
   --sheet-max-height: 85vh;
   --breakpoint-wide: 601px;
   --font-sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
