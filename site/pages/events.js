@@ -20,7 +20,7 @@ export default async function events({ year, id, go }) {
       { label: 'WD points', get: score('wd_points') },
       { label: 'Adjusted', get: score('adjusted_score') },
       { label: 'League points', get: score('finish_points') },
-      { label: 'Cut bonus', get: score('made_cut_bonus') },
+      { label: '6/6 Bonus', get: score('made_cut_bonus') },
       { label: 'Winner bonus', get: score('winner_bonus') },
       { label: 'Total', get: (r) => num(r.total), type: 'total' },
     ], rows, { rowClass: (r) => (r.missed ? 'missed' : '') }),
