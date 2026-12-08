@@ -1,4 +1,5 @@
 import { segmentStandings, seasonResults, movement } from '../data.js';
+import config from '../config.js';
 import { num, pills, table, tiedRanks, el, moveColumn } from '../ui.js';
 
 export default async function segments({ year, id, go }) {
@@ -18,6 +19,6 @@ export default async function segments({ year, id, go }) {
       { label: 'Points', get: (r) => num(r.points), type: 'total' },
       { label: 'Wins', get: (r) => num(r.wins) },
       { label: 'Missed', get: (r) => (Number(r.missed) ? num(r.missed) : '–') },
-    ], rows),
+    ], rows, { line: config.seasons[year]?.paidLine }),
   ];
 }

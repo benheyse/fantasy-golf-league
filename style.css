@@ -99,6 +99,9 @@ td.total { color: var(--ink-strong); }
 .move .down { color: var(--move-down); }
 tbody tr:hover { background: var(--surface-hover); }
 tr.missed td { color: var(--ink-faint); }
+/* Message row inside a table (paid line, playoff line) */
+tbody tr.line-row, tbody tr.line-row:hover { background: var(--surface-hover); }
+td.line { height: var(--row-height); padding: var(--space-6) var(--space-12); color: var(--ink-muted); text-align: center; text-transform: uppercase; white-space: normal; }
 
 /* Wider screens. Keep 601px in step with the breakpoint-wide token. */
 @media (min-width: 601px) {
