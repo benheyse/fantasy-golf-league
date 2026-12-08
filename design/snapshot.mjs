@@ -3,7 +3,7 @@
 //   npm run snapshot
 //
 // 1. Serves site/ on a local port and opens it in headless Chrome.
-// 2. For each screen (Standings, Segments, Events, team panel) copies the page's
+// 2. For each screen (Standings, Segments, Events, team panel, Rules) copies the page's
 //    real HTML, with real data, at phone (390px) and desktop (1280px) widths.
 // 3. Writes one .dc.html artboard per screen and width, plus canvas.json, to
 //    league/site-canvas/project/ (git ignores league/: it holds team names).
@@ -32,6 +32,7 @@ const screens = [
   { key: 'Segments', hash: 'segments' },
   { key: 'Events', hash: 'events' },
   { key: 'TeamPanel', hash: 'standings', panel: true, title: 'Team panel' },
+  { key: 'Rules', hash: 'rules' },
 ];
 const fileFor = (wd, s) => (wd.key === 'Phone' && s.key === 'Standings' ? 'Main.dc.html' : `${wd.key}-${s.key}.dc.html`);
 
@@ -79,7 +80,8 @@ const settled = `new Promise((done) => {
   let last = '', same = 0;
   const t = setInterval(() => {
     const h = document.body.innerHTML;
-    if (h === last && document.querySelector('table')) { if (++same >= 4) { clearInterval(t); done(true); } }
+    const ready = document.querySelector('main')?.children.length && !document.querySelector('main [role=status]');
+    if (h === last && ready) { if (++same >= 4) { clearInterval(t); done(true); } }
     else { same = 0; last = h; }
   }, 250);
   setTimeout(() => { clearInterval(t); done(false); }, 20000);
@@ -179,6 +181,18 @@ const index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')
 };
 const phoneRowH = Math.max(...shots.filter((x) => x.wd.key === 'Phone').map((x) => boardsNow[fileFor(x.wd, x.s)].h));
 const rowY = { Phone: 0, Desktop: phoneRowH + 120 + 300 };
+// A screen added to a canvas that already has frames goes in a new column to the right of
+// everything, phone then desktop side by side, so it never covers a frame.
+const firstRun = Object.keys(index.boards).length === 0;
+let right = Math.max(0, ...Object.values(index.boards).map((f) => f.x + f.w + 80));
+for (const s of screens) {
+  for (const wd of widths) {
+    const file = fileFor(wd, s);
+    if (firstRun || index.boards[file]) continue;
+    index.boards[file] = { x: right, y: 0, ...boardsNow[file] };
+    right += boardsNow[file].w + 80;
+  }
+}
 for (const wd of widths) {
   screens.forEach((s, i) => {
     const file = fileFor(wd, s); const b = boardsNow[file];
