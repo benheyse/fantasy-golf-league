@@ -10,9 +10,11 @@ export default async function events({ year, id, go }) {
   const parts = [date(event.start_date, event.end_date)];
   if (event.segment !== null) parts.push(`Segment ${event.segment}`);
   if (!event.counts) parts.push('Does not count toward the season');
+  const winner = event.winner?.name;
   return [
-    picker('Event', list.map((e) => [e.id, `${e.week}. ${e.name}`]), event.id, (v) => go('events', v)),
-    el('p', { className: 'detail t-small' }, parts.join(' · ')),
+    picker('Select Event', list.map((e) => [e.id, `${e.week}. ${e.name}`]), event.id, (v) => go('events', v)),
+    el('p', { className: 'detail t-small' }, parts.join(' · '),
+      ...(winner ? [el('br'), 'Winner: ', el('span', { className: 'winner' }, winner)] : [])),
     table(`${event.name} results`, [
       { label: 'Pos', get: (r) => (r.missed ? '–' : `${r.is_tied ? 'T' : ''}${r.finish}`), type: 'rank' },
       { label: 'Player', get: (r) => r.member + (r.missed ? ' (missed)' : ''), type: 'text' },

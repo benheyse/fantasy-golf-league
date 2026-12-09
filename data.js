@@ -24,7 +24,7 @@ export const seasonStandings = (year) =>
 export const segmentStandings = (year) =>
   read('segment_standings', { year: `eq.${year}` }, 'segment,rank,member');
 export const schedule = (year) =>
-  read('schedule', { year: `eq.${year}`, status: 'eq.final' }, 'week');
+  read('schedule', { year: `eq.${year}`, status: 'eq.final', select: '*,winner:golfers(name)' }, 'week');
 export const eventResults = (eventId) =>
   read('event_results', { event_id: `eq.${eventId}`, status: 'eq.final' }, 'finish.asc.nullslast,member');
 

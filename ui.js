@@ -60,11 +60,14 @@ export function messageRow(text, span, link) {
   return el('tr', { className: 'line-row' }, el('td', { className: 'line t-line', colSpan: span }, text, ...more));
 }
 
+// label shows above the pill, e.g. "Select Event".
 export function picker(label, options, selected, onPick) {
-  const select = el('select', { className: 't-small' }, ...options.map(([value, text]) => el('option', { value }, text)));
+  const select = el('select', { id: 'picker', className: 't-small' }, ...options.map(([value, text]) => el('option', { value }, text)));
   select.value = selected;
   select.addEventListener('change', () => onPick(select.value));
-  return el('label', { className: 'picker t-button' }, label, select);
+  return el('div', { className: 'field' },
+    el('label', { className: 'field-label t-label', htmlFor: 'picker' }, label),
+    el('span', { className: 'picker' }, select));
 }
 
 // A row of pill buttons; the pressed one is the one shown.
