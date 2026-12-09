@@ -2,7 +2,7 @@
 
 The leaderboard: a heading, small capital column labels over a black rule, then one row per team with thin dividers.
 
-**Markup** (built by `table()` in `site/ui.js`): `.table-wrap > table > caption.t-heading`, `th.<kind>.t-label`, `td.<kind>.t-cell`. Column kinds: `rank` (left, `rank-width`), `move` (movement since the last event, `move-width`; uneven side padding sits the arrow 2px nearer Pos than Player), `text` (player, left), `number` (centered), `total` (centered, `ink-strong`). Rows that open the player panel get `tr.tappable` and the name becomes `button.row-open`. A missed event gets `tr.missed`.
+**Markup** (built by `table()` in `site/ui.js`): `.table-wrap > table > caption.t-heading`, `th.<kind>.t-label`, `td.<kind>.t-cell`. Column kinds: `rank` (left, `rank-width` on phones, `rank-width-wide` wider), `move` (movement since the last event, `move-width`; uneven side padding sits the arrow 2px nearer Pos than Player), `text` (player, left), `number` (centered), `total` (centered, `ink-strong`). Rows that open the player panel get `tr.tappable` and the name becomes `button.row-open`. A missed event gets `tr.missed`.
 
 **Movement column** (`moveColumn()` in `site/ui.js`): header `th.move.t-label-arrows` showing ↑↓; cells show ↑2 in `move-up` (green, `span.up`), ↓1 in `move-down` (red, `span.down`) or – in `ink-faint`, each with hidden words for screen readers. Standings and Segments use it; it compares places now with places before the last event.
 

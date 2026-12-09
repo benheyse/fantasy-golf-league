@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-08T23:58:33Z",
+    "at": "2026-12-09T00:04:58Z",
     "by": "Claude",
-    "note": "TeamPanel renamed PlayerPanel; polish from Claude Design: stats row, bonus cards, pill tabs, Total row, SVG close",
+    "note": "Narrower POS column on phones (rank-width 44px, rank-width-wide 64px)",
     "via": "Claude Code"
   },
   "layout": "files",
