@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-09T00:11:51Z",
+    "at": "2026-12-09T00:17:38Z",
     "by": "Claude",
-    "note": "Picker: Select Event label above; winner line in brand-blue (icon-tile renamed brand-blue)",
+    "note": "SeasonTitle: showTitle per season; 2026 hides the league name",
     "via": "Claude Code"
   },
   "layout": "files",

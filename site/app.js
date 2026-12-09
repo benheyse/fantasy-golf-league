@@ -39,7 +39,7 @@ document.body.append(
     el('div', { className: 'inner page-nav' }, el('nav', { 'aria-label': 'Pages', className: 'tabs' }, ...tabs))),
   el('div', { className: 'inner title' },
     el('p', { className: 'badge t-badge' }, `${year} Season`),
-    el('h1', { className: 't-title' }, config.leagueName)),
+    el('h1', { className: season.showTitle === false ? 'sr-only' : 't-title' }, config.leagueName)),
 );
 if (season.notice) document.body.append(el('p', { className: 'inner notice t-small' }, season.notice));
 document.body.append(main);

@@ -10,6 +10,7 @@ export default {
   seasons: {
     2026: {
       notice: '', // a short message shown under the header; '' hides it
+      showTitle: false, // false hides the league name under the season badge (screen readers still get it)
       // Message rows inside tables. A line goes under the last player at or above its place
       // (players tied at that place stay above it).
       paidLine: { place: 3, text: 'Top 3 are paid' }, // Segments; null hides it
