@@ -63,7 +63,8 @@ h1 { margin: 0 0 var(--space-20); }
 .notice { margin-top: var(--space-16); color: var(--ink-muted); }
 main { padding-block: var(--space-28) var(--space-64); }
 
-/* Pickers (Segment / Event) */
+/* Picker (Events): a small label above a pill dropdown */
+.field-label { display: block; margin-bottom: var(--space-8); color: var(--ink-muted); text-transform: uppercase; }
 .picker { margin-bottom: var(--space-16); padding-right: var(--space-8); }
 .picker select { height: 100%; border: 0; background: transparent; color: var(--ink-muted); cursor: pointer; }
 .picker select:focus-visible { box-shadow: none; }
@@ -74,6 +75,7 @@ main { padding-block: var(--space-28) var(--space-64); }
 .pill:hover { border-color: var(--line-strong); }
 .pill[aria-pressed="true"], .pill[aria-selected="true"] { border-color: var(--ink-strong); background: var(--ink-strong); color: var(--surface); }
 .detail { margin: calc(-1 * var(--space-4)) 0 var(--space-20); color: var(--ink-muted); }
+.detail .winner { color: var(--brand-blue); }
 .message { padding: var(--space-48) 0; text-align: center; color: var(--ink-muted); }
 .message p { margin: 0 0 var(--space-16); }
 
@@ -152,7 +154,7 @@ tr.tappable { cursor: pointer; }
 .stat-card-body { display: flex; align-items: center; gap: var(--space-12); }
 .stat-card-body > span:last-child { display: flex; flex-direction: column; }
 .stat-card-icon { display: flex; flex: none; align-items: center; justify-content: center; width: var(--control-height); height: var(--control-height);
-  border-radius: var(--radius-tile); background: var(--icon-tile); color: var(--on-icon-tile); }
+  border-radius: var(--radius-tile); background: var(--brand-blue); color: var(--on-brand-blue); }
 .stat-card-unit { color: var(--ink-muted); }
 .sheet-section h3 { margin: 0 0 var(--space-8); }
 /* Pill tabs; every tab's list shares one cell so the panel keeps its height */
