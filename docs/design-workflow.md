@@ -6,7 +6,7 @@ There are two things in Claude Design. Claude Code knows both links.
   and component cards. A copy of `design/system/project/`.
 - **Site canvas** ("Fantasy Golf League site"): an exact copy of the real site, with
   real data, on phone (390px) and desktop (1280px) artboards: Standings, Segments,
-  Events and the team panel. Made by `npm run snapshot` into
+  Events and the player panel. Made by `npm run snapshot` into
   `league/site-canvas/project/` (git ignores it: it holds team names).
 
 The canvas uses the site's real CSS and class names, so it looks exactly like the site.
@@ -44,6 +44,9 @@ The canvas uses the site's real CSS and class names, so it looks exactly like th
 ## 3. Design → Code (Claude Code)
 
 Tell Claude: "pull the design". Claude:
+
+If Claude Design made a new design file instead of editing the site canvas (it may be
+named just "Design"), Claude finds it in the list of recent artifacts and pulls from there.
 
 1. Reads the canvas artboards into `league/site-canvas/pulled/` and compares them with
    `league/site-canvas/project/` (what was sent). If Claude Design changed the CSS, the

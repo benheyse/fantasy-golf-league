@@ -33,7 +33,7 @@ export const seasonResults = (year) =>
   read('event_results', { year: `eq.${year}`, status: 'eq.final', counts: 'is.true', select: 'event_id,start_date,segment,member,total' },
     'start_date,event_id,member');
 
-// Events where a team won or got a bonus, for the team panel. Only events that count,
+// Events where a team won or got a bonus, for the player panel. Only events that count,
 // so the lists add up to the standings.
 export const seasonHighlights = (year) =>
   read('event_results', { year: `eq.${year}`, status: 'eq.final', counts: 'is.true',

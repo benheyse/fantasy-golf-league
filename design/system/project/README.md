@@ -14,7 +14,7 @@ A fantasy golf league's results site, read mostly on phones. It borrows the calm
 - `surface` for every background. `ink` for text, `ink-strong` for what must win (selected tab, totals, the close ✕, the scorecard rule), `ink-muted` for labels and secondary text, `ink-faint` only for unselected tabs and missed rows.
 - Separate things with `line` hairlines, not boxes or shadows. A black `border-track` rule marks the selected tab and the top of each table.
 - `accent` appears once per page: the season badge, with `on-accent` text. Do not use it for links or buttons.
-- Shadows only on things that float: `shadow-menu`, `shadow-sheet`, `shadow-raised`. `scrim` dims the page behind the team panel.
+- Shadows only on things that float: `shadow-menu`, `shadow-sheet`, `shadow-raised`. `scrim` dims the page behind the player panel.
 
 ## Type
 
@@ -25,15 +25,15 @@ A fantasy golf league's results site, read mostly on phones. It borrows the calm
 ## Space, shape, layout
 
 - Spacing tokens are named by their size in pixels (`space-16` is 16px). Use the scale; to change one spot alone, give it its own token rather than a one-off number.
-- Pills (`radius-pill`) for every control; `radius-xl` for the team panel; small radii for the badge and menu.
+- Pills (`radius-pill`) for every control; `radius-xl` for the player panel; small radii for the badge and menu.
 - Content is at most `content-max` wide with `space-16` gutters on phones and `space-24` on wider screens.
-- Phones first. Tables keep about four or five columns on a phone; anything more belongs in the TeamPanel.
+- Phones first. Tables keep about four or five columns on a phone; anything more belongs in the PlayerPanel.
 
 ## Interaction
 
 - Keyboard focus is a soft `focus-ring` halo `focus-width` wide; mouse clicks show none.
 - Hover darkens pill borders to `line-strong` and rows to `surface-hover`.
-- The team panel slides up on phones; menus and panels close on Esc, outside taps and page changes.
+- The player panel slides up on phones; menus and panels close on Esc, outside taps and page changes.
 
 ## Changing the system
 

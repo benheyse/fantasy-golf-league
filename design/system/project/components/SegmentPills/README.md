@@ -9,3 +9,4 @@ A row of small pill buttons for choosing a segment; the selected one is filled b
 - The consumer supplies the label, the options as value/text pairs, the selected value, and what happens on tap.
 - Choosing a pill changes the page address, so the choice can be shared as a link.
 - Use for a few short choices. For long lists (Events) use the Picker.
+- The PlayerPanel uses the same pills as tabs: `button.pill[role=tab][aria-selected]`, with 12px side padding.

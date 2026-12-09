@@ -3,7 +3,7 @@
 //   npm run snapshot
 //
 // 1. Serves site/ on a local port and opens it in headless Chrome.
-// 2. For each screen (Standings, Segments, Events, team panel, Rules) copies the page's
+// 2. For each screen (Standings, Segments, Events, player panel, Rules) copies the page's
 //    real HTML, with real data, at phone (390px) and desktop (1280px) widths.
 // 3. Writes one .dc.html artboard per screen and width, plus canvas.json, to
 //    league/site-canvas/project/ (git ignores league/: it holds team names).
@@ -31,7 +31,7 @@ const screens = [
   { key: 'Standings', hash: 'standings' },
   { key: 'Segments', hash: 'segments' },
   { key: 'Events', hash: 'events' },
-  { key: 'TeamPanel', hash: 'standings', panel: true, title: 'Team panel' },
+  { key: 'PlayerPanel', hash: 'standings', panel: true, title: 'Player panel' },
   { key: 'Rules', hash: 'rules' },
 ];
 const fileFor = (wd, s) => (wd.key === 'Phone' && s.key === 'Standings' ? 'Main.dc.html' : `${wd.key}-${s.key}.dc.html`);
@@ -113,7 +113,7 @@ try {
         if (dialog) dialog.remove();
         return { page: document.body.innerHTML, panel, height: document.documentElement.scrollHeight };
       })()`);
-      if (s.panel && !got.panel) throw new Error('The team panel did not open');
+      if (s.panel && !got.panel) throw new Error('The player panel did not open');
       shots.push({ wd, s, ...got });
       console.log(`captured ${wd.key} ${s.key}`);
     }

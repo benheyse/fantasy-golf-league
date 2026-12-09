@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-08T23:34:37Z",
+    "at": "2026-12-08T23:58:33Z",
     "by": "Claude",
-    "note": "TeamPanel tabs: Money, 6/6 Bonus, Winner Bonus, Wins",
+    "note": "TeamPanel renamed PlayerPanel; polish from Claude Design: stats row, bonus cards, pill tabs, Total row, SVG close",
     "via": "Claude Code"
   },
   "layout": "files",
