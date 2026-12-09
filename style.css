@@ -115,6 +115,7 @@ td.line { height: var(--row-height); padding: var(--space-6) var(--space-12); co
   th { padding: var(--space-6) var(--space-10) var(--space-12); }
   th:first-child, td:first-child { padding-left: var(--space-16); }
   th:last-child, td:last-child { padding-right: var(--space-24); }
+  .rank { width: var(--rank-width-wide); }
   .move { width: var(--move-width-wide); padding-left: var(--space-8); padding-right: var(--space-12); }
   .pills { gap: var(--space-12); }
   .pill { padding: 0 var(--space-22); }
