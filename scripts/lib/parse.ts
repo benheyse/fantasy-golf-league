@@ -114,3 +114,79 @@ export function wdFloor(winnerPoints: number, hasCut: boolean, ownPoints: number
   const target = Math.round(winnerPoints * pct / 100 * 2) / 2;
   return { pct, target, credit: Math.max(0, target - ownPoints) };
 }
+
+// ---- Season schedule sheet ----------------------------------------------------------
+// Columns: Event #, Name, Date (start), Segment, Signature Event?, Points, Type, 1st..10th.
+// Rows without an Event # are skipped (side contests, playoffs), except "Seg N ..." prize rows.
+// Prize cell: a number = amount, TBD = not decided yet, blank = no prize.
+export type ScheduleEvent = { num: number; name: string; start_date: string; end_date: string; segment: number;
+  chart: string; cut_type: 'cut' | 'no_cut' | 'mini_cut'; signature: boolean };
+export type PlannedPrize = { event?: string; segment?: number; place: number; amount: number | null };
+export type Schedule = { events: ScheduleEvent[]; prizes: PlannedPrize[]; skipped: string[]; problems: string[] };
+
+const isoDay = (d: Date) => d.toISOString().slice(0, 10);
+function toDate(v: unknown): Date | null {
+  if (v instanceof Date) return v;
+  if (typeof v === 'number') return new Date(Date.UTC(1899, 11, 30) + v * 86400000); // Excel day number
+  if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)) return new Date(v.slice(0, 10) + 'T00:00:00Z');
+  return null;
+}
+export function cutType(v: unknown): ScheduleEvent['cut_type'] | null {
+  const t = String(v ?? '').trim().toLowerCase();
+  if (/^no[\s-]*cut/.test(t)) return 'no_cut';
+  if (/^mini/.test(t)) return 'mini_cut';
+  if (/^cut/.test(t)) return 'cut';
+  return null;
+}
+
+export function parseSchedule(rows: unknown[][]): Schedule {
+  const out: Schedule = { events: [], prizes: [], skipped: [], problems: [] };
+  const head = (rows[0] ?? []).map(h => String(h ?? '').trim().toLowerCase());
+  const col = (re: RegExp) => head.findIndex(h => re.test(h));
+  const c = { num: col(/^event\s*#/), name: col(/^name$/), date: col(/^date$/), seg: col(/^segment$/),
+    sig: col(/^signature/), pts: col(/^points?$|^pts$/), type: col(/^type$/) };
+  const missing = Object.entries(c).filter(([k, i]) => i < 0 && !['sig', 'pts'].includes(k)).map(([k]) => k);
+  if (missing.length) { out.problems.push(`Missing columns: ${missing.join(', ')}`); return out; }
+  const places = head.flatMap((h, i) => { const m = h.match(/^(\d+)(st|nd|rd|th)$/); return m ? [{ i, place: +m[1] }] : []; });
+
+  const prizesOf = (r: unknown[], label: string, where: { event?: string; segment?: number }) => {
+    for (const { i, place } of places) {
+      const v = r[i];
+      if (v == null || v === '') continue;
+      if (typeof v === 'number') out.prizes.push({ ...where, place, amount: v });
+      else if (/^tbd$/i.test(String(v).trim())) out.prizes.push({ ...where, place, amount: null });
+      else out.problems.push(`${label}: prize "${v}" is not a number or TBD`);
+    }
+  };
+
+  for (const r of rows.slice(1)) {
+    const name = String(r[c.name] ?? '').trim();
+    const num = r[c.num];
+    if (typeof num === 'number' || /^\d+$/.test(String(num ?? '').trim())) {
+      const start = toDate(r[c.date]);
+      const segment = Number(String(r[c.seg] ?? '').match(/\d+/)?.[0]);
+      const type = cutType(r[c.type]);
+      if (!name) { out.problems.push(`Event #${num}: no name`); continue; }
+      if (!start) { out.problems.push(`${name}: date is missing or not a date`); continue; }
+      if (!segment) out.problems.push(`${name}: segment is missing`);
+      if (!type) out.problems.push(`${name}: type "${r[c.type] ?? ''}" must be Cut, No Cut or Mini Cut`);
+      // Every tournament runs 4 days, so it ends 3 days after it starts.
+      out.events.push({ num: Number(num), name, start_date: isoDay(start), end_date: isoDay(new Date(+start + 3 * 86400000)),
+        segment, chart: String((c.pts >= 0 ? r[c.pts] : null) ?? '').trim() || 'Regular', cut_type: type ?? 'cut',
+        signature: c.sig >= 0 && /^y/i.test(String(r[c.sig] ?? '').trim()) });
+      prizesOf(r, name, { event: name });
+    } else if (/^seg(ment)?\s*\d+/i.test(name)) {
+      prizesOf(r, name, { segment: Number(name.match(/\d+/)![0]) });
+    } else if (name) out.skipped.push(name);
+  }
+
+  const seen = new Set<string>();
+  for (const e of out.events) {
+    if (seen.has(e.name.toLowerCase())) out.problems.push(`${e.name} is listed twice`);
+    seen.add(e.name.toLowerCase());
+  }
+  const byDate = [...out.events].sort((a, b) => a.start_date.localeCompare(b.start_date));
+  byDate.forEach((e, i) => { if (e.num !== i + 1) out.problems.push(`${e.name}: Event # is ${e.num}, but by date it is ${i + 1}`); });
+  if (!out.events.length) out.problems.push('No events found');
+  return out;
+}

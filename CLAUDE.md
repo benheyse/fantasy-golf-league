@@ -15,6 +15,7 @@
 - "No Cut" teams or bonus = all 6 golfers made the cut (owner's term).
 - Open reminders are in `league/to-do.md`. Read it at the start of data work and remind the owner.
 - Next: website features (website chat, `site/` only; never changes scores or the database), then 2027 setup and the starter kit. Status and history: `league/2026-build-plan.md`.
+- Schedule: the owner's sheet (`imports/YEAR/`; Event #, Name, Date, Segment, Signature Event?, Points, Type, 1st–10th) loads with `schedule FILE --year` (safe to rerun). Rows with no Event # (Zurich, playoffs) are skipped. It makes draft events ahead of time; `save` then fills them. `planned_prizes` = plan (blank amount = TBD); `payouts` = what was won. The public reads the full schedule only through `season_schedule(year)`; Events, Standings and Segments still show published events only.
 - `withdrawal_exceptions`: one-off override that skips one team's withdrawal credit. Used once, for Amex 2026. Don't use it again unless the owner asks. Leave it out of the shared starter kit.
 - The GitHub repo is public. Never commit team names, league files, `League Sharing Advice*`, or `.env`. Website is served from the `gh-pages` branch.
 - Points never carry over. Each season stands alone (owner confirmed).

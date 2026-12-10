@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addManual, missedCutBonus, parseContest, rowsToCsv, wdFloor } from '../scripts/lib/parse.ts';
+import { addManual, cutType, missedCutBonus, parseContest, parseSchedule, rowsToCsv, wdFloor } from '../scripts/lib/parse.ts';
 
 const head = 'Rank,EntryId,EntryName,TimeRemaining,Points,Lineup,,Player,Roster Position,%Drafted,FPTS\n';
 const right = ['A a', 'B b', 'C c', 'D d', 'E e', 'F f'];
@@ -47,4 +47,23 @@ test('a blank rank is allowed', () => {
   const t = file().split('\n'); t[1] = ',' + t[1].split(',').slice(1).join(',');
   const c = parseContest(t.join('\n'));
   assert.equal(c.problems.length, 0); assert.equal(c.entries[0].rank, null);
+});
+
+test('schedule sheet', () => {
+  const head = ['Event #', 'Name', 'Date', 'Segment', 'Signature Event?', 'Points', 'Type', '1st', '2nd', '3rd'];
+  const s = parseSchedule([head,
+    [1, 'Sentry', new Date('2027-01-27T00:00:00Z'), 'Seg 1', 'No', null, 'Cut (54 Holes)', null, null, null],
+    [2, 'Genesis', new Date('2027-02-04T00:00:00Z'), 'Seg 1', 'Yes', 'Major', 'Mini-Cut*', 150, 'TBD', null],
+    [null, 'Seg 1 Top 3 Payout', new Date('2027-02-09T00:00:00Z'), null, null, null, null, 250, 125, 75],
+    [null, 'Zurich', new Date('2027-02-11T00:00:00Z'), 'Seg 1', 'No', null, 'Cut', 100, null, null],
+    ['29a', 'St. Jude', new Date('2027-08-12T00:00:00Z'), 'Playoff', 'No', null, 'No Cut', null, null, null]]);
+  assert.deepEqual(s.problems, []);
+  assert.deepEqual(s.skipped, ['Zurich', 'St. Jude']);
+  assert.deepEqual(s.events.map(e => [e.name, e.start_date, e.end_date, e.segment, e.chart, e.cut_type, e.signature]),
+    [['Sentry', '2027-01-27', '2027-01-30', 1, 'Regular', 'cut', false], ['Genesis', '2027-02-04', '2027-02-07', 1, 'Major', 'mini_cut', true]]);
+  assert.deepEqual(s.prizes, [{ event: 'Genesis', place: 1, amount: 150 }, { event: 'Genesis', place: 2, amount: null },
+    { segment: 1, place: 1, amount: 250 }, { segment: 1, place: 2, amount: 125 }, { segment: 1, place: 3, amount: 75 }]);
+  assert.equal(cutType('No Cut'), 'no_cut');
+  const bad = parseSchedule([head, [2, 'X', new Date('2027-01-01T00:00:00Z'), 'Seg 1', 'No', null, 'Shootout', 'lots', null, null]]);
+  assert.equal(bad.problems.length, 3); // wrong number, bad type, bad prize
 });

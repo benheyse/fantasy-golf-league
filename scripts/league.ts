@@ -4,13 +4,15 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { parseArgs } from 'node:util';
 import readExcel from 'read-excel-file/node';
-import { addManual, missedCutBonus, parseContest, rowsToCsv, wdFloor } from './lib/parse.ts';
+import { addManual, missedCutBonus, parseContest, parseSchedule, rowsToCsv, wdFloor } from './lib/parse.ts';
 
 const HELP = `Commands (add --year and --event to all weekly ones):
   setup league/2026.json                 create a season
+  schedule FILE.xlsx --year              save the season's schedule and planned prizes (safe to run again)
   preview FILE  --year --event           check a file, save nothing
   save FILE     --year --event --start 2026-01-15 --end 2026-01-18 --segment 1
                 [--chart Major] [--no-cut] [--no-count] [--replace]
+                (event already on the schedule? dates, segment, chart and cut come from there)
                 [--manual FILE.json]       lineups for people who could not use DraftKings
   winner "Golfer" --year --event         set the tournament winner
   cut team1 team2 --year --event         set the full list of 6-of-6 teams (none = clear)
@@ -34,7 +36,7 @@ const HELP = `Commands (add --year and --event to all weekly ones):
 const { positionals, values: o } = parseArgs({
   allowPositionals: true,
   options: { year: { type: 'string' }, event: { type: 'string' }, start: { type: 'string' }, end: { type: 'string' },
-    segment: { type: 'string' }, chart: { type: 'string', default: 'Regular' }, note: { type: 'string' },
+    segment: { type: 'string' }, chart: { type: 'string' }, note: { type: 'string' },
     'no-cut': { type: 'boolean' }, 'no-count': { type: 'boolean' }, replace: { type: 'boolean' }, manual: { type: 'string' },
     points: { type: 'string' }, 'new-golfer': { type: 'boolean' }, kind: { type: 'string' }, date: { type: 'string' } },
 });
@@ -121,13 +123,36 @@ switch (cmd) {
     console.log(`Season created (id ${id})`); break;
   }
   case 'preview': await load(need(args[0], 'file')); break;
+  case 'schedule': {
+    const year = need(o.year, '--year'), file = need(args[0], 'file');
+    const sheets: any = await readExcel(readFileSync(file));
+    const s = parseSchedule(sheets[0]?.data ?? sheets);
+    console.log(`${s.events.length} events, ${s.prizes.length} planned prizes. Skipped: ${s.skipped.join(', ') || 'nothing'}`);
+    if (s.problems.length) fail('Nothing was saved.\n- ' + s.problems.join('\n- '));
+    const res: any = await run(db.rpc('load_schedule', { p: { year: Number(year), events: s.events, prizes: s.prizes } }));
+    console.log(`Saved: ${res.added} new events, ${res.updated} updated, ${res.prizes} planned prizes.`);
+    const rows: any[] = await run(db.rpc('season_schedule', { p_year: Number(year) })) as any[];
+    console.table(rows.map(r => ({ '#': r.week, Event: r.name, Start: r.start_date, Seg: r.segment, Points: r.chart,
+      Type: r.cut_type, Signature: r.signature ? 'yes' : '', Posted: r.posted ? 'yes' : '' })));
+    break;
+  }
   case 'save': {
-    const start = need(o.start, '--start'), end = need(o.end, '--end'), segment = need(o.segment, '--segment'), event = need(o.event, '--event');
+    const event = need(o.event, '--event');
+    // An event already on the schedule supplies its own dates, segment, chart and cut.
+    const planned: any[] = await run(db.from('events').select('name, start_date, end_date, segment, has_cut, counts, chart:point_charts(name), season:seasons!inner(year)')
+      .eq('season.year', need(o.year, '--year'))) as any[];
+    const p = planned.find(e => e.name.toLowerCase() === event.toLowerCase());
+    if (p) for (const [flag, mine, theirs] of [['--start', o.start, p.start_date], ['--end', o.end, p.end_date], ['--segment', o.segment, String(p.segment)],
+      ['--chart', o.chart?.toLowerCase(), p.chart.name.toLowerCase()], ['--no-cut', o['no-cut'] ? 'no cut' : undefined, p.has_cut ? 'cut' : 'no cut']])
+      if (mine !== undefined && mine !== theirs) fail(`${flag} says ${mine}, but the schedule says ${theirs}. Fix one of them.`);
+    const start = p?.start_date ?? need(o.start, '--start'), end = p?.end_date ?? need(o.end, '--end');
+    const segment = p ? String(p.segment) : need(o.segment, '--segment');
+    const chart = p?.chart.name ?? o.chart ?? 'Regular', hasCut = p ? p.has_cut : !o['no-cut'];
     const file = need(args[0], 'file');
     const { c, text, hash } = await load(file);
     if (c.problems.length) fail('Nothing was saved.');
     const res: any = await run(db.rpc('import_contest', { p: { file_name: basename(file), file_hash: hash, raw_text: text, replace: o.replace ?? false,
-      event: { year: Number(o.year), name: event, start_date: start, end_date: end, segment: Number(segment), chart: o.chart, has_cut: !o['no-cut'], counts: !o['no-count'] },
+      event: { year: Number(o.year), name: p?.name ?? event, start_date: start, end_date: end, segment: Number(segment), chart, has_cut: hasCut, counts: p ? (o['no-count'] ? false : p.counts) : !o['no-count'] },
       entries: c.entries, golfers: c.golfers } }));
     console.log(res.result); await show(await getEvent()); break;
   }
@@ -259,7 +284,7 @@ switch (cmd) {
     const keys: Record<string, string[]> = { member_usernames: ['username'], season_members: ['season_id', 'member_id'],
       point_chart_rows: ['chart_id', 'finish'], golfer_aliases: ['alias'], lineup_golfers: ['entry_id', 'event_golfer_id'],
       withdrawal_exceptions: ['withdrawal_id', 'entry_id'], replacement_golfers: ['entry_id', 'withdrawn_event_golfer_id'] };
-    for (const t of ['seasons','members','member_usernames','season_members','point_charts','point_chart_rows','bonus_rules','golfers','golfer_aliases','events','imports','entries','event_golfers','lineup_golfers','withdrawals','withdrawal_exceptions','replacement_golfers','bonus_awards','payouts']) {
+    for (const t of ['seasons','members','member_usernames','season_members','point_charts','point_chart_rows','bonus_rules','golfers','golfer_aliases','events','imports','entries','event_golfers','lineup_golfers','withdrawals','withdrawal_exceptions','replacement_golfers','bonus_awards','payouts','planned_prizes']) {
       out[t] = [];
       for (let i = 0; ; i += 500) {
         let q = db.from(t).select('*');

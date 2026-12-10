@@ -176,3 +176,35 @@ test('money won: split prizes, everyone listed, public can read', async () => {
   assert.equal((await l.q('select * from payouts')).length, 3);
   await assert.rejects(l.q("insert into payouts (season_id, member_id, amount, kind, reason, won_on) values (1,1,5,'side','x','2030-01-01')"));
 });
+
+test('schedule: draft events, planned prizes, then a weekly file fills a scheduled event', async () => {
+  const l = await league(5);
+  const ev = (name: string, start_date: string, cut_type = 'cut', extra: any = {}) =>
+    ({ name, start_date, end_date: start_date, segment: 1, chart: 'Regular', cut_type, signature: false, ...extra });
+  const sched = { year: 2030, events: [ev('Test Open', '2030-02-01', 'mini_cut', { signature: true }), ev('Later Open', '2030-02-08', 'no_cut', { chart: 'Major' })],
+    prizes: [{ event: 'Test Open', place: 1, amount: 150 }, { event: 'Test Open', place: 2, amount: null }, { segment: 1, place: 1, amount: 250 }] };
+  const load = async (p: any) => ((await l.q('select load_schedule($1) r', [p]))[0].r);
+  assert.deepEqual(await load(sched), { added: 2, updated: 0, prizes: 3 });
+  assert.deepEqual(await load(sched), { added: 0, updated: 2, prizes: 3 }); // safe to run again
+  const e = await l.q("select name, has_cut, cut_type, signature, status from events order by start_date");
+  assert.deepEqual(e.map((r: any) => [r.has_cut, r.cut_type, r.signature, r.status]), [[true, 'mini_cut', true, 'draft'], [false, 'no_cut', false, 'draft']]);
+  assert.equal((await l.q('select count(*)::int n from planned_prizes where amount is null'))[0].n, 1);
+
+  // The weekly file fills the scheduled event without --replace and keeps Mini Cut.
+  await l.imp(contest([entry('team1', 100), entry('team2', 90)]));
+  assert.equal((await l.q("select count(*)::int n from events"))[0].n, 2);
+  assert.equal((await l.q("select cut_type from events where name='Test Open'"))[0].cut_type, 'mini_cut');
+  await assert.rejects(l.imp(contest([entry('team1', 100)])), /--replace/);
+
+  // Once played, the sheet must agree with it.
+  await assert.rejects(load({ ...sched, events: [ev('Test Open', '2030-02-02', 'mini_cut'), sched.events[1]] }), /does not match/);
+  await assert.rejects(load({ ...sched, events: [sched.events[1]] }), /missing from the sheet/);
+
+  // The public sees the whole schedule, but not draft events or their results.
+  await l.db.exec('reset role; set role anon');
+  assert.equal((await l.q('select count(*)::int n from events'))[0].n, 0);
+  const s = await l.q('select * from season_schedule(2030)');
+  assert.deepEqual(s.map((r: any) => [Number(r.week), r.name, r.chart, r.posted]), [[1, 'Test Open', 'Regular', false], [2, 'Later Open', 'Major', false]]);
+  assert.equal((await l.q('select count(*)::int n from planned_prizes'))[0].n, 3);
+  await assert.rejects(l.q('select load_schedule($1)', [sched]), /permission denied/);
+});
