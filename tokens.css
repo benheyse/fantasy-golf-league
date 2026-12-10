@@ -18,6 +18,7 @@
   --card-hover: #ebebeb;
   --brand-blue: #234a84;
   --on-brand-blue: #ffffff;
+  --signature-red: #c8102e;
   --scrim: rgba(0, 0, 0, 0.35);
   --shadow-menu: 0 6px 20px rgba(0, 0, 0, 0.12);
   --shadow-sheet: 0 12px 40px rgba(0, 0, 0, 0.25);
@@ -186,6 +187,13 @@
   font-size: 14px;
   line-height: 1.5;
   font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-tag {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
   letter-spacing: 0px;
 }
 .t-cell-wide {
