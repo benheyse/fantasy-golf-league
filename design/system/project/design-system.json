@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-09T00:17:38Z",
+    "at": "2026-12-10T23:30:00Z",
     "by": "Claude",
-    "note": "SeasonTitle: showTitle per season; 2026 hides the league name",
+    "note": "Schedule tab: ScheduleList component, signature-red and t-tag tokens; page tabs share the width on phones",
     "via": "Claude Code"
   },
   "layout": "files",

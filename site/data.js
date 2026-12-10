@@ -25,6 +25,12 @@ export const segmentStandings = (year) =>
   read('segment_standings', { year: `eq.${year}` }, 'segment,rank,member');
 export const schedule = (year) =>
   read('schedule', { year: `eq.${year}`, status: 'eq.final', select: '*,winner:golfers(name)' }, 'week');
+// Every event of a season, posted or not: dates, type and points chart only, no results.
+export const fullSchedule = (year) =>
+  read('rpc/season_schedule', { p_year: year }, 'week');
+// Prizes the owner plans to pay. A blank amount means not decided yet.
+export const plannedPrizes = (year) =>
+  read('planned_prizes', { select: 'event_id,segment,place,amount,season:seasons!inner(year)', 'season.year': `eq.${year}` }, 'place');
 export const eventResults = (eventId) =>
   read('event_results', { event_id: `eq.${eventId}`, status: 'eq.final' }, 'finish.asc.nullslast,member');
 

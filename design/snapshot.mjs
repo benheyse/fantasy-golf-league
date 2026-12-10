@@ -3,7 +3,7 @@
 //   npm run snapshot
 //
 // 1. Serves site/ on a local port and opens it in headless Chrome.
-// 2. For each screen (Standings, Segments, Events, player panel, Rules) copies the page's
+// 2. For each screen (Standings, Segments, Events, player panel, Rules, Schedule) copies the page's
 //    real HTML, with real data, at phone (390px) and desktop (1280px) widths.
 // 3. Writes one .dc.html artboard per screen and width, plus canvas.json, to
 //    league/site-canvas/project/ (git ignores league/: it holds team names).
@@ -33,6 +33,7 @@ const screens = [
   { key: 'Events', hash: 'events' },
   { key: 'PlayerPanel', hash: 'standings', panel: true, title: 'Player panel' },
   { key: 'Rules', hash: 'rules' },
+  { key: 'Schedule', hash: 'schedule' },
 ];
 const fileFor = (wd, s) => (wd.key === 'Phone' && s.key === 'Standings' ? 'Main.dc.html' : `${wd.key}-${s.key}.dc.html`);
 
