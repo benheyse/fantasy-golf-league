@@ -26,11 +26,14 @@ export function tiedRanks(rows) {
 }
 
 // columns: { label, get: row => text or node, type: 'rank' | 'move' | 'text' | 'number' | 'total',
-//   labelStyle: type style for the header (default t-label) }
+//   labelStyle: type style for the header (default styles.label) }
+// options.styles: type styles for { caption, label, cell } (default t-heading, t-label, t-cell).
 // options.rowClass: row => class name. options.onOpen: row => void makes each row
 // tappable; the 'text' column becomes a button so keyboards and screen readers can use it.
 // options.line: { place, text, link? } adds a message row under the last row ranked at or above place.
-export function table(caption, columns, rows, { rowClass = () => '', onOpen, line } = {}) {
+const TABLE_STYLES = { caption: 't-heading', label: 't-label', cell: 't-cell' };
+export function table(caption, columns, rows, { rowClass = () => '', onOpen, line, styles = {} } = {}) {
+  const s = { ...TABLE_STYLES, ...styles };
   if (!rows.length) return el('p', { className: 'message' }, 'No results yet.');
   const kind = (column) => column.type ?? 'number';
   const cell = (column, row) => {
@@ -39,12 +42,12 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen, lin
     return el('button', { type: 'button', className: 'row-open', 'aria-haspopup': 'dialog' }, value);
   };
   return el('div', { className: 'table-wrap' }, el('table', {},
-    el('caption', { className: 't-heading' }, caption),
+    el('caption', { className: s.caption }, caption),
     el('thead', {}, el('tr', {}, ...columns.map((c) =>
-      el('th', { scope: 'col', className: `${kind(c)} ${c.labelStyle ?? 't-label'}` }, ...[c.label].flat())))),
+      el('th', { scope: 'col', className: `${kind(c)} ${c.labelStyle ?? s.label}` }, ...[c.label].flat())))),
     el('tbody', {}, ...rows.flatMap((row, i) => {
       const tr = el('tr', { className: [rowClass(row), onOpen ? 'tappable' : ''].join(' ').trim() },
-        ...columns.map((c) => el('td', { className: `${kind(c)} t-cell` }, cell(c, row))));
+        ...columns.map((c) => el('td', { className: `${kind(c)} ${s.cell}` }, cell(c, row))));
       if (onOpen) tr.addEventListener('click', () => onOpen(row));
       const next = rows[i + 1];
       const lineHere = line && row.rank <= line.place && next && next.rank > line.place;
