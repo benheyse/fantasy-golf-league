@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-11T19:30:00Z",
+    "at": "2026-12-11T20:00:00Z",
     "by": "Claude",
-    "note": "Schedule tab: on phones, segment prizes go on a second line under End of Segment N",
+    "note": "Table cells 1px smaller (t-cell 13px, t-cell-wide 14px); Rules page gets its own t-rules-* styles, 2px under before",
     "via": "Claude Code"
   },
   "layout": "files",

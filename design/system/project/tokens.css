@@ -185,14 +185,14 @@
 }
 .t-cell {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.5;
   font-weight: 400;
   letter-spacing: 0px;
 }
 .t-cell-wide {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
   font-weight: 400;
   letter-spacing: 0px;
@@ -229,6 +229,69 @@
   font-family: var(--font-script);
   font-size: 11px;
   line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-rules-body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-rules-heading {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.t-rules-heading-wide {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.t-rules-subheading {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.19px;
+}
+.t-rules-note {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-rules-detail {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-rules-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+}
+.t-rules-cell {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-rules-cell-wide {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
   font-weight: 400;
   letter-spacing: 0px;
 }
@@ -291,7 +354,7 @@
   }
   .t-cell {
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.5;
     font-weight: 400;
     letter-spacing: 0px;
@@ -306,6 +369,20 @@
   .t-schedule-prize {
     font-family: var(--font-sans);
     font-size: 10px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 0px;
+  }
+  .t-rules-heading {
+    font-family: var(--font-sans);
+    font-size: 26px;
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+  }
+  .t-rules-cell {
+    font-family: var(--font-sans);
+    font-size: 13px;
     line-height: 1.5;
     font-weight: 400;
     letter-spacing: 0px;

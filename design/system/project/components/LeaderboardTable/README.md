@@ -12,3 +12,5 @@ The leaderboard: a heading, small capital column labels over a black rule, then 
 - On phones keep a table to about four or five columns; put the rest in the PlayerPanel.
 - Numbers use tabular figures so columns line up.
 - Show a zero that means "none" (such as Missed) as – so the table looks calmer.
+
+Cells use `t-cell` (13px phones, 14px wider). The Rules page passes `styles` to `table()` so its tables use the smaller `t-rules-*` styles instead.
