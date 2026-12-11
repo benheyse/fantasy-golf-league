@@ -11,11 +11,12 @@ export default async function events({ year, id, go }) {
   if (event.segment !== null) parts.push(`Segment ${event.segment}`);
   if (!event.counts) parts.push('Does not count toward the season');
   const winner = event.winner?.name;
-  return [
-    picker('Select Event', list.map((e) => [e.id, `${e.week}. ${e.name}`]), event.id, (v) => go('events', v)),
-    el('p', { className: 'detail t-small' }, parts.join(' · '),
-      ...(winner ? [el('br'), 'Winner: ', el('span', { className: 'winner' }, winner)] : [])),
-    table(`${event.name} results`, [
+  const detail = el('p', { className: 'detail t-small' }, parts.join(' · '),
+    ...(winner ? [el('br'), 'Winner: ', el('span', { className: 'winner' }, winner)] : []));
+  // The picker sits in the title row, beside the season badge.
+  const title = picker('Select Event', list.map((e) => [e.id, `${e.week}. ${e.name}`]), event.id, (v) => go('events', v));
+  return { title, content: [
+    table([`${event.name} results`, detail], [
       { label: 'Pos', get: (r) => (r.missed ? '–' : `${r.is_tied ? 'T' : ''}${r.finish}`), type: 'rank' },
       { label: 'Player', get: (r) => r.member + (r.missed ? ' (missed)' : ''), type: 'text' },
       { label: 'DK score', get: score('dk_score') },
@@ -26,5 +27,5 @@ export default async function events({ year, id, go }) {
       { label: 'Winner bonus', get: score('winner_bonus') },
       { label: 'Total', get: (r) => num(r.total), type: 'total' },
     ], rows, { rowClass: (r) => (r.missed ? 'missed' : '') }),
-  ];
+  ] };
 }

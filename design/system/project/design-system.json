@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-11T20:00:00Z",
+    "at": "2026-12-11T23:35:00Z",
     "by": "Claude",
-    "note": "Table cells 1px smaller (t-cell 13px, t-cell-wide 14px); Rules page gets its own t-rules-* styles, 2px under before",
+    "note": "Events: event picker beside the season badge (label for screen readers only); date and winner lines inside the table caption. Season badge shows only on complete seasons.",
     "via": "Claude Code"
   },
   "layout": "files",
