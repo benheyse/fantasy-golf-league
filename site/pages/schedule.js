@@ -24,7 +24,7 @@ export default async function schedule({ year }) {
         ...(e.signature ? [el('span', { className: 'tag t-signature' }, 'Signature Event')] : [])),
       el('td', { className: 'text t-schedule-cell' }, startDay(e.start_date)),
       el('td', { className: 'text t-schedule-cell' }, TYPES[e.cut_type] ?? ''),
-      el('td', { className: 'text t-schedule-cell' }, ...(paid.length ? paid.map((p) => el('span', { className: 'prize' }, prize(p))) : ['–'])));
+      el('td', { className: 'text t-schedule-cell' }, ...(paid.length ? paid.map((p) => el('span', { className: 'prize t-schedule-prize' }, prize(p))) : ['–'])));
     // After a segment's last event, a row with that segment's prizes.
     const next = events[i + 1];
     if (e.segment === null || next?.segment === e.segment) return [row];

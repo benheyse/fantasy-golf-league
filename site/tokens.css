@@ -211,6 +211,20 @@
   font-weight: 400;
   letter-spacing: 0px;
 }
+.t-schedule-prize {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-schedule-prize-wide {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
 .t-signature {
   font-family: var(--font-script);
   font-size: 11px;
@@ -285,6 +299,13 @@
   .t-schedule-cell {
     font-family: var(--font-sans);
     font-size: 13px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 0px;
+  }
+  .t-schedule-prize {
+    font-family: var(--font-sans);
+    font-size: 10px;
     line-height: 1.5;
     font-weight: 400;
     letter-spacing: 0px;
