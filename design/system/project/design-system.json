@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-11T19:00:00Z",
+    "at": "2026-12-11T19:30:00Z",
     "by": "Claude",
-    "note": "Schedule tab: event prize amounts 3px smaller (t-schedule-prize)",
+    "note": "Schedule tab: on phones, segment prizes go on a second line under End of Segment N",
     "via": "Claude Code"
   },
   "layout": "files",
