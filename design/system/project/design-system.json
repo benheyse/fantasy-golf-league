@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-11T18:00:00Z",
+    "at": "2026-12-11T18:30:00Z",
     "by": "Claude",
-    "note": "Schedule tab: Type gets its own column; Signature Event tag 11px",
+    "note": "Schedule tab: event prize amounts in accent green; segment rows unchanged",
     "via": "Claude Code"
   },
   "layout": "files",

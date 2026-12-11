@@ -110,7 +110,7 @@ td.line { height: var(--row-height); padding: var(--space-6) var(--space-12); co
 
 /* Schedule: a small red tag under a Signature event's name */
 .schedule .tag { display: block; margin-top: var(--space-2); color: var(--signature-red); }
-.schedule .prize { display: block; }
+.schedule .prize { display: block; color: var(--accent); }
 .schedule td:first-child { white-space: normal; } /* long event names wrap instead of widening the table */
 
 /* Wider screens. Keep 601px in step with the breakpoint-wide token. */
