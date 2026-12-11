@@ -11,7 +11,7 @@ export default async function events({ year, id, go }) {
   if (event.segment !== null) parts.push(`Segment ${event.segment}`);
   if (!event.counts) parts.push('Does not count toward the season');
   const winner = event.winner?.name;
-  const detail = el('p', { className: 'detail t-small' }, parts.join(' · '),
+  const detail = el('p', { className: 'detail t-event-detail' }, parts.join(' · '),
     ...(winner ? [el('br'), 'Winner: ', el('span', { className: 'winner' }, winner)] : []));
   // The picker sits in the title row, beside the season badge.
   const title = picker('Select Event', list.map((e) => [e.id, `${e.week}. ${e.name}`]), event.id, (v) => go('events', v));
