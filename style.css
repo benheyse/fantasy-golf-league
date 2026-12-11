@@ -66,7 +66,6 @@ h1 { margin: 0 0 var(--space-20); }
 main { padding-block: var(--space-28) var(--space-64); }
 
 /* Picker (Events): a small label above a pill dropdown */
-.field-label { display: block; margin-bottom: var(--space-8); color: var(--ink-muted); text-transform: uppercase; }
 .picker { margin-bottom: var(--space-16); padding-right: var(--space-8); }
 .picker select { height: 100%; border: 0; background: transparent; color: var(--ink-muted); cursor: pointer; }
 .picker select:focus-visible { box-shadow: none; }
@@ -78,6 +77,13 @@ main { padding-block: var(--space-28) var(--space-64); }
 .pill[aria-pressed="true"], .pill[aria-selected="true"] { border-color: var(--ink-strong); background: var(--ink-strong); color: var(--surface); }
 .detail { margin: calc(-1 * var(--space-4)) 0 var(--space-20); color: var(--ink-muted); }
 .detail .winner { color: var(--brand-blue); }
+/* Events: badge and event picker share one row */
+.title-with-picker { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); }
+.title-with-picker .badge { margin: 0; }
+.title-with-picker .field { margin: 0; }
+.title-with-picker .picker { margin-bottom: 0; }
+/* Events: date, segment and winner sit under the event name inside the caption */
+caption .detail { margin: var(--space-4) 0 0; text-align: start; }
 .message { padding: var(--space-48) 0; text-align: center; color: var(--ink-muted); }
 .message p { margin: 0 0 var(--space-16); }
 

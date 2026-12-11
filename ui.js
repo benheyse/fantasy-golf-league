@@ -42,7 +42,7 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen, lin
     return el('button', { type: 'button', className: 'row-open', 'aria-haspopup': 'dialog' }, value);
   };
   return el('div', { className: 'table-wrap' }, el('table', {},
-    el('caption', { className: s.caption }, caption),
+    el('caption', { className: s.caption }, ...[caption].flat()),
     el('thead', {}, el('tr', {}, ...columns.map((c) =>
       el('th', { scope: 'col', className: `${kind(c)} ${c.labelStyle ?? s.label}` }, ...[c.label].flat())))),
     el('tbody', {}, ...rows.flatMap((row, i) => {
@@ -69,7 +69,7 @@ export function picker(label, options, selected, onPick) {
   select.value = selected;
   select.addEventListener('change', () => onPick(select.value));
   return el('div', { className: 'field' },
-    el('label', { className: 'field-label t-label', htmlFor: 'picker' }, label),
+    el('label', { className: 'sr-only', htmlFor: 'picker' }, label),
     el('span', { className: 'picker' }, select));
 }
 

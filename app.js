@@ -38,21 +38,31 @@ caret.innerHTML = '<path d="M4 6l4 4 4-4"/>';
 const badge = el('p', { className: 'badge t-badge', hidden: true }, `${year} Season`);
 seasonStatus(year).then((s) => { badge.hidden = s !== 'complete'; }).catch(() => {});
 
+// A page may add one control to the title row (Events puts its picker there).
+const titleBlock = el('div', { className: 'inner title' }, badge,
+  el('h1', { className: season.showTitle === false ? 'sr-only' : 't-title' }, config.leagueName));
+let titleExtra = null;
+function setTitleExtra(node) {
+  titleExtra?.remove();
+  titleExtra = node ?? null;
+  if (node) badge.after(node);
+  titleBlock.classList.toggle('title-with-picker', Boolean(node));
+}
+
 document.body.append(
   el('header', {}, el('div', { className: 'inner bar' },
     el('details', { className: 'seasons' },
       el('summary', { 'aria-label': 'Past seasons' }, el('span', { className: 'seasons-badge t-button' }, 'PS'), caret),
       el('div', { className: 'menu' }, ...links.map((l) => el('a', { className: 't-menu', href: l.url }, l.name))))),
     el('div', { className: 'inner page-nav' }, el('nav', { 'aria-label': 'Pages', className: 'tabs' }, ...tabs))),
-  el('div', { className: 'inner title' },
-    badge,
-    el('h1', { className: season.showTitle === false ? 'sr-only' : 't-title' }, config.leagueName)),
+  titleBlock,
 );
 if (season.notice) document.body.append(el('p', { className: 'inner notice t-small' }, season.notice));
 document.body.append(main);
 
 const go = (page, id) => { location.hash = `${page}/${id}`; };
 let latest = 0;
+let shown = null; // the page key on screen
 
 async function show() {
   document.querySelector('details').open = false;
@@ -64,9 +74,14 @@ async function show() {
     else tab.removeAttribute('aria-current');
   }
   main.replaceChildren(el('p', { className: 'message', role: 'status' }, 'Loading…'));
-  let content;
+  if (key !== shown) setTitleExtra(null); // a new page starts without the last page's title control
+  shown = key;
+  let content, title = null;
   try {
-    content = await pages[key][1]({ year, id, go });
+    // A page returns its content, or { title, content } to also put a control in the title row.
+    const result = await pages[key][1]({ year, id, go });
+    if (Array.isArray(result)) content = result;
+    else ({ title, content } = result);
   } catch (error) {
     console.error(error);
     const retry = el('button', { type: 'button', className: 't-button' }, 'Try again');
@@ -74,7 +89,9 @@ async function show() {
     content = [el('div', { className: 'message', role: 'alert' },
       el('p', {}, "We can't load the results right now. Please try again later."), retry)];
   }
-  if (ticket === latest) main.replaceChildren(...content);
+  if (ticket !== latest) return;
+  setTitleExtra(title);
+  main.replaceChildren(...content);
 }
 
 addEventListener('hashchange', show);
