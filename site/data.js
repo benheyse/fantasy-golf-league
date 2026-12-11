@@ -19,6 +19,9 @@ async function read(view, filters, order) {
   }
 }
 
+// 'upcoming', 'active' or 'complete' (the owner changes it in the database when a season ends).
+export const seasonStatus = async (year) =>
+  (await read('seasons', { year: `eq.${year}`, select: 'status' }, 'year'))[0]?.status;
 export const seasonStandings = (year) =>
   read('season_standings', { year: `eq.${year}` }, 'rank,member');
 export const segmentStandings = (year) =>

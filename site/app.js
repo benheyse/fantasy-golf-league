@@ -2,6 +2,7 @@
 // Addresses look like: /2026/#standings, /2026/#events/12
 import config from './config.js';
 import { el } from './ui.js';
+import { seasonStatus } from './data.js';
 import standings from './pages/standings.js';
 import segments from './pages/segments.js';
 import events from './pages/events.js';
@@ -33,6 +34,10 @@ for (const [k, v] of Object.entries({ class: 'seasons-caret', viewBox: '0 0 16 1
   'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) caret.setAttribute(k, v);
 caret.innerHTML = '<path d="M4 6l4 4 4-4"/>';
 
+// The season badge shows only on finished seasons, so visitors notice they are looking at an old year.
+const badge = el('p', { className: 'badge t-badge', hidden: true }, `${year} Season`);
+seasonStatus(year).then((s) => { badge.hidden = s !== 'complete'; }).catch(() => {});
+
 document.body.append(
   el('header', {}, el('div', { className: 'inner bar' },
     el('details', { className: 'seasons' },
@@ -40,7 +45,7 @@ document.body.append(
       el('div', { className: 'menu' }, ...links.map((l) => el('a', { className: 't-menu', href: l.url }, l.name))))),
     el('div', { className: 'inner page-nav' }, el('nav', { 'aria-label': 'Pages', className: 'tabs' }, ...tabs))),
   el('div', { className: 'inner title' },
-    el('p', { className: 'badge t-badge' }, `${year} Season`),
+    badge,
     el('h1', { className: season.showTitle === false ? 'sr-only' : 't-title' }, config.leagueName)),
 );
 if (season.notice) document.body.append(el('p', { className: 'inner notice t-small' }, season.notice));
