@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-11T23:35:00Z",
+    "at": "2026-12-11T23:45:00Z",
     "by": "Claude",
-    "note": "Events: event picker beside the season badge (label for screen readers only); date and winner lines inside the table caption. Season badge shows only on complete seasons.",
+    "note": "Events date, segment and winner lines get their own style: t-event-detail 12px on phones, t-event-detail-wide 14px on wider screens.",
     "via": "Claude Code"
   },
   "layout": "files",

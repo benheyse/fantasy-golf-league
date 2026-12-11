@@ -197,6 +197,20 @@
   font-weight: 400;
   letter-spacing: 0px;
 }
+.t-event-detail {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-event-detail-wide {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
 .t-schedule-cell {
   font-family: var(--font-sans);
   font-size: 12px;
@@ -353,6 +367,13 @@
     letter-spacing: -0.4px;
   }
   .t-cell {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 0px;
+  }
+  .t-event-detail {
     font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.5;
