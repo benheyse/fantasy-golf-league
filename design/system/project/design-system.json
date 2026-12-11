@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-10T23:30:00Z",
+    "at": "2026-12-11T17:00:00Z",
     "by": "Claude",
-    "note": "Schedule tab: ScheduleList component, signature-red and t-tag tokens; page tabs share the width on phones",
+    "note": "Schedule tab: start date only, cells 2px smaller (t-schedule-cell), Signature Event in Dancing Script (t-signature)",
     "via": "Claude Code"
   },
   "layout": "files",

@@ -76,6 +76,7 @@
   --sheet-max-height: 85vh;
   --breakpoint-wide: 601px;
   --font-sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-script: "Dancing Script", cursive;
 }
 .t-body {
   font-family: var(--font-sans);
@@ -203,6 +204,27 @@
   font-weight: 400;
   letter-spacing: 0px;
 }
+.t-schedule-cell {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-schedule-cell-wide {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.t-signature {
+  font-family: var(--font-script);
+  font-size: 15px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
 .t-sheet-title {
   font-family: var(--font-sans);
   font-size: 24px;
@@ -263,6 +285,13 @@
   .t-cell {
     font-family: var(--font-sans);
     font-size: 15px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 0px;
+  }
+  .t-schedule-cell {
+    font-family: var(--font-sans);
+    font-size: 13px;
     line-height: 1.5;
     font-weight: 400;
     letter-spacing: 0px;

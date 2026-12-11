@@ -7,7 +7,7 @@
    - A literal value needs a `token-exempt` comment on the same line saying why.
    Tokens live in design/system/project/tokens.json; tokens.css is generated from it. */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@400&display=swap');
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--surface); color: var(--ink); }

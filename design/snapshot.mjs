@@ -151,7 +151,7 @@ for (const { wd, s, page, panel, height } of shots) {
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Dancing+Script:wght@400&amp;display=swap">
 <style>
 body{margin:0}
 </style>

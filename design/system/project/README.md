@@ -18,7 +18,7 @@ A fantasy golf league's results site, read mostly on phones. It borrows the calm
 
 ## Type
 
-- One family, `sans` (Inter). Every text element takes exactly one `t-*` style; nothing sets font size or weight any other way.
+- Two families: `sans` (Inter) for everything, and `script` (Dancing Script) only for the red "Signature Event" tag (`t-signature`). Every text element takes exactly one `t-*` style; nothing sets font size or weight any other way.
 - Styles ending in `-wide` replace their base style on screens at least `breakpoint-wide` wide (for example `t-title` 28px becomes `t-title-wide` 40px). Design for the base (phone) style first.
 - Capitals are a component choice (column labels, badge, scorecard labels), not a type style.
 
