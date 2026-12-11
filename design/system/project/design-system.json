@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-11T17:00:00Z",
+    "at": "2026-12-11T18:00:00Z",
     "by": "Claude",
-    "note": "Schedule tab: start date only, cells 2px smaller (t-schedule-cell), Signature Event in Dancing Script (t-signature)",
+    "note": "Schedule tab: Type gets its own column; Signature Event tag 11px",
     "via": "Claude Code"
   },
   "layout": "files",

@@ -190,13 +190,6 @@
   font-weight: 400;
   letter-spacing: 0px;
 }
-.t-tag {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: 0px;
-}
 .t-cell-wide {
   font-family: var(--font-sans);
   font-size: 15px;
@@ -220,7 +213,7 @@
 }
 .t-signature {
   font-family: var(--font-script);
-  font-size: 15px;
+  font-size: 11px;
   line-height: 1.1;
   font-weight: 400;
   letter-spacing: 0px;
