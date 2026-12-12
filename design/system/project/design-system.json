@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-12T00:05:00Z",
+    "at": "2026-12-12T00:20:00Z",
     "by": "Claude",
-    "note": "Phones no longer enlarge text on their own (text-size-adjust 100%); iPhones were blowing up the Events date lines inside the wide table caption.",
+    "note": "Past Seasons menu: outside links (original 2026 site) open in a new tab.",
     "via": "Claude Code"
   },
   "layout": "files",

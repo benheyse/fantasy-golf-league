@@ -9,6 +9,6 @@ The bar across the top of every page: a round "PS" (Past Seasons) badge with a d
 
 - Sticky: the `header` (bar plus page tabs) stays at the top while the page scrolls. It has `surface` behind it and sits above the page (z-index 3); the menu and the player panel still open on top.
 - No bottom rule: the page tabs below carry the line.
-- The menu lists other seasons and outside links from `site/config.js`. The consumer supplies only those links.
+- The menu lists other seasons and outside links from `site/config.js`. The consumer supplies only those links. Outside links (`pastSeasons`, like the original 2026 site) open in a new tab (`target="_blank" rel="noopener"`); our own seasons open in the same tab.
 - The arrow turns over while the menu is open. The menu closes when the page changes.
 - Do not add more buttons here without a design decision; the bar must fit a 375px phone.
