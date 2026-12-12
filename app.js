@@ -24,7 +24,7 @@ document.title = `${config.leagueName} ${year}`;
 const links = [
   ...Object.keys(config.seasons).filter((y) => Number(y) !== year)
     .map((y) => ({ name: `${y} season`, url: `../${y}/` })),
-  ...config.pastSeasons,
+  ...config.pastSeasons.map((l) => ({ ...l, external: true })),
 ];
 const tabs = Object.entries(pages).map(([key, [name]]) => el('a', { className: 't-tab', href: `#${key}` }, name));
 const main = el('main', { id: 'main' });
@@ -53,7 +53,9 @@ document.body.append(
   el('header', {}, el('div', { className: 'inner bar' },
     el('details', { className: 'seasons' },
       el('summary', { 'aria-label': 'Past seasons' }, el('span', { className: 'seasons-badge t-button' }, 'PS'), caret),
-      el('div', { className: 'menu' }, ...links.map((l) => el('a', { className: 't-menu', href: l.url }, l.name))))),
+      el('div', { className: 'menu' }, ...links.map((l) => el('a', { className: 't-menu', href: l.url,
+        // Other websites (like the original 2026 site) open in a new tab; our own seasons stay in this tab.
+        ...(l.external ? { target: '_blank', rel: 'noopener' } : {}) }, l.name))))),
     el('div', { className: 'inner page-nav' }, el('nav', { 'aria-label': 'Pages', className: 'tabs' }, ...tabs))),
   titleBlock,
 );
