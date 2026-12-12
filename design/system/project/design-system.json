@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-11T23:45:00Z",
+    "at": "2026-12-12T00:05:00Z",
     "by": "Claude",
-    "note": "Events date, segment and winner lines get their own style: t-event-detail 12px on phones, t-event-detail-wide 14px on wider screens.",
+    "note": "Phones no longer enlarge text on their own (text-size-adjust 100%); iPhones were blowing up the Events date lines inside the wide table caption.",
     "via": "Claude Code"
   },
   "layout": "files",

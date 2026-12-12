@@ -10,6 +10,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@400&display=swap');
 
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* token-exempt: stops phones enlarging text in wide tables */
 body { margin: 0; background: var(--surface); color: var(--ink); }
 a { color: inherit; }
 .inner, main { max-width: var(--content-max); margin: 0 auto; padding: 0 var(--space-16); }
