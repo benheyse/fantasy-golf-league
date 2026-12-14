@@ -1,10 +1,12 @@
 import { seasonStandings, seasonResults, seasonHighlights, seasonPayouts, movement } from '../data.js';
-import { num, date, table, tiedRanks, moveColumn } from '../ui.js';
+import { num, date, table, tiedRanks, moveColumn, el } from '../ui.js';
 import { openSheet, detailList, emptyNote, statCards, sheetTabs } from '../sheet.js';
 import config from '../config.js';
 
 export default async function standings({ year }) {
   const [rows, results, highlights] = await Promise.all([seasonStandings(year), seasonResults(year), seasonHighlights(year)]);
+  // Before the first event every team has 0 points; show a message, not a table of ties.
+  if (!results.length) return [el('p', { className: 'message' }, 'No results yet.')];
   const payouts = rows.length ? await seasonPayouts(rows[0].season_id) : [];
   const change = movement(results);
   const playoff = config.seasons[year]?.playoffLine;

@@ -4,7 +4,7 @@ export default {
   leagueName: 'Fantasy Golf League',
   supabaseUrl: 'https://boalhdydumvfssqwqbmt.supabase.co',
   supabaseKey: 'sb_publishable_S82NYz9w90xmLXbk5idLzg_Oc_FcHVw',
-  currentSeason: 2026,
+  currentSeason: 2026, // the home page opens this season; later seasons stay out of the menu until then
   // Each season needs a folder with the same name (copy 2026/ to add one).
   // Its rules live in that folder's rules.js; without one, the Rules tab says "not posted yet".
   seasons: {
@@ -16,6 +16,12 @@ export default {
       paidLine: { place: 3, text: 'Top 3 are paid' }, // Segments; null hides it
       playoffLine: { place: 18, text: 'The following players failed to make the playoffs', show: true, // Standings; hide with show: false
         link: { text: 'Go to the playoff league', url: 'https://benheyse.github.io/2026-Golf-Playoffs/' } }, // link is optional
+    },
+    2027: {
+      notice: '',
+      showTitle: false,
+      paidLine: { place: 3, text: 'Top 3 are paid' },
+      playoffLine: null, // set the playoff cutoff once the final member count is known
     },
   },
   pastSeasons: [
