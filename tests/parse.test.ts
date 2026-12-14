@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addManual, cutType, missedCutBonus, parseContest, parseSchedule, rowsToCsv, wdFloor } from '../scripts/lib/parse.ts';
+import { addManual, cutType, missedCutBonus, parseContest, parseMembers, parseSchedule, rowsToCsv, wdFloor } from '../scripts/lib/parse.ts';
 
 const head = 'Rank,EntryId,EntryName,TimeRemaining,Points,Lineup,,Player,Roster Position,%Drafted,FPTS\n';
 const right = ['A a', 'B b', 'C c', 'D d', 'E e', 'F f'];
@@ -66,4 +66,15 @@ test('schedule sheet', () => {
   assert.equal(cutType('No Cut'), 'no_cut');
   const bad = parseSchedule([head, [2, 'X', new Date('2027-01-01T00:00:00Z'), 'Seg 1', 'No', null, 'Shootout', 'lots', null, null]]);
   assert.equal(bad.problems.length, 3); // wrong number, bad type, bad prize
+});
+
+test('members sheet', () => {
+  const head = ['DraftKings username', 'Status', 'New or returning', 'Date confirmed', 'Notes'];
+  const m = parseMembers([head, ['amy', 'Committed', 'Returning'], ['  bob ', 'committed', 'New'], ['cat', 'Maybe'],
+    ['dan', 'Not returning'], ['eve', null], [null, null, '']]);
+  assert.deepEqual(m.problems, []);
+  assert.deepEqual([m.committed, m.maybe, m.notReturning, m.notAsked], [['amy', 'bob'], ['cat'], ['dan'], ['eve']]);
+  const bad = parseMembers([head, ['amy', 'Committed'], ['AMY', 'Maybe'], ['fay', 'Yes'], [null, 'Committed']]);
+  assert.equal(bad.problems.length, 3); // listed twice, bad status, status with no name
+  assert.match(parseMembers([['Name', 'Paid']]).problems[0], /Missing columns/);
 });

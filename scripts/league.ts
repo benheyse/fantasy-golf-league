@@ -4,10 +4,13 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { parseArgs } from 'node:util';
 import readExcel from 'read-excel-file/node';
-import { addManual, missedCutBonus, parseContest, parseSchedule, rowsToCsv, wdFloor } from './lib/parse.ts';
+import { addManual, missedCutBonus, parseContest, parseMembers, parseSchedule, rowsToCsv, wdFloor } from './lib/parse.ts';
 
 const HELP = `Commands (add --year and --event to all weekly ones):
   setup league/2026.json                 create a season
+  members FILE.xlsx --year               set the season's members from the sheet (Status = Committed); creates
+                                         the season if new and resizes the points charts. Safe to run again
+                                         until the first event is loaded; then members are locked
   schedule FILE.xlsx --year              save the season's schedule and planned prizes (safe to run again)
   preview FILE  --year --event           check a file, save nothing
   save FILE     --year --event --start 2026-01-15 --end 2026-01-18 --segment 1
@@ -121,6 +124,20 @@ switch (cmd) {
   case 'setup': {
     const id = await run(db.rpc('setup_season', { p: JSON.parse(readFileSync(need(args[0], 'file'), 'utf8')) }));
     console.log(`Season created (id ${id})`); break;
+  }
+  case 'members': {
+    const year = need(o.year, '--year'), file = need(args[0], 'file');
+    const sheets: any = await readExcel(readFileSync(file));
+    const sheet = Array.isArray(sheets) && sheets[0]?.data ? (sheets.find((x: any) => x.sheet === 'Members') ?? sheets[0]).data : sheets;
+    const m = parseMembers(sheet);
+    if (m.problems.length) fail('Nothing was saved.\n- ' + m.problems.join('\n- '));
+    console.log(`Sheet: ${m.committed.length} committed, ${m.maybe.length} maybe, ${m.notReturning.length} not returning, ${m.notAsked.length} not asked yet.`);
+    const res: any = await run(db.rpc('set_season_members', { p: { year: Number(year), members: m.committed } }));
+    console.log(`${res.created ? 'Created' : 'Updated'} the ${year} season: ${res.members} members (points charts sized for ${res.members}).`);
+    console.log(`Added: ${res.added.join(', ') || 'nobody'}`);
+    console.log(`Removed: ${res.removed.join(', ') || 'nobody'}`);
+    if (res.new_people.length) console.log(`Never seen before (check spelling): ${res.new_people.join(', ')}`);
+    break;
   }
   case 'preview': await load(need(args[0], 'file')); break;
   case 'schedule': {

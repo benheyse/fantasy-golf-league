@@ -190,3 +190,27 @@ export function parseSchedule(rows: unknown[][]): Schedule {
   if (!out.events.length) out.problems.push('No events found');
   return out;
 }
+
+// ---- Season members sheet --------------------------------------------------------------
+// Columns: DraftKings username, Status (Committed / Maybe / Not returning / blank). Only Committed play.
+export type MemberSheet = { committed: string[]; maybe: string[]; notReturning: string[]; notAsked: string[]; problems: string[] };
+
+export function parseMembers(rows: unknown[][]): MemberSheet {
+  const out: MemberSheet = { committed: [], maybe: [], notReturning: [], notAsked: [], problems: [] };
+  const head = (rows[0] ?? []).map(h => String(h ?? '').trim().toLowerCase());
+  const user = head.findIndex(h => /username/.test(h)), status = head.findIndex(h => /^status$/.test(h));
+  if (user < 0 || status < 0) { out.problems.push('Missing columns: need "DraftKings username" and "Status"'); return out; }
+  const seen = new Set<string>();
+  rows.slice(1).forEach((r, i) => {
+    const name = String(r[user] ?? '').trim(), st = String(r[status] ?? '').trim().toLowerCase();
+    if (!name) { if (st) out.problems.push(`Row ${i + 2}: status "${r[status]}" has no username`); return; }
+    if (seen.has(name.toLowerCase())) { out.problems.push(`${name} is listed twice`); return; }
+    seen.add(name.toLowerCase());
+    if (st === 'committed') out.committed.push(name);
+    else if (st === 'maybe') out.maybe.push(name);
+    else if (st === 'not returning') out.notReturning.push(name);
+    else if (!st) out.notAsked.push(name);
+    else out.problems.push(`${name}: status "${r[status]}" must be Committed, Maybe or Not returning`);
+  });
+  return out;
+}
