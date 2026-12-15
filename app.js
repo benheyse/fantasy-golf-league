@@ -42,7 +42,7 @@ function addBadge() {
   const heading = main.querySelector('caption, h2');
   if (!heading?.firstChild) return;
   // After the heading's own words (Events keeps its date line underneath).
-  heading.insertBefore(el('span', { className: 'badge heading-badge t-badge' }, `${year} Season`), heading.firstChild.nextSibling);
+  heading.insertBefore(el('span', { className: 'badge heading-badge t-badge' }, String(year)), heading.firstChild.nextSibling);
 }
 
 // A page may add one control to the title row (Events puts its picker there).
