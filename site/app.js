@@ -53,7 +53,7 @@ function setTitleExtra(node) {
 document.body.append(
   el('header', {}, el('div', { className: 'inner bar' },
     el('details', { className: 'seasons' },
-      el('summary', { 'aria-label': 'Past seasons' }, el('span', { className: 'seasons-badge t-button' }, 'PS'), caret),
+      el('summary', { 'aria-label': 'Past seasons' }, el('span', { className: 'seasons-badge t-button' }, el('span', { className: 'seasons-icon', 'aria-hidden': 'true' })), caret),
       el('div', { className: 'menu' }, ...links.map((l) => el('a', { className: 't-menu', href: l.url,
         // Other websites (like the original 2026 site) open in a new tab; our own seasons stay in this tab.
         ...(l.external ? { target: '_blank', rel: 'noopener' } : {}) }, l.name))))),
