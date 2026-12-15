@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-15T19:40:00Z",
+    "at": "2026-12-15T19:50:00Z",
     "by": "Claude",
-    "note": "Season badge reads just the year (\"2026\"). Table lines now end where the last column's text ends; the last column is right-aligned.",
+    "note": "rank-width (phones) 44px to 33px so Standings lines up with Segments.",
     "via": "Claude Code"
   },
   "layout": "files",
