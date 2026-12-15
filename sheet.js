@@ -44,8 +44,8 @@ export function openSheet({ title, stats = [], content = [] }) {
 // total adds a bold Total row at the end.
 export function detailList(title, items, total) {
   const rows = items.flatMap(([label, value]) =>
-    [el('dt', { className: 't-detail-label' }, label), el('dd', { className: 't-body' }, value)]);
-  if (total !== undefined) rows.push(el('dt', { className: 'total t-detail-label' }, 'Total'), el('dd', { className: 'total t-sheet-stat' }, total));
+    [el('dt', { className: 't-cell' }, label), el('dd', { className: 't-cell' }, value)]);
+  if (total !== undefined) rows.push(el('dt', { className: 'total t-cell' }, 'Total'), el('dd', { className: 'total t-detail-total' }, total));
   return el('section', { className: 'sheet-section' },
     ...(title ? [el('h3', { className: 't-sheet-heading' }, title)] : []),
     el('dl', { className: 'details' }, ...rows));
