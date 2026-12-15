@@ -24,7 +24,7 @@ document.title = `${config.leagueName} ${year}`;
 const links = [
   // Other seasons, up to the current one (a season being set up stays hidden from the menu).
   ...Object.keys(config.seasons).filter((y) => Number(y) !== year && Number(y) <= config.currentSeason)
-    .map((y) => ({ name: `${y} season`, url: `../${y}/` })),
+    .map((y) => ({ name: `${y} Season`, url: `../${y}/` })),
   ...config.pastSeasons.map((l) => ({ ...l, external: true })),
 ];
 const tabs = Object.entries(pages).map(([key, [name]]) => el('a', { className: 't-tab', href: `#${key}` }, name));

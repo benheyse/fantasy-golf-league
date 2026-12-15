@@ -4,7 +4,7 @@ export default {
   leagueName: 'Fantasy Golf League',
   supabaseUrl: 'https://boalhdydumvfssqwqbmt.supabase.co',
   supabaseKey: 'sb_publishable_S82NYz9w90xmLXbk5idLzg_Oc_FcHVw',
-  currentSeason: 2026, // the home page opens this season; later seasons stay out of the menu until then
+  currentSeason: 2027, // the home page opens this season; later seasons stay out of the menu until then
   // Each season needs a folder with the same name (copy 2026/ to add one).
   // Its rules live in that folder's rules.js; without one, the Rules tab says "not posted yet".
   seasons: {
