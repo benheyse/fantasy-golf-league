@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-15T20:05:00Z",
+    "at": "2026-12-15T21:00:00Z",
     "by": "Claude",
-    "note": "Events picker options read \"Rocket Classic (28)\": name first, week number in brackets. Picker notes updated for the badge move.",
+    "note": "Player panel lists use table text size (t-cell: 13px phones, 14px wider); new t-detail-total for the Total amount; t-detail-label removed.",
     "via": "Claude Code"
   },
   "layout": "files",
