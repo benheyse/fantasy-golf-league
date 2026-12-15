@@ -35,18 +35,24 @@ for (const [k, v] of Object.entries({ class: 'seasons-caret', viewBox: '0 0 16 1
   'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) caret.setAttribute(k, v);
 caret.innerHTML = '<path d="M4 6l4 4 4-4"/>';
 
-// The season badge shows only on finished seasons, so visitors notice they are looking at an old year.
-const badge = el('p', { className: 'badge t-badge', hidden: true }, `${year} Season`);
-seasonStatus(year).then((s) => { badge.hidden = s !== 'complete'; }).catch(() => {});
+// Finished seasons get a "2026 Season" badge beside each page's first heading,
+// so visitors notice they are looking at an old year. Active and upcoming seasons show none.
+const complete = seasonStatus(year).then((s) => s === 'complete').catch(() => false);
+function addBadge() {
+  const heading = main.querySelector('caption, h2');
+  if (!heading?.firstChild) return;
+  // After the heading's own words (Events keeps its date line underneath).
+  heading.insertBefore(el('span', { className: 'badge heading-badge t-badge' }, `${year} Season`), heading.firstChild.nextSibling);
+}
 
 // A page may add one control to the title row (Events puts its picker there).
-const titleBlock = el('div', { className: 'inner title' }, badge,
-  el('h1', { className: season.showTitle === false ? 'sr-only' : 't-title' }, config.leagueName));
+const heading1 = el('h1', { className: season.showTitle === false ? 'sr-only' : 't-title' }, config.leagueName);
+const titleBlock = el('div', { className: 'inner title' }, heading1);
 let titleExtra = null;
 function setTitleExtra(node) {
   titleExtra?.remove();
   titleExtra = node ?? null;
-  if (node) badge.after(node);
+  if (node) titleBlock.prepend(node);
   titleBlock.classList.toggle('title-with-picker', Boolean(node));
 }
 
@@ -95,6 +101,7 @@ async function show() {
   if (ticket !== latest) return;
   setTitleExtra(title);
   main.replaceChildren(...content);
+  if (await complete && ticket === latest) addBadge();
 }
 
 addEventListener('hashchange', show);
