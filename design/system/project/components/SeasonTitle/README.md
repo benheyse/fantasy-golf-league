@@ -8,5 +8,5 @@ The large league name at the top of every page, and the season badge beside each
 
 - `accent` is used only for the badge and the Schedule's event prize amounts. Keep it rare so it stays special.
 - The badge shows only when the season's status in the database is `complete`; active and upcoming seasons get none. `app.js` adds it after each page draws, centered on the heading's words (`space-10` gap). On Events it sits beside the event name, above the date line.
-- The badge reads "<year> Season"; the title is the league name from `site/config.js`.
+- The badge reads just the year ("2026"); the title is the league name from `site/config.js`.
 - Each season can hide the league name with `showTitle: false` in `site/config.js` (2026 does). The `h1` stays for screen readers (`sr-only`); The 2027 site will use that space for highlights.
