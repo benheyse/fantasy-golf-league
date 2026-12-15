@@ -6,7 +6,7 @@ The leaderboard: a heading, small capital column labels over a black rule, then 
 
 **Movement column** (`moveColumn()` in `site/ui.js`): header `th.move.t-label-arrows` showing ↑↓; cells show ↑2 in `move-up` (green, `span.up`), ↓1 in `move-down` (red, `span.down`) or – in `ink-faint`, each with hidden words for screen readers. Standings and Segments use it; it compares places now with places before the last event.
 
-**Tokens:** `t-heading`/`t-heading-wide`, `t-label` (capitals from the component), `t-label-arrows`, `t-cell`/`t-cell-wide`, `ink-muted` (labels), `ink-strong` (header rule and totals), `ink-faint` (movement, missed rows), `border-track` (header rule), `border-row` + `line` (row dividers; the table uses separate borders so half-pixel lines show on phones), `row-height`/`row-height-wide`, `move-width`/`move-width-wide`, `surface-hover` (row hover), `space-6`…`space-24` (cell padding; the first column has no left inset, so the lines start where its text starts; the last column is inset).
+**Tokens:** `t-heading`/`t-heading-wide`, `t-label` (capitals from the component), `t-label-arrows`, `t-cell`/`t-cell-wide`, `ink-muted` (labels), `ink-strong` (header rule and totals), `ink-faint` (movement, missed rows), `border-track` (header rule), `border-row` + `line` (row dividers; the table uses separate borders so half-pixel lines show on phones), `row-height`/`row-height-wide`, `move-width`/`move-width-wide`, `surface-hover` (row hover), `space-6`…`space-24` (cell padding; the first and last columns have no outside inset, so the lines start and end at the text).
 
 - The consumer supplies the heading, the columns (label, value, kind) and the rows.
 - On phones keep a table to about four or five columns; put the rest in the PlayerPanel.

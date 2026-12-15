@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-15T19:15:00Z",
+    "at": "2026-12-15T19:30:00Z",
     "by": "Claude",
-    "note": "Golfer icon (brand-blue) replaces PS in the Past Seasons button; season badge moves beside each page heading (complete seasons only); table lines start at the first column's text; shorter table headings.",
+    "note": "Season badge now reads just the year (\"2026\").",
     "via": "Claude Code"
   },
   "layout": "files",

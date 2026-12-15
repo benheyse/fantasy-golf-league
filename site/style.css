@@ -101,9 +101,9 @@ th { padding: var(--space-6) var(--space-8) var(--space-12); border-bottom: var(
 /* Rows: thinner dividers */
 td { height: var(--row-height); padding: var(--space-6) var(--space-8); border-bottom: var(--border-row) solid var(--line); white-space: nowrap; }
 th, td { text-align: center; }
-/* The lines start where the first column's text starts (no inset on the left); the last column keeps room on the right */
+/* The lines start where the first column's text starts and end where the last column's text ends (no inset on either side) */
 th:first-child, td:first-child { padding-left: 0; }
-th:last-child, td:last-child { padding-right: var(--space-16); }
+th:last-child, td:last-child { padding-right: 0; text-align: right; } /* right-aligned so its text ends with the line */
 .text, .rank { text-align: left; }
 .rank { width: var(--rank-width); }
 td.total { color: var(--ink-strong); }
@@ -136,7 +136,6 @@ td.line { height: var(--row-height); padding: var(--space-6) var(--space-12); co
   .schedule .seg-sep, .schedule .seg-prizes { display: inline; } /* one line on wider screens */
   td { height: var(--row-height-wide); padding: var(--space-7) var(--space-10); }
   th { padding: var(--space-6) var(--space-10) var(--space-12); }
-  th:last-child, td:last-child { padding-right: var(--space-24); }
   .rank { width: var(--rank-width-wide); }
   .move { width: var(--move-width-wide); padding-left: var(--space-8); padding-right: var(--space-12); }
   .pills { gap: var(--space-12); }
