@@ -337,11 +337,18 @@
   font-weight: 600;
   letter-spacing: -0.19px;
 }
-.t-detail-label {
+.t-detail-total {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0px;
+}
+.t-detail-total-wide {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.5;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: 0px;
 }
 @media (min-width: 601px) {
@@ -406,6 +413,13 @@
     font-size: 13px;
     line-height: 1.5;
     font-weight: 400;
+    letter-spacing: 0px;
+  }
+  .t-detail-total {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 600;
     letter-spacing: 0px;
   }
 }
