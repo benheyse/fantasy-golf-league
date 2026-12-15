@@ -34,8 +34,8 @@ summary::-webkit-details-marker { display: none; }
 .seasons summary { display: inline-flex; align-items: center; gap: var(--space-6); border-radius: var(--radius-pill); }
 .seasons-badge { display: inline-flex; align-items: center; justify-content: center; width: var(--control-height); height: var(--control-height);
   border: var(--border-hairline) solid var(--line); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink-strong); box-shadow: var(--shadow-raised); }
-/* Golfer silhouette in the season badge; the file is only a shape, so it takes the text color. */
-.seasons-icon { width: var(--space-28); height: var(--space-28); background: currentColor;
+/* Golfer silhouette in the season badge; the file is only a shape, so the color comes from here. */
+.seasons-icon { width: var(--space-28); height: var(--space-28); background: var(--brand-blue);
   -webkit-mask: url(assets/golfer.svg) center / contain no-repeat; mask: url(assets/golfer.svg) center / contain no-repeat; }
 .seasons summary:hover .seasons-badge { border-color: var(--line-strong); }
 .seasons-caret { width: var(--space-16); height: var(--space-16); color: var(--ink-strong); }
