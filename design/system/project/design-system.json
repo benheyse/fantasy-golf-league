@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-15T19:50:00Z",
+    "at": "2026-12-15T20:05:00Z",
     "by": "Claude",
-    "note": "rank-width (phones) 44px to 33px so Standings lines up with Segments.",
+    "note": "Events picker options read \"Rocket Classic (28)\": name first, week number in brackets. Picker notes updated for the badge move.",
     "via": "Claude Code"
   },
   "layout": "files",
