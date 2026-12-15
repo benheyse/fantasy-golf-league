@@ -12,7 +12,7 @@ export default async function segments({ year, id, go }) {
   const change = movement(results.filter((r) => r.segment === segment));
   return [
     pills('Segment', list.map((s) => [s, `Segment ${s}`]), segment, (v) => go('segments', v)),
-    table(`Segment ${segment} standings`, [
+    table(`Segment ${segment} Standings`, [
       { label: 'Pos', get: rank, type: 'rank' },
       moveColumn(change),
       { label: 'Player', get: (r) => r.member, type: 'text' },

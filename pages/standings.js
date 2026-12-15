@@ -39,7 +39,7 @@ export default async function standings({ year }) {
       ],
     });
   };
-  return [table(`${year} season standings`, [
+  return [table('Season Standings', [
     { label: 'Pos', get: rank, type: 'rank' },
     moveColumn(change),
     { label: 'Player', get: (r) => r.member, type: 'text' },
