@@ -35,7 +35,7 @@ export default async function schedule({ year }) {
     return [row, messageRow(label, columns.length)];
   });
   return [el('div', { className: 'table-wrap schedule' }, el('table', {},
-    el('caption', { className: 't-heading' }, `${year} schedule`),
+    el('caption', { className: 't-heading' }, 'Schedule'),
     el('thead', {}, el('tr', {}, ...columns.map((c) => el('th', { scope: 'col', className: 'text t-label' }, c)))),
     el('tbody', {}, ...rows)))];
 }

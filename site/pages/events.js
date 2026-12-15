@@ -16,7 +16,7 @@ export default async function events({ year, id, go }) {
   // The picker sits in the title row, beside the season badge.
   const title = picker('Select Event', list.map((e) => [e.id, `${e.week}. ${e.name}`]), event.id, (v) => go('events', v));
   return { title, content: [
-    table([`${event.name} results`, detail], [
+    table([event.name, detail], [
       { label: 'Pos', get: (r) => (r.missed ? '–' : `${r.is_tied ? 'T' : ''}${r.finish}`), type: 'rank' },
       { label: 'Player', get: (r) => r.member + (r.missed ? ' (missed)' : ''), type: 'text' },
       { label: 'DK score', get: score('dk_score') },
