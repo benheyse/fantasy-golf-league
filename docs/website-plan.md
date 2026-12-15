@@ -9,7 +9,7 @@
 - Clean, minimal, split into small areas that are easy to change. Add features over time.
 - Reads live from Supabase, so publishing an event updates the site.
 - Works for any league: names, colors, and links go in a config file.
-- Season 2026 has real data. 2027 has a folder (`site/2027/`) and a config entry; it stays out of the Past Seasons menu until `currentSeason` is 2027. Before its first event, every page says "No results yet" (Schedule shows the full schedule).
+- Season 2026 has real data. 2027 is the current season (home page opens it, owner Dec 15); 2026 is reached from the Past Seasons menu and shows the green "2026 Season" badge. Before its first event, every page says "No results yet" (Schedule shows the full schedule).
 - Rules tab: each season's rules are in `site/<year>/rules.js` (format explained at the top of the 2026 file). To start 2027, copy the 2026 file into `site/2027/` and edit it. No team names in it: the repo is public.
 
 ## First version (owner's answers, 2026-12-02)
