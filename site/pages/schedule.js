@@ -19,7 +19,7 @@ export default async function schedule({ year }) {
   const rows = events.flatMap((e, i) => {
     const paid = forEvent(e.id);
     const row = el('tr', {},
-      // Numbered like the Events picker ("13. Masters"); no separate # column, so it fits a phone.
+      // Numbered ("13. Masters"); no separate # column, so it fits a phone.
       el('td', { className: 'text t-schedule-cell' }, `${e.week}. ${e.name}`,
         ...(e.signature ? [el('span', { className: 'tag t-signature' }, 'Signature Event')] : [])),
       el('td', { className: 'text t-schedule-cell' }, startDay(e.start_date)),
