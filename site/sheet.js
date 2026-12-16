@@ -60,7 +60,7 @@ export function statCards(cards) {
     const card = el('button', { type: 'button', className: 'stat-card', 'aria-label': `${title}: ${value} ${unit}. Show details` },
       el('span', { className: 'stat-card-head t-sheet-stat' }, title, icon(icons.chevron)),
       el('span', { className: 'stat-card-body' },
-        el('span', { className: 'stat-card-icon' }, icon(icons.medal, 22)),
+        el('span', { className: 'stat-card-icon' }, icon(icons.medal, 18)),
         el('span', {}, el('span', { className: 't-card-stat' }, value), el('span', { className: 'stat-card-unit t-card-unit' }, unit))));
     card.addEventListener('click', onOpen);
     return card;

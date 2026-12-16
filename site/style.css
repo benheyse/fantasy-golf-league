@@ -166,13 +166,13 @@ tr.tappable { cursor: pointer; }
 .sheet-stats dd { margin: 0; }
 /* Bonus cards: tap to open that tab */
 .stat-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); margin-top: var(--space-20); }
-.stat-card { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: var(--space-12); height: auto; padding: var(--space-16);
+.stat-card { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: var(--space-8); height: auto; padding: var(--space-12);
   border: 0; border-radius: var(--radius-xl); background: var(--card); color: var(--ink); text-align: left; }
 .stat-card:hover { background: var(--card-hover); }
 .stat-card-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-8); color: var(--ink-strong); }
-.stat-card-body { display: flex; align-items: center; gap: var(--space-12); }
+.stat-card-body { display: flex; align-items: center; gap: var(--space-10); }
 .stat-card-body > span:last-child { display: flex; flex-direction: column; }
-.stat-card-icon { display: flex; flex: none; align-items: center; justify-content: center; width: var(--control-height); height: var(--control-height);
+.stat-card-icon { display: flex; flex: none; align-items: center; justify-content: center; width: var(--card-icon-size); height: var(--card-icon-size);
   border-radius: var(--radius-tile); background: var(--brand-blue); color: var(--on-brand-blue); }
 .stat-card-unit { color: var(--ink-muted); }
 .sheet-section h3 { margin: 0 0 var(--space-8); }
