@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-16T21:00:00Z",
+    "at": "2026-12-16T21:30:00Z",
     "by": "Claude",
-    "note": "Player panel team name 24px to 22px (t-sheet-title); major winner badges beside it (major-badge-height-title 18px, -title-large 22px).",
+    "note": "Player panel team name (t-sheet-title) 22px to 20px.",
     "via": "Claude Code"
   },
   "layout": "files",
