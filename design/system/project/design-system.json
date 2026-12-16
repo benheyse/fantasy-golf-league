@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-16T19:30:00Z",
+    "at": "2026-12-16T20:30:00Z",
     "by": "Claude",
-    "note": "Major winner badge colour: yellow major-gold #fce300 replaced by major-green #1c4932 (owner). 10:1 on white.",
+    "note": "All five major logo badges (The Players, Masters, PGA Champ, U.S. Open, The Open) shown in their own colours as plain images; major-green token removed; new major-badge-height-large 17px / -large-wide 19px for the taller PGA logo.",
     "via": "Claude Code"
   },
   "layout": "files",
