@@ -106,8 +106,8 @@ th:first-child, td:first-child { padding-left: 0; }
 th:last-child, td:last-child { padding-right: 0; text-align: right; } /* right-aligned so its text ends with the line */
 .text, .rank { text-align: left; }
 .rank { width: var(--rank-width); }
-/* Major winner logo: the hidden img sets the width from the logo's shape; the mask paints it in major-gold */
-.major-badge { display: inline-block; margin-left: var(--space-8); vertical-align: middle; background: var(--major-gold);
+/* Major winner logo: the hidden img sets the width from the logo's shape; the mask paints it in major-green */
+.major-badge { display: inline-block; margin-left: var(--space-8); vertical-align: middle; background: var(--major-green);
   -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; } /* mask-image is set per logo in standings.js */
 .major-badge img { display: block; height: var(--major-badge-height); width: auto; visibility: hidden; }
 td.total { color: var(--ink-strong); }
