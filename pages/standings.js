@@ -52,11 +52,10 @@ export default async function standings({ year }) {
 function majorBadges(highlights) {
   const out = new Map();
   for (const h of highlights) {
-    const file = h.finish === 1 && config.majorBadges?.[h.event_name];
-    if (!file) continue;
-    const src = `../assets/${file}`;
-    const badge = el('span', { className: 'major-badge', role: 'img', 'aria-label': `${h.event_name} winner`, style: `-webkit-mask-image: url(${src}); mask-image: url(${src})` },
-      el('img', { src, alt: '' }));
+    const logo = h.finish === 1 && config.majorBadges?.[h.event_name];
+    if (!logo) continue;
+    const { file, large } = typeof logo === 'string' ? { file: logo } : logo;
+    const badge = el('img', { className: large ? 'major-badge large' : 'major-badge', src: `../assets/${file}`, alt: `${h.event_name} winner` });
     out.set(h.member_id, [...(out.get(h.member_id) ?? []), badge]);
   }
   return out;
