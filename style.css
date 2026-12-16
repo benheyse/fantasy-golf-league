@@ -106,6 +106,10 @@ th:first-child, td:first-child { padding-left: 0; }
 th:last-child, td:last-child { padding-right: 0; text-align: right; } /* right-aligned so its text ends with the line */
 .text, .rank { text-align: left; }
 .rank { width: var(--rank-width); }
+/* Major winner logo: the hidden img sets the width from the logo's shape; the mask paints it in major-gold */
+.major-badge { display: inline-block; margin-left: var(--space-8); vertical-align: middle; background: var(--major-gold);
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; } /* mask-image is set per logo in standings.js */
+.major-badge img { display: block; height: var(--major-badge-height); width: auto; visibility: hidden; }
 td.total { color: var(--ink-strong); }
 /* Movement since last week, between Pos and Player */
 /* Movement sits 2px nearer Pos than Player: uneven side padding moves the centered arrow left */
@@ -137,6 +141,7 @@ td.line { height: var(--row-height); padding: var(--space-6) var(--space-12); co
   td { height: var(--row-height-wide); padding: var(--space-7) var(--space-10); }
   th { padding: var(--space-6) var(--space-10) var(--space-12); }
   .rank { width: var(--rank-width-wide); }
+  .major-badge img { height: var(--major-badge-height-wide); }
   .move { width: var(--move-width-wide); padding-left: var(--space-8); padding-right: var(--space-12); }
   .pills { gap: var(--space-12); }
   .pill { padding: 0 var(--space-22); }

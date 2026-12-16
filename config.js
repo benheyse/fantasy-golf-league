@@ -24,6 +24,11 @@ export default {
       playoffLine: null, // set the playoff cutoff once the final member count is known
     },
   },
+  // Logo badges for major winners, by event name. A team that wins one of these events
+  // gets the logo after its name on Standings. Files live in assets/; one-colour SVGs.
+  majorBadges: {
+    Masters: 'masters.svg',
+  },
   pastSeasons: [
     { name: 'Original 2026 site', url: 'https://benheyse.github.io/2026-golf-league/' },
   ],

@@ -11,6 +11,7 @@ export default async function standings({ year }) {
   const change = movement(results);
   const playoff = config.seasons[year]?.playoffLine;
   const rank = tiedRanks(rows);
+  const badges = majorBadges(highlights);
   // The player panel: headline stats, two bonus cards, then tabs with the details.
   const open = (r) => {
     const mine = highlights.filter((h) => h.member_id === r.member_id);
@@ -42,9 +43,23 @@ export default async function standings({ year }) {
   return [table('Season Standings', [
     { label: 'Pos', get: rank, type: 'rank' },
     moveColumn(change),
-    { label: 'Player', get: (r) => r.member, type: 'text' },
+    { label: 'Player', get: (r) => [r.member, ...(badges.get(r.member_id) ?? [])], type: 'text' },
     { label: 'Points', get: (r) => num(r.points), type: 'total' },
   ], rows, { onOpen: open, line: playoff?.show ? playoff : null })];
+}
+
+// Logo badges for teams that won a major (config.majorBadges), keyed by member_id.
+function majorBadges(highlights) {
+  const out = new Map();
+  for (const h of highlights) {
+    const file = h.finish === 1 && config.majorBadges?.[h.event_name];
+    if (!file) continue;
+    const src = `../assets/${file}`;
+    const badge = el('span', { className: 'major-badge', role: 'img', 'aria-label': `${h.event_name} winner`, style: `-webkit-mask-image: url(${src}); mask-image: url(${src})` },
+      el('img', { src, alt: '' }));
+    out.set(h.member_id, [...(out.get(h.member_id) ?? []), badge]);
+  }
+  return out;
 }
 
 const dollars = (amount) => `$${num(amount)}`;
