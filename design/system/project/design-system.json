@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-15T21:00:00Z",
+    "at": "2026-12-16T18:00:00Z",
     "by": "Claude",
-    "note": "Player panel lists use table text size (t-cell: 13px phones, 14px wider); new t-detail-total for the Total amount; t-detail-label removed.",
+    "note": "Player panel 2px smaller: t-sheet-stat 15px, t-card-stat 20px, new t-card-unit 12px. Bonus cards tighter: space-12 padding, new card-icon-size 32px medal tile, radius-tile 8px.",
     "via": "Claude Code"
   },
   "layout": "files",
