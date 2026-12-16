@@ -27,6 +27,7 @@ export function tiedRanks(rows) {
 
 // columns: { label, get: row => text or node, type: 'rank' | 'move' | 'text' | 'number' | 'total',
 //   labelStyle: type style for the header (default styles.label) }
+// A column's get may return a node, text, or a list of them (e.g. a name plus badges).
 // options.styles: type styles for { caption, label, cell } (default t-heading, t-label, t-cell).
 // options.rowClass: row => class name. options.onOpen: row => void makes each row
 // tappable; the 'text' column becomes a button so keyboards and screen readers can use it.
@@ -38,8 +39,8 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen, lin
   const kind = (column) => column.type ?? 'number';
   const cell = (column, row) => {
     const value = column.get(row);
-    if (!onOpen || kind(column) !== 'text') return value;
-    return el('button', { type: 'button', className: 'row-open', 'aria-haspopup': 'dialog' }, value);
+    if (!onOpen || kind(column) !== 'text') return [value].flat();
+    return [el('button', { type: 'button', className: 'row-open', 'aria-haspopup': 'dialog' }, ...[value].flat())];
   };
   return el('div', { className: 'table-wrap' }, el('table', {},
     el('caption', { className: s.caption }, ...[caption].flat()),
@@ -47,7 +48,7 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen, lin
       el('th', { scope: 'col', className: `${kind(c)} ${c.labelStyle ?? s.label}` }, ...[c.label].flat())))),
     el('tbody', {}, ...rows.flatMap((row, i) => {
       const tr = el('tr', { className: [rowClass(row), onOpen ? 'tappable' : ''].join(' ').trim() },
-        ...columns.map((c) => el('td', { className: `${kind(c)} ${s.cell}` }, cell(c, row))));
+        ...columns.map((c) => el('td', { className: `${kind(c)} ${s.cell}` }, ...cell(c, row))));
       if (onOpen) tr.addEventListener('click', () => onOpen(row));
       const next = rows[i + 1];
       const lineHere = line && row.rank <= line.place && next && next.rank > line.place;

@@ -18,6 +18,7 @@
   --card-hover: #ebebeb;
   --brand-blue: #234a84;
   --on-brand-blue: #ffffff;
+  --major-gold: #fce300;
   --signature-red: #c8102e;
   --scrim: rgba(0, 0, 0, 0.35);
   --shadow-menu: 0 6px 20px rgba(0, 0, 0, 0.12);
@@ -59,6 +60,8 @@
   --border-rule: 3px;
   --focus-width: 3px;
   --control-height: 40px;
+  --major-badge-height: 14px;
+  --major-badge-height-wide: 16px;
   --card-icon-size: 32px;
   --pill-height: 32px;
   --header-height: 64px;
