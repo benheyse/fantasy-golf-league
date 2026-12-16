@@ -5,7 +5,7 @@ A panel that slides up from the bottom on phones (a centered card on wider scree
 **Markup** (built by `openSheet()` in `site/sheet.js`): `dialog.sheet > .sheet-grip` + `button.sheet-close` (an SVG ✕) + `.sheet-body > header.sheet-head > h2.t-sheet-title`, then `dl.sheet-stats` (each stat `div > dt.t-label` + `dd.t-sheet-stat`), then any content.
 
 On Standings the content is:
-- `statCards()`: `div.stat-cards > button.stat-card` × 2, each `span.stat-card-head.t-sheet-stat` (title + chevron) and `span.stat-card-body` (`span.stat-card-icon` medal tile, `span.t-card-stat` number, `span.stat-card-unit.t-small` "Points"). Tapping a card opens its tab.
+- `statCards()`: `div.stat-cards > button.stat-card` × 2, each `span.stat-card-head.t-sheet-stat` (title + chevron) and `span.stat-card-body` (`span.stat-card-icon` medal tile, `span.t-card-stat` number, `span.stat-card-unit.t-card-unit` "Points"). Tapping a card opens its tab.
 - `sheetTabs()`: `section.sheet-tabs > div.pills[role=tablist] > button.pill.t-pill[role=tab][aria-selected]` (SegmentPills look), then `.sheet-tab-panels > div[role=tabpanel]`, each holding a ScorecardList with a Total row, or `p.sheet-empty.t-small` when empty.
 
 **Tokens:** `surface`, `radius-xl` (corners, cards), `shadow-sheet`, `scrim`, `sheet-max` / `sheet-max-height`, `grip` + `grip-width`/`grip-height`/`radius-xs`, `shadow-raised` (close), `line` + `border-hairline` (lines around the stats), `card` / `card-hover`, `brand-blue` + `on-brand-blue` + `radius-tile` + `control-height` (medal tile), `border-rule` + `ink-strong` (rule above each tab), `ink-muted` (labels, empty note), `t-card-stat`, `space-4`…`space-52`.

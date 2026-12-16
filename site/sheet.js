@@ -61,7 +61,7 @@ export function statCards(cards) {
       el('span', { className: 'stat-card-head t-sheet-stat' }, title, icon(icons.chevron)),
       el('span', { className: 'stat-card-body' },
         el('span', { className: 'stat-card-icon' }, icon(icons.medal, 22)),
-        el('span', {}, el('span', { className: 't-card-stat' }, value), el('span', { className: 'stat-card-unit t-small' }, unit))));
+        el('span', {}, el('span', { className: 't-card-stat' }, value), el('span', { className: 'stat-card-unit t-card-unit' }, unit))));
     card.addEventListener('click', onOpen);
     return card;
   }));
