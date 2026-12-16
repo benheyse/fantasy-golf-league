@@ -26,10 +26,10 @@ dialog.addEventListener('click', (event) => { if (event.target === dialog) dialo
 dialog.addEventListener('close', () => document.documentElement.classList.remove('sheet-open'));
 addEventListener('hashchange', () => dialog.open && dialog.close());
 
-// title: big heading. stats: [label, value] pairs in one row under it. content: anything else.
+// title: big heading (text, or a list of text and nodes such as badges). stats: [label, value] pairs in one row under it. content: anything else.
 export function openSheet({ title, stats = [], content = [] }) {
   body.replaceChildren(
-    el('header', { className: 'sheet-head' }, el('h2', { id: 'sheet-title', className: 't-sheet-title' }, title)),
+    el('header', { className: 'sheet-head' }, el('h2', { id: 'sheet-title', className: 't-sheet-title' }, ...[title].flat())),
     el('dl', { className: 'sheet-stats' }, ...stats.map(([label, value]) =>
       el('div', {}, el('dt', { className: 't-label' }, label), el('dd', { className: 't-sheet-stat' }, value)))),
     ...content,

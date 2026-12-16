@@ -163,6 +163,8 @@ tr.tappable { cursor: pointer; }
   justify-content: center; border: 0; background: var(--surface); color: var(--ink-strong); box-shadow: var(--shadow-raised); }
 .sheet-head { padding-right: var(--space-52); }
 .sheet-head h2 { margin: 0; color: var(--ink-strong); overflow-wrap: anywhere; }
+.sheet-head .major-badge { height: var(--major-badge-height-title); }
+.sheet-head .major-badge.large { height: var(--major-badge-height-title-large); }
 /* Headline stats: one row of equal columns, label above value */
 .sheet-stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: var(--space-16) 0 0; padding: var(--space-12) 0;
   border-block: var(--border-hairline) solid var(--line); }
