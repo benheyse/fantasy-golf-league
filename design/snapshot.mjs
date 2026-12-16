@@ -9,7 +9,8 @@
 //    league/site-canvas/project/ (git ignores league/: it holds team names).
 //
 // Settings come from league/site-canvas/config.json: season, and the canvas's
-// uploaded copies of tokens.css and style.css (/_blob/... urls).
+// uploaded copies of tokens.css and style.css (/_blob/... urls), and of site images
+// ("assets": { "masters.svg": "/_blob/..." }).
 // If project/canvas.json is already there (pulled from the canvas), frames keep
 // their places and every note and other key is kept.
 import http from 'node:http';
@@ -93,6 +94,8 @@ const clean = (html) => html
   .replace(/<noscript>[\s\S]*?<\/noscript>/g, '')
   .replace(/<script[\s\S]*?<\/script>/g, '')
   .replace(/\{\{/g, '&#123;&#123;')
+  // Site images (../assets/x.svg) point at the canvas's uploaded copies, listed in config.assets.
+  .replace(/(?:\.\.\/)?assets\/([\w.-]+)/g, (m, name) => config.assets?.[name] ?? m)
   .trim();
 
 const shots = [];

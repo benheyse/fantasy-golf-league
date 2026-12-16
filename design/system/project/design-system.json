@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-16T18:00:00Z",
+    "at": "2026-12-16T19:00:00Z",
     "by": "Claude",
-    "note": "Player panel 2px smaller: t-sheet-stat 15px, t-card-stat 20px, new t-card-unit 12px. Bonus cards tighter: space-12 padding, new card-icon-size 32px medal tile, radius-tile 8px.",
+    "note": "Major winner logo badge on Standings (Masters first): major-gold #fce300 (owner's choice), major-badge-height 14px / -wide 16px. See LeaderboardTable.",
     "via": "Claude Code"
   },
   "layout": "files",
