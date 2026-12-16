@@ -63,6 +63,8 @@
   --major-badge-height-wide: 16px;
   --major-badge-height-large: 17px;
   --major-badge-height-large-wide: 19px;
+  --major-badge-height-title: 18px;
+  --major-badge-height-title-large: 22px;
   --card-icon-size: 32px;
   --pill-height: 32px;
   --header-height: 64px;
@@ -316,7 +318,7 @@
 }
 .t-sheet-title {
   font-family: var(--font-sans);
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.4px;

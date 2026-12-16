@@ -29,7 +29,7 @@ export default async function standings({ year }) {
         'No event wins yet this season.') },
     ]);
     openSheet({
-      title: r.member,
+      title: [r.member, ...(badges.get(r.member_id) ?? []).map((b) => b.cloneNode())],
       stats: [['Pos', rank(r)], ['Pts', num(r.points)], ['Wins', num(r.wins)], ['Missed', num(r.missed)], ['Earned', dollars(earned)]],
       content: [
         statCards([
