@@ -2,7 +2,7 @@
 
 A panel that slides up from the bottom on phones (a centered card on wider screens) to show more about one player, with a round close button.
 
-**Markup** (built by `openSheet()` in `site/sheet.js`): `dialog.sheet > .sheet-grip` + `button.sheet-close` (an SVG ✕) + `.sheet-body > header.sheet-head > h2.t-sheet-title` (team name, 22px, then any major winner badges, `img.major-badge` at `major-badge-height-title`), then `dl.sheet-stats` (each stat `div > dt.t-label` + `dd.t-sheet-stat`), then any content.
+**Markup** (built by `openSheet()` in `site/sheet.js`): `dialog.sheet > .sheet-grip` + `button.sheet-close` (an SVG ✕) + `.sheet-body > header.sheet-head > h2.t-sheet-title` (team name, 20px, then any major winner badges, `img.major-badge` at `major-badge-height-title`), then `dl.sheet-stats` (each stat `div > dt.t-label` + `dd.t-sheet-stat`), then any content.
 
 On Standings the content is:
 - `statCards()`: `div.stat-cards > button.stat-card` × 2, each `span.stat-card-head.t-sheet-stat` (title + chevron) and `span.stat-card-body` (`span.stat-card-icon` medal tile, `span.t-card-stat` number, `span.stat-card-unit.t-card-unit` "Points"). Tapping a card opens its tab.
