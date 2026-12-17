@@ -205,6 +205,13 @@
   font-weight: 400;
   letter-spacing: 0px;
 }
+.t-row-tip {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
 .t-event-detail {
   font-family: var(--font-sans);
   font-size: 12px;

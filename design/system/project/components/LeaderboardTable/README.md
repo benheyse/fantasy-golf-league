@@ -11,6 +11,7 @@ The leaderboard: a heading, small capital column labels over a black rule, then 
 **Tokens:** `t-heading`/`t-heading-wide`, `t-label` (capitals from the component), `t-label-arrows`, `t-cell`/`t-cell-wide`, `ink-muted` (labels), `ink-strong` (header rule and totals), `ink-faint` (movement, missed rows), `border-track` (header rule), `border-row` + `line` (row dividers; the table uses separate borders so half-pixel lines show on phones), `row-height`/`row-height-wide`, `move-width`/`move-width-wide`, `surface-hover` (row hover), `space-6`…`space-24` (cell padding; the first and last columns have no outside inset, so the lines start and end at the text).
 
 - The consumer supplies the heading, the columns (label, value, kind) and the rows.
+- **Profile tip** (Standings only): `span.row-tip.t-row-tip` on its own line under the first name, in `ink-muted`, set per season by `profileTip` in `site/config.js` ('' hides it). It sits inside the name's button, so tapping it opens the panel too.
 - Optional `total: { label, value }` adds a Total row in `tfoot` (used in the PlayerPanel).
 - On phones keep a table to about four or five columns; put the rest in the PlayerPanel.
 - Numbers use tabular figures so columns line up.

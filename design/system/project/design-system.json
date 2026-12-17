@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-17T20:48:24Z",
+    "at": "2026-12-17T22:45:15Z",
     "by": "Claude",
-    "note": "Player panel: new profile with Overview, Results and Bonus tabs; one card spacing (12px); new sheet-height token.",
+    "note": "Standings: profile tip under the first name; new type style t-row-tip.",
     "via": "Claude Code"
   },
   "layout": "files",

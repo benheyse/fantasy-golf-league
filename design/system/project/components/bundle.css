@@ -150,6 +150,8 @@ td.line { height: var(--row-height); padding: var(--space-6) var(--space-12); co
 /* Tappable rows (open the player panel) */
 tr.tappable { cursor: pointer; }
 .row-open { all: unset; cursor: pointer; }
+/* A gentle tip under the first name on Standings (config profileTip) */
+.row-tip { display: block; color: var(--ink-muted); }
 
 /* Player panel: slides up from the bottom on phones, centered card on wider screens */
 .sheet-open { overflow: hidden; }
