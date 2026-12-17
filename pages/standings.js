@@ -10,7 +10,6 @@ export default async function standings({ year }) {
   const payouts = rows.length ? await seasonPayouts(rows[0].season_id) : [];
   const change = movement(results);
   const playoff = config.seasons[year]?.playoffLine;
-  const tip = config.seasons[year]?.profileTip;
   const rank = tiedRanks(rows);
   const badges = majorBadges(results);
   const winners = new Map(events.map((e) => [e.id, e.winner?.name]));
@@ -25,10 +24,9 @@ export default async function standings({ year }) {
   return [table('Season Standings', [
     { label: 'Pos', get: rank, type: 'rank' },
     moveColumn(change),
-    { label: 'Player', get: (r) => [r.member, ...(badges.get(r.member_id) ?? []),
-      ...(tip && r === rows[0] ? [el('span', { className: 'row-tip t-row-tip' }, tip)] : [])], type: 'text' },
+    { label: 'Player', get: (r) => [r.member, ...(badges.get(r.member_id) ?? [])], type: 'text' },
     { label: 'Points', get: (r) => num(r.points), type: 'total' },
-  ], rows, { onOpen: open, line: playoff?.show ? playoff : null })];
+  ], rows, { onOpen: open, line: [config.seasons[year]?.profileTip, playoff?.show ? playoff : null] })];
 }
 
 // Logo badges for teams that won a major (config.majorBadges), keyed by member_id.

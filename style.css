@@ -120,7 +120,10 @@ tr.missed td { color: var(--ink-faint); }
 /* Message row inside a table (paid line, playoff line) */
 tbody tr.line-row, tbody tr.line-row:hover { background: var(--surface-hover); }
 td.line { height: var(--row-height); padding: var(--space-6) var(--space-12); color: var(--ink-muted); text-align: center; text-transform: uppercase; white-space: normal; }
+td.line.blue { color: var(--brand-blue); } /* profile tip row */
 .line-link { display: block; margin-top: var(--space-4); color: var(--ink-strong); text-decoration: underline; }
+.link-icon { display: inline-block; margin-left: var(--space-4); vertical-align: middle; }
+.link-icon svg { display: block; width: var(--link-icon-size); height: var(--link-icon-size); }
 
 /* Schedule: a small red tag under a Signature event's name */
 .schedule .tag { display: block; margin-top: var(--space-2); color: var(--signature-red); }
@@ -150,8 +153,6 @@ td.line { height: var(--row-height); padding: var(--space-6) var(--space-12); co
 /* Tappable rows (open the player panel) */
 tr.tappable { cursor: pointer; }
 .row-open { all: unset; cursor: pointer; }
-/* A gentle tip under the first name on Standings (config profileTip) */
-.row-tip { display: block; color: var(--ink-muted); }
 
 /* Player panel: slides up from the bottom on phones, centered card on wider screens */
 .sheet-open { overflow: hidden; }
