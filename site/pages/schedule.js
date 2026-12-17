@@ -32,7 +32,7 @@ export default async function schedule({ year }) {
     // On phones the prizes go on their own line under "End of Segment N".
     const label = el('span', {}, `End of Segment ${e.segment}`,
       ...(segmentPrizes ? [el('span', { className: 'seg-sep' }, ' · '), el('span', { className: 'seg-prizes' }, segmentPrizes)] : []));
-    return [row, messageRow(label, columns.length)];
+    return [row, messageRow(label, columns.length, null, true)]; // blue text
   });
   return [el('div', { className: 'table-wrap schedule' }, el('table', {},
     el('caption', { className: 't-heading' }, 'Schedule'),

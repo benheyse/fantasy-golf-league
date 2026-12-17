@@ -33,6 +33,7 @@ export function tiedRanks(rows) {
 // tappable; the 'text' column becomes a button so keyboards and screen readers can use it.
 // options.total: { label, value } adds a last row with the list's total.
 // options.line: { place, text, link? } adds a message row under the last row ranked at or above place.
+// It can also be a list of them (null entries are skipped). blue: true shows the text in the league blue.
 const TABLE_STYLES = { caption: 't-heading', label: 't-label', cell: 't-cell' };
 export function table(caption, columns, rows, { rowClass = () => '', onOpen, line, total, styles = {} } = {}) {
   const s = { ...TABLE_STYLES, ...styles };
@@ -52,8 +53,8 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen, lin
         ...columns.map((c) => el('td', { className: `${kind(c)} ${s.cell}` }, ...cell(c, row))));
       if (onOpen) tr.addEventListener('click', () => onOpen(row));
       const next = rows[i + 1];
-      const lineHere = line && row.rank <= line.place && next && next.rank > line.place;
-      return lineHere ? [tr, messageRow(line.text, columns.length, line.link)] : [tr];
+      const here = [line].flat().filter((l) => l && row.rank <= l.place && next && next.rank > l.place);
+      return [tr, ...here.map((l) => messageRow(l.text, columns.length, l.link, l.blue))];
     })),
     ...(total ? [el('tfoot', {}, el('tr', {},
       el('th', { scope: 'row', colSpan: columns.length - 1, className: `text ${s.cell}` }, total.label),
@@ -62,10 +63,18 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen, lin
 }
 
 // A full-width message row inside a table, such as the paid or playoff line.
-// link: optional { text, url } shown under the message.
-export function messageRow(text, span, link) {
-  const more = link ? [el('a', { className: 'line-link', href: link.url }, link.text)] : [];
-  return el('tr', { className: 'line-row' }, el('td', { className: 'line t-line', colSpan: span }, text, ...more));
+// link: optional { text, url } shown under the message. blue: league blue text.
+export function messageRow(text, span, link, blue) {
+  const more = link ? [el('a', { className: 'line-link', href: link.url }, link.text, linkIcon())] : [];
+  return el('tr', { className: 'line-row' }, el('td', { className: blue ? 'line blue t-line' : 'line t-line', colSpan: span }, text, ...more));
+}
+
+// A small "goes to another page" arrow (box with an arrow out of it), after a link's words.
+function linkIcon() {
+  const icon = el('span', { className: 'link-icon', 'aria-hidden': 'true' });
+  icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
+    + '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  return icon;
 }
 
 // label shows above the pill, e.g. "Select Event".

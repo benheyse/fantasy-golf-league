@@ -65,6 +65,7 @@
   --major-badge-height-large-wide: 19px;
   --major-badge-height-title: 18px;
   --major-badge-height-title-large: 22px;
+  --link-icon-size: 11px;
   --card-icon-size: 32px;
   --pill-height: 32px;
   --header-height: 64px;
@@ -202,13 +203,6 @@
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.5;
-  font-weight: 400;
-  letter-spacing: 0px;
-}
-.t-row-tip {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  line-height: 1.4;
   font-weight: 400;
   letter-spacing: 0px;
 }
