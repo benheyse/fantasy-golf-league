@@ -13,12 +13,21 @@ export function icon(path, size = 16) {
 export const icons = {
   close: '<path d="M5 5l14 14M19 5L5 19"/>',
   chevron: '<path d="M9 5l7 7-7 7"/>',
+  trophy: '<path d="M7 3h10v7a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 15v5M8 21h8"/>',
   medal: '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/>',
+  // Solid discs; the mark inside is cut out in the tile's blue.
+  missed: disc('M8.5 8.5l7 7M15.5 8.5l-7 7'),
+  plus: disc('M12 7.5v9M7.5 12h9'),
+  check: disc('M7.5 12.5l3 3 6-6.5'),
 };
+function disc(mark) {
+  return `<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="${mark}" stroke="var(--brand-blue)"/>`;
+}
 
 const close = el('button', { type: 'button', className: 'sheet-close', 'aria-label': 'Close' }, icon(icons.close));
+const top = el('div', { className: 'sheet-top' });
 const body = el('div', { className: 'sheet-body' });
-const dialog = el('dialog', { className: 'sheet' }, el('div', { className: 'sheet-grip' }), close, body);
+const dialog = el('dialog', { className: 'sheet' }, el('div', { className: 'sheet-grip' }), close, top, body);
 document.body.append(dialog);
 
 close.addEventListener('click', () => dialog.close());
@@ -26,61 +35,69 @@ dialog.addEventListener('click', (event) => { if (event.target === dialog) dialo
 dialog.addEventListener('close', () => document.documentElement.classList.remove('sheet-open'));
 addEventListener('hashchange', () => dialog.open && dialog.close());
 
-// title: big heading (text, or a list of text and nodes such as badges). stats: [label, value] pairs in one row under it. content: anything else.
-export function openSheet({ title, stats = [], content = [] }) {
-  body.replaceChildren(
+// title: big heading (text, or a list of text and nodes such as badges).
+// tabs: a panelTabs() result. The name and tabs stay put; only the open tab scrolls.
+export function openSheet({ title, tabs }) {
+  top.replaceChildren(
     el('header', { className: 'sheet-head' }, el('h2', { id: 'sheet-title', className: 't-sheet-title' }, ...[title].flat())),
-    el('dl', { className: 'sheet-stats' }, ...stats.map(([label, value]) =>
-      el('div', {}, el('dt', { className: 't-label' }, label), el('dd', { className: 't-sheet-stat' }, value)))),
-    ...content,
-  );
+    tabs.bar);
+  body.replaceChildren(tabs.panels);
   dialog.setAttribute('aria-labelledby', 'sheet-title');
   document.documentElement.classList.add('sheet-open');
   dialog.showModal();
   body.scrollTop = 0;
 }
 
-// A list of [label, value] rows, styled like a golf scorecard. title is optional;
-// total adds a bold Total row at the end.
-export function detailList(title, items, total) {
-  const rows = items.flatMap(([label, value]) =>
-    [el('dt', { className: 't-cell' }, label), el('dd', { className: 't-cell' }, value)]);
-  if (total !== undefined) rows.push(el('dt', { className: 'total t-cell' }, 'Total'), el('dd', { className: 'total t-detail-total' }, total));
-  return el('section', { className: 'sheet-section' },
-    ...(title ? [el('h3', { className: 't-sheet-heading' }, title)] : []),
-    el('dl', { className: 'details' }, ...rows));
+// Builds a row of tab buttons and the content each one shows. sections: [{ name, content }].
+// Returns { bar, panels, pick }; pick(name) opens a tab. The first starts open.
+function tabSet(label, sections, barClass, buttonClass, onPick = () => {}) {
+  const buttons = sections.map(({ name }) => el('button', { type: 'button', role: 'tab', className: buttonClass }, name));
+  const panels = sections.map(({ name, content }) => el('div', { role: 'tabpanel', 'aria-label': name }, ...[content].flat()));
+  const pick = (name) => {
+    sections.forEach((s, i) => {
+      buttons[i].setAttribute('aria-selected', String(s.name === name));
+      panels[i].hidden = s.name !== name;
+    });
+    onPick();
+  };
+  buttons.forEach((b, i) => b.addEventListener('click', () => pick(sections[i].name)));
+  pick(sections[0].name);
+  return { bar: el('div', { role: 'tablist', 'aria-label': label, className: barClass }, ...buttons), panels: el('div', {}, ...panels), pick };
+}
+
+// The panel's main tabs (same look as the page tabs).
+export const panelTabs = (label, sections) =>
+  tabSet(label, sections, 'tabs sheet-nav', 't-tab', () => { body.scrollTop = 0; });
+
+// Pills inside a tab, under a thin line; each shows one table.
+export function pillTabs(label, sections) {
+  const { bar, panels } = tabSet(label, sections, 'pills', 'pill t-pill');
+  return el('section', { className: 'sheet-section' }, bar, panels);
 }
 
 // A short gray message for an empty list.
 export const emptyNote = (text) => el('p', { className: 'sheet-empty t-small' }, text);
 
-// Two-up cards with a headline number. cards: [{ title, value, unit, onOpen }].
+// A row of cards with one centered number each. tiles: [{ value (text or node), label }].
+export const statTiles = (tiles) => el('div', { className: 'stat-cards three' }, ...tiles.map(({ value, label }) =>
+  el('div', { className: 'stat-tile' }, el('span', { className: 'stat-value t-card-stat' }, value), el('span', { className: 'stat-unit t-card-unit' }, label))));
+
+// Two-up cards that open a tab. cards: [{ title, onOpen, stats: [{ icon, value, unit }] }].
 export function statCards(cards) {
-  return el('div', { className: 'stat-cards' }, ...cards.map(({ title, value, unit, onOpen }) => {
-    const card = el('button', { type: 'button', className: 'stat-card', 'aria-label': `${title}: ${value} ${unit}. Show details` },
+  return el('div', { className: 'stat-cards' }, ...cards.map(({ title, onOpen, stats }) => {
+    const summary = stats.map((s) => `${s.value} ${s.unit}`).join(', ');
+    const card = el('button', { type: 'button', className: 'stat-card', 'aria-label': `${title}: ${summary}. Show details` },
       el('span', { className: 'stat-card-head t-sheet-stat' }, title, icon(icons.chevron)),
-      el('span', { className: 'stat-card-body' },
-        el('span', { className: 'stat-card-icon' }, icon(icons.medal, 18)),
-        el('span', {}, el('span', { className: 't-card-stat' }, value), el('span', { className: 'stat-card-unit t-card-unit' }, unit))));
+      ...stats.map((s) => el('span', { className: 'stat-card-body' },
+        el('span', { className: 'stat-card-icon' }, icon(icons[s.icon], 18)),
+        el('span', {}, el('span', { className: 'stat-value t-card-stat' }, s.value), el('span', { className: 'stat-unit t-card-unit' }, s.unit)))));
     card.addEventListener('click', onOpen);
     return card;
   }));
 }
 
-// Pill tabs inside the panel (SegmentPills look). sections: [{ name, content }].
-// Returns { node, pick }; pick(i) selects a tab (cards use it). The first tab starts
-// selected. All tabs take the height of the longest one, so the panel doesn't jump.
-export function sheetTabs(label, sections) {
-  const buttons = sections.map(({ name }) => el('button', { type: 'button', role: 'tab', className: 'pill t-pill' }, name));
-  const panels = sections.map(({ content }) => el('div', { role: 'tabpanel' }, content));
-  const pick = (index) => {
-    buttons.forEach((b, i) => b.setAttribute('aria-selected', String(i === index)));
-    panels.forEach((p, i) => { p.inert = i !== index; });
-  };
-  buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
-  pick(0);
-  const node = el('section', { className: 'sheet-tabs' },
-    el('div', { role: 'tablist', 'aria-label': label, className: 'pills' }, ...buttons),
-    el('div', { className: 'sheet-tab-panels' }, ...panels));
-  return { node, pick };
-}
+// Two-up cards with a centered title, a thin line, then numbers. cards: [{ title, stats: [[value, label]] }].
+export const summaryCards = (cards) => el('div', { className: 'stat-cards' }, ...cards.map(({ title, stats }) =>
+  el('section', { className: 'summary-card' }, el('h3', { className: 't-sheet-stat' }, title),
+    el('div', { className: 'summary-stats' }, ...stats.map(([value, label]) =>
+      el('div', {}, el('span', { className: 'stat-value t-sheet-stat' }, value), el('span', { className: 'stat-unit t-card-unit' }, label)))))));

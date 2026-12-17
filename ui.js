@@ -31,9 +31,10 @@ export function tiedRanks(rows) {
 // options.styles: type styles for { caption, label, cell } (default t-heading, t-label, t-cell).
 // options.rowClass: row => class name. options.onOpen: row => void makes each row
 // tappable; the 'text' column becomes a button so keyboards and screen readers can use it.
+// options.total: { label, value } adds a last row with the list's total.
 // options.line: { place, text, link? } adds a message row under the last row ranked at or above place.
 const TABLE_STYLES = { caption: 't-heading', label: 't-label', cell: 't-cell' };
-export function table(caption, columns, rows, { rowClass = () => '', onOpen, line, styles = {} } = {}) {
+export function table(caption, columns, rows, { rowClass = () => '', onOpen, line, total, styles = {} } = {}) {
   const s = { ...TABLE_STYLES, ...styles };
   if (!rows.length) return el('p', { className: 'message' }, 'No results yet.');
   const kind = (column) => column.type ?? 'number';
@@ -54,6 +55,9 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen, lin
       const lineHere = line && row.rank <= line.place && next && next.rank > line.place;
       return lineHere ? [tr, messageRow(line.text, columns.length, line.link)] : [tr];
     })),
+    ...(total ? [el('tfoot', {}, el('tr', {},
+      el('th', { scope: 'row', colSpan: columns.length - 1, className: `text ${s.cell}` }, total.label),
+      el('td', { className: `total ${s.cell}` }, total.value)))] : []),
   ));
 }
 
@@ -83,18 +87,20 @@ export function pills(label, options, selected, onPick) {
   }));
 }
 
-// Movement column: places gained or lost since the last event.
+// Places gained or lost since the last event: green ↑4, red ↓2, or a gray dash for no change.
+export function moveMark(n) {
+  if (!n) return el('span', {}, el('span', { 'aria-hidden': 'true' }, '–'), el('span', { className: 'sr-only' }, 'No change'));
+  return el('span', { className: n > 0 ? 'up' : 'down' }, el('span', { 'aria-hidden': 'true' }, `${n > 0 ? '↑' : '↓'}${Math.abs(n)}`),
+    el('span', { className: 'sr-only' }, `${n > 0 ? 'Up' : 'Down'} ${Math.abs(n)}`));
+}
+
+// Movement column for a table.
 // change: { member: number } from data.js movement(); missing = no earlier event.
 export function moveColumn(change) {
   return {
     label: [el('span', { 'aria-hidden': 'true' }, '↑↓'), el('span', { className: 'sr-only' }, 'Movement since last week')],
     labelStyle: 't-label-arrows',
     type: 'move',
-    get: (r) => {
-      const n = change[r.member];
-      if (!n) return el('span', {}, el('span', { 'aria-hidden': 'true' }, '–'), el('span', { className: 'sr-only' }, 'No change'));
-      return el('span', { className: n > 0 ? 'up' : 'down' }, el('span', { 'aria-hidden': 'true' }, `${n > 0 ? '↑' : '↓'}${Math.abs(n)}`),
-        el('span', { className: 'sr-only' }, `${n > 0 ? 'Up' : 'Down'} ${Math.abs(n)}`));
-    },
+    get: (r) => moveMark(change[r.member]),
   };
 }
