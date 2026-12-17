@@ -137,7 +137,7 @@ for (const { wd, s, page, panel, height } of shots) {
   const title = `${wd.key} · ${s.title || s.key}`;
   const overlay = s.panel
     ? `\n<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--scrim)">\n${
-      clean(panel).replace('<dialog class="sheet"', '<dialog class="sheet" style="position: static; animation: none"')}\n</div>`
+      clean(panel).replace('<dialog class="sheet"', '<dialog class="sheet" style="position: relative; animation: none"')}\n</div>`
     : '';
   const rootStyle = s.panel
     ? `position: relative; width: ${wd.w}px; height: ${h}px; overflow: hidden`
