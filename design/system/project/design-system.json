@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-17T23:30:04Z",
+    "at": "2026-12-17T23:33:41Z",
     "by": "Claude",
-    "note": "Player panel lists: softer rows (t-sheet-cell, same size as t-cell), wider Pos column (sheet-rank-width), Segment/Playoffs names, Wins Date first.",
+    "note": "Player panel: Points instead of Pts on cards and table headings.",
     "via": "Claude Code"
   },
   "layout": "files",

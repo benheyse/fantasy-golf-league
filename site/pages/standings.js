@@ -56,13 +56,13 @@ function profile(r, { rank, move, winners, mine, money }) {
 
   const event = { label: 'Event', get: (e) => e.event_name, type: 'text' };
   const played = { label: 'Date', get: (e) => date(e.end_date, e.end_date), type: 'text' };
-  const points = { label: 'Pts', get: (e) => num(e.total), type: 'total' };
-  const bonus = (key) => ({ label: 'Pts', get: (e) => plus(e[key]), type: 'total' });
+  const points = { label: 'Points', get: (e) => num(e.total), type: 'total' };
+  const bonus = (key) => ({ label: 'Points', get: (e) => plus(e[key]), type: 'total' });
 
   const tabs = panelTabs('Player profile', [
     { name: 'Overview', content: [
       statTiles([
-        { value: rank, label: `PTS: ${num(r.points)}` },
+        { value: rank, label: `Points: ${num(r.points)}` },
         { value: moveMark(move), label: 'Last event' },
         { value: earned, label: 'Earnings' },
       ]),
@@ -73,9 +73,9 @@ function profile(r, { rank, move, winners, mine, money }) {
           { icon: 'missed', value: num(missed.length), unit: 'Missed' },
         ] },
         { title: 'Bonus', onOpen: () => tabs.pick('Bonus'), stats: [
-          { icon: 'plus', value: num(Number(r.winner_bonus) + Number(r.made_cut_bonus)), unit: 'Total pts' },
-          { icon: 'trophy', value: num(r.winner_bonus), unit: 'Winner pts' },
-          { icon: 'check', value: num(r.made_cut_bonus), unit: '6/6 pts' },
+          { icon: 'plus', value: num(Number(r.winner_bonus) + Number(r.made_cut_bonus)), unit: 'Total points' },
+          { icon: 'trophy', value: num(r.winner_bonus), unit: 'Winner points' },
+          { icon: 'check', value: num(r.made_cut_bonus), unit: '6/6 points' },
         ] },
       ]),
     ] },
