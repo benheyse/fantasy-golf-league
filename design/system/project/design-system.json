@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-17T23:36:24Z",
+    "at": "2026-12-17T23:43:54Z",
     "by": "Claude",
-    "note": "Message rows (t-line) 1px smaller: 11px.",
+    "note": "Message rows (t-line) now 9px.",
     "via": "Claude Code"
   },
   "layout": "files",
