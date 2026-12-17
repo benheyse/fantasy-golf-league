@@ -6,7 +6,7 @@ There are two things in Claude Design. Claude Code knows both links.
   and component cards. A copy of `design/system/project/`.
 - **Site canvas** ("Fantasy Golf League site"): an exact copy of the real site, with
   real data, on phone (390px) and desktop (1280px) artboards: Standings, Segments,
-  Events and the player panel. Made by `npm run snapshot` into
+  Events, Schedule, Rules and each tab of the player panel. Made by `npm run snapshot` into
   `league/site-canvas/project/` (git ignores it: it holds team names).
 
 The canvas uses the site's real CSS and class names, so it looks exactly like the site.

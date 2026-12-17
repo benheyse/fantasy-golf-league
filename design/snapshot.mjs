@@ -3,7 +3,7 @@
 //   npm run snapshot
 //
 // 1. Serves site/ on a local port and opens it in headless Chrome.
-// 2. For each screen (Standings, Segments, Events, player panel, Rules, Schedule) copies the page's
+// 2. For each screen (Standings, Segments, Events, each player panel tab, Rules, Schedule) copies the page's
 //    real HTML, with real data, at phone (390px) and desktop (1280px) widths.
 // 3. Writes one .dc.html artboard per screen and width, plus canvas.json, to
 //    league/site-canvas/project/ (git ignores league/: it holds team names).
@@ -33,6 +33,9 @@ const screens = [
   { key: 'Segments', hash: 'segments' },
   { key: 'Events', hash: 'events' },
   { key: 'PlayerPanel', hash: 'standings', panel: true, title: 'Player panel' },
+  // The panel's other tabs. 'tab' is the tab to open before copying.
+  { key: 'PlayerPanelResults', hash: 'standings', panel: true, tab: 'Results', title: 'Player panel, Results' },
+  { key: 'PlayerPanelBonus', hash: 'standings', panel: true, tab: 'Bonus', title: 'Player panel, Bonus' },
   { key: 'Rules', hash: 'rules' },
   { key: 'Schedule', hash: 'schedule' },
 ];
@@ -109,6 +112,7 @@ try {
       if (s.panel) {
         await run(`document.querySelector('.row-open').click()`);
         await run(`new Promise((r) => setTimeout(r, 600))`);
+        if (s.tab) await run(`[...document.querySelectorAll('.sheet-nav [role=tab]')].find((t) => t.textContent === ${JSON.stringify(s.tab)}).click()`);
       }
       const got = await run(`(() => {
         document.querySelectorAll('select').forEach((x) => x.options[x.selectedIndex]?.setAttribute('selected', ''));
@@ -193,6 +197,15 @@ for (const s of screens) {
   for (const wd of widths) {
     const file = fileFor(wd, s);
     if (firstRun || index.boards[file]) continue;
+    // Panel tabs go next to the panel's first screen: to its right on phones, below it on desktop.
+    const panel = s.tab && index.boards[`${wd.key}-PlayerPanel.dc.html`];
+    if (panel) {
+      const n = screens.filter((x) => x.tab).indexOf(s) + 1;
+      const spot = wd.key === 'Phone' ? { x: panel.x + n * (panel.w + 80), y: panel.y } : { x: panel.x, y: panel.y + n * (panel.h + 80) };
+      const b = { ...spot, ...boardsNow[file] };
+      const free = Object.values(index.boards).every((f) => b.x >= f.x + f.w || f.x >= b.x + b.w || b.y >= f.y + f.h || f.y >= b.y + b.h);
+      if (free) { index.boards[file] = b; continue; }
+    }
     index.boards[file] = { x: right, y: 0, ...boardsNow[file] };
     right += boardsNow[file].w + 80;
   }
