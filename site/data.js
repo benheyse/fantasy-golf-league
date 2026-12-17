@@ -37,17 +37,12 @@ export const plannedPrizes = (year) =>
 export const eventResults = (eventId) =>
   read('event_results', { event_id: `eq.${eventId}`, status: 'eq.final' }, 'finish.asc.nullslast,member');
 
-// Every team's points in every final event that counts, for working out movement.
+// Every team's result in every final event that counts: for working out movement and for
+// the player panel. Only events that count, so the panel's lists add up to the standings.
 export const seasonResults = (year) =>
-  read('event_results', { year: `eq.${year}`, status: 'eq.final', counts: 'is.true', select: 'event_id,start_date,segment,member,total' },
-    'start_date,event_id,member');
-
-// Events where a team won or got a bonus, for the player panel. Only events that count,
-// so the lists add up to the standings.
-export const seasonHighlights = (year) =>
   read('event_results', { year: `eq.${year}`, status: 'eq.final', counts: 'is.true',
-    or: '(finish.eq.1,made_cut_bonus.gt.0,winner_bonus.gt.0)',
-    select: 'event_id,event_name,end_date,member_id,finish,made_cut_bonus,winner_bonus' }, 'start_date,event_id');
+    select: 'event_id,event_name,start_date,end_date,segment,member,member_id,finish,is_tied,missed,made_cut_bonus,winner_bonus,total' },
+    'start_date,event_id,member');
 
 // Prize money won in a season, one row per prize.
 export const seasonPayouts = (seasonId) =>

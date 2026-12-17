@@ -1,18 +1,29 @@
 # PlayerPanel
 
-A panel that slides up from the bottom on phones (a centered card on wider screens) to show more about one player, with a round close button.
+The player profile: a panel that slides up from the bottom on phones (a centered card on wider screens). Three tabs: Overview, Results and Bonus.
 
-**Markup** (built by `openSheet()` in `site/sheet.js`): `dialog.sheet > .sheet-grip` + `button.sheet-close` (an SVG ✕) + `.sheet-body > header.sheet-head > h2.t-sheet-title` (team name, 20px, then any major winner badges, `img.major-badge` at `major-badge-height-title`), then `dl.sheet-stats` (each stat `div > dt.t-label` + `dd.t-sheet-stat`), then any content.
+**Markup** (built by `openSheet()` in `site/sheet.js`): `dialog.sheet > .sheet-grip` + `button.sheet-close` (an SVG ✕) + `.sheet-top` + `.sheet-body`.
+- `.sheet-top` stays put: `header.sheet-head > h2.t-sheet-title` (team name, then any major winner badges), then `div.tabs.sheet-nav[role=tablist] > button.t-tab[role=tab][aria-selected]` (the PageTabs look, starting at the left, `space-24` apart).
+- `.sheet-body` scrolls and holds one `div[role=tabpanel]` per tab; closed tabs are `hidden`.
 
-On Standings the content is:
-- `statCards()`: `div.stat-cards > button.stat-card` × 2, each `span.stat-card-head.t-sheet-stat` (title + chevron) and `span.stat-card-body` (`span.stat-card-icon` medal tile, `span.t-card-stat` number, `span.stat-card-unit.t-card-unit` "Points"). Tapping a card opens its tab.
-- `sheetTabs()`: `section.sheet-tabs > div.pills[role=tablist] > button.pill.t-pill[role=tab][aria-selected]` (SegmentPills look), then `.sheet-tab-panels > div[role=tabpanel]`, each holding a ScorecardList with a Total row, or `p.sheet-empty.t-small` when empty.
+**Cards.** Every card has `card` gray, `radius-xl` corners and `space-12` padding. Every gap between cards is `space-12`.
+- `statTiles()`: `div.stat-cards.three > div.stat-tile`, one centered number (`.stat-value.t-card-stat`) over a small label (`.stat-unit.t-card-unit`). Padding is `space-22` above and below.
+- `statCards()`: `div.stat-cards > button.stat-card` × 2: `span.stat-card-head.t-sheet-stat` (title + chevron), then one `span.stat-card-body` per number (`span.stat-card-icon` blue tile + number + label). Tapping a card opens its tab.
+- `summaryCards()`: `div.stat-cards > section.summary-card`: centered title (`h3.t-sheet-stat`), a thin line, then one or two numbers (`.summary-stats`).
 
-**Tokens:** `surface`, `radius-xl` (corners, cards), `shadow-sheet`, `scrim`, `sheet-max` / `sheet-max-height`, `grip` + `grip-width`/`grip-height`/`radius-xs`, `shadow-raised` (close), `line` + `border-hairline` (lines around the stats), `card` / `card-hover`, `brand-blue` + `on-brand-blue` + `radius-tile` + `card-icon-size` (32px medal tile, 18px medal; cards use `space-12` padding, `space-8` and `space-10` gaps), `border-rule` + `ink-strong` (rule above each tab), `ink-muted` (labels, empty note), `t-card-stat`, `t-card-unit`, `space-4`…`space-52`.
+**Pills and lists.** `pillTabs()`: `section.sheet-section` (thin line on top, `space-16` above and below it) `> div.pills[role=tablist]` (SegmentPills look, centered, `space-12` side padding), then the open pill's list: a LeaderboardTable with `space-12` row padding and `t-detail-total` text, or `p.sheet-empty.t-small`. A Total row goes in `tfoot`.
+
+**What each tab shows**
+- Overview: tiles for place (points under it), movement since the last event, and earnings; then the Results and Bonus cards.
+- Results: Starts (events played, missed) and Earnings; pills Money, Wins, Top 10s, Missed. A win also counts as a top 10.
+- Bonus: Winner and 6/6 (events, points); pills Winner bonus and 6/6 bonus.
+
+**Tokens:** `surface`, `radius-xl`, `shadow-sheet`, `scrim`, `sheet-max` (width), `sheet-height` / `sheet-max-height` (height: the smaller of the two), `grip` + `grip-width`/`grip-height`/`radius-xs`, `shadow-raised` (close), `card` / `card-hover`, `brand-blue` + `on-brand-blue` + `radius-tile` + `card-icon-size` (icon tile, 18px icon), `line` + `border-hairline`, `ink-strong` (numbers), `ink-muted` (labels, empty note), `move-up` / `move-down` / `ink-faint` (movement), `space-2`…`space-52`.
 
 - Opens when a player row is tapped. Closes with the ✕, Esc, a tap outside, or a page change.
-- Standings panel: stats Pos, Pts, Wins, Missed, Earned in one row of equal columns; cards 6/6 bonus and Winner bonus (points); tabs Money, 6/6 bonus, Winner bonus, Wins. Empty tabs say "No … yet this season."
-- Panel tabs use 12px side padding so all four fit on one line on a 375px phone; they wrap if the screen is narrower.
-- Tab panels share one grid cell, so the panel keeps the height of the longest tab and doesn't jump when switching. Hidden tabs are `inert`.
-- This is where new per-player features go, so tables can stay narrow on phones.
-- The preview is a still rendering; on the site it is a real modal dialog with a slide-up animation.
+- The panel keeps one height on every tab, so it doesn't jump.
+- A prize with no place (such as a side prize) shows – under Pos and its full words under Event.
+- Say "6/6", not "No Cut", for the all-six-made-the-cut bonus.
+- All four Results pills must fit on one line on a 375px phone.
+- New per-player features go here, so tables can stay narrow on phones.
+- The preview shows the three tabs one above the other, without motion.
