@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-17T23:06:04Z",
+    "at": "2026-12-17T23:30:04Z",
     "by": "Claude",
-    "note": "Message rows: profile tip row on Standings; blue text on all message rows; link icon (link-icon-size); removed t-row-tip.",
+    "note": "Player panel lists: softer rows (t-sheet-cell, same size as t-cell), wider Pos column (sheet-rank-width), Segment/Playoffs names, Wins Date first.",
     "via": "Claude Code"
   },
   "layout": "files",

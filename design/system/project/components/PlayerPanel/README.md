@@ -11,11 +11,11 @@ The player profile: a panel that slides up from the bottom on phones (a centered
 - `statCards()`: `div.stat-cards > button.stat-card` × 2: `span.stat-card-head.t-sheet-stat` (title + chevron), then one `span.stat-card-body` per number (`span.stat-card-icon` blue tile + number + label). Tapping a card opens its tab.
 - `summaryCards()`: `div.stat-cards > section.summary-card`: centered title (`h3.t-sheet-stat`), a thin line, then one or two numbers (`.summary-stats`).
 
-**Pills and lists.** `pillTabs()`: `section.sheet-section` (thin line on top, `space-16` above and below it) `> div.pills[role=tablist]` (SegmentPills look, centered, `space-12` side padding), then the open pill's list: a LeaderboardTable with `space-12` row padding and `t-detail-total` text, or `p.sheet-empty.t-small`. A Total row goes in `tfoot`.
+**Pills and lists.** `pillTabs()`: `section.sheet-section` (thin line on top, `space-16` above and below it) `> div.pills[role=tablist]` (SegmentPills look, centered, `space-12` side padding), then the open pill's list: a LeaderboardTable with `space-12` row padding, `t-sheet-cell` rows (medium weight) and a `t-detail-total` Total row, and a Pos column `sheet-rank-width` wide, or `p.sheet-empty.t-small`. A Total row goes in `tfoot`.
 
 **What each tab shows**
 - Overview: tiles for place (points under it), movement since the last event, and earnings; then the Results and Bonus cards.
-- Results: Starts (events played, missed) and Earnings; pills Money, Wins, Top 10s, Missed. A win also counts as a top 10.
+- Results: Starts (events played, missed) and Earnings; pills Money, Wins, Top 10s, Missed. A win also counts as a top 10. Money spells out "Segment 1" (stored as "Seg 1") and says "Playoffs" for "Final". Wins lists Date first.
 - Bonus: Winner and 6/6 (events, points); pills Winner bonus and 6/6 bonus.
 
 **Tokens:** `surface`, `radius-xl`, `shadow-sheet`, `scrim`, `sheet-max` (width), `sheet-height` / `sheet-max-height` (height: the smaller of the two), `grip` + `grip-width`/`grip-height`/`radius-xs`, `shadow-raised` (close), `card` / `card-hover`, `brand-blue` + `on-brand-blue` + `radius-tile` + `card-icon-size` (icon tile, 18px icon), `line` + `border-hairline`, `ink-strong` (numbers), `ink-muted` (labels, empty note), `move-up` / `move-down` / `ink-faint` (movement), `space-2`…`space-52`.

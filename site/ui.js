@@ -28,7 +28,7 @@ export function tiedRanks(rows) {
 // columns: { label, get: row => text or node, type: 'rank' | 'move' | 'text' | 'number' | 'total',
 //   labelStyle: type style for the header (default styles.label) }
 // A column's get may return a node, text, or a list of them (e.g. a name plus badges).
-// options.styles: type styles for { caption, label, cell } (default t-heading, t-label, t-cell).
+// options.styles: type styles for { caption, label, cell, total } (default t-heading, t-label, t-cell; total: cell).
 // options.rowClass: row => class name. options.onOpen: row => void makes each row
 // tappable; the 'text' column becomes a button so keyboards and screen readers can use it.
 // options.total: { label, value } adds a last row with the list's total.
@@ -57,8 +57,8 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen, lin
       return [tr, ...here.map((l) => messageRow(l.text, columns.length, l.link, l.blue))];
     })),
     ...(total ? [el('tfoot', {}, el('tr', {},
-      el('th', { scope: 'row', colSpan: columns.length - 1, className: `text ${s.cell}` }, total.label),
-      el('td', { className: `total ${s.cell}` }, total.value)))] : []),
+      el('th', { scope: 'row', colSpan: columns.length - 1, className: `text ${s.total ?? s.cell}` }, total.label),
+      el('td', { className: `total ${s.total ?? s.cell}` }, total.value)))] : []),
   ));
 }
 
