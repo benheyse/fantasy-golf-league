@@ -66,6 +66,12 @@ document.body.append(
     el('div', { className: 'inner page-nav' }, el('nav', { 'aria-label': 'Pages', className: 'tabs' }, ...tabs))),
   titleBlock,
 );
+// The Past Seasons menu closes on a tap or click anywhere outside it, or on Escape.
+const seasonsMenu = document.querySelector('details.seasons');
+document.addEventListener('click', (e) => { if (seasonsMenu.open && !seasonsMenu.contains(e.target)) seasonsMenu.open = false; });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && seasonsMenu.open) { seasonsMenu.open = false; seasonsMenu.querySelector('summary').focus(); }
+});
 if (season.notice) document.body.append(el('p', { className: 'inner notice t-small' }, season.notice));
 document.body.append(main);
 
