@@ -90,7 +90,7 @@ function profile(r, { rank, move, winners, mine, money }) {
           { label: 'Event', get: (p) => p.name, type: 'text' },
           { label: 'Earnings', get: (p) => p.amount, type: 'total' },
         ], 'No prize money yet this season.', earned) },
-        { name: 'Wins', content: list('Wins', wins, [event, played, points], 'No event wins yet this season.') },
+        { name: 'Wins', content: list('Wins', wins, [played, event, points], 'No event wins yet this season.') },
         { name: 'Top 10s', content: list('Top 10 finishes', top10, [
           { label: 'Pos', get: (e) => `${e.is_tied ? 'T' : ''}${e.finish}`, type: 'rank' }, event, points,
         ], 'No top 10s yet this season.') },
@@ -119,14 +119,16 @@ const plus = (points) => (Number(points) > 0 ? `+${num(points)}` : num(points));
 
 // A prize's reason is "Masters - 1st". Prizes without a place ("BMW - winners bracket")
 // show a dash under Pos and their full words under Event.
+// "Seg 1" reads as "Segment 1" and "Final" as "Playoffs".
 function prize({ reason, amount }) {
   const [, name, place] = reason.match(/^(.*) - (\d+(?:st|nd|rd|th))$/) ?? [];
-  return { place: place ?? '–', name: name ?? reason.replace(' - ', ' · '), amount: dollars(amount) };
+  const words = (name ?? reason.replace(' - ', ' · ')).replace(/^Seg (\d+)/, 'Segment $1').replace(/^Final\b/, 'Playoffs');
+  return { place: place ?? '–', name: words, amount: dollars(amount) };
 }
 
 // One pill's table (the title is for screen readers), or a short message when empty.
 function list(title, rows, columns, none, total) {
   if (!rows.length) return emptyNote(none);
   return table(title, columns, rows, { total: total && { label: 'Total', value: total },
-    styles: { caption: 'sr-only', cell: 't-detail-total' } });
+    styles: { caption: 'sr-only', cell: 't-sheet-cell', total: 't-detail-total' } });
 }
