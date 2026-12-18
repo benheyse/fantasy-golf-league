@@ -1,4 +1,4 @@
-import { seasonStandings, seasonResults, seasonPayouts, schedule, movement, teamLineups } from '../data.js';
+import { seasonStandings, seasonResults, seasonPayouts, schedule, movement, teamLineups, manualEntries } from '../data.js';
 import { num, date, table, tiedRanks, moveColumn, el, picker } from '../ui.js';
 import { openSheet, emptyNote, panelTabs, pillTabs, statTiles, statCards, summaryCards } from '../sheet.js';
 import config from '../config.js';
@@ -118,15 +118,16 @@ function profile(r, { rank, winners, year, mine, money }) {
   lineupsTab.addEventListener('click', () => {
     if (lineupsBox.dataset.loaded) return;
     lineupsBox.dataset.loaded = 'yes';
-    teamLineups(year, r.member).then((rows) => lineupsBox.replaceChildren(...lineups(rows, mine)))
+    Promise.all([teamLineups(year, r.member), manualEntries(r.member_id)])
+      .then(([rows, manual]) => lineupsBox.replaceChildren(...lineups(rows, mine, new Set(manual.map((m) => m.event_id)))))
       .catch(() => { delete lineupsBox.dataset.loaded; lineupsBox.replaceChildren(emptyNote("We can't load lineups right now.")); });
   }, { once: false });
   return tabs;
 }
 
 // The Lineups tab: the two most-picked golfers, then one event's six golfers (picked from a list).
-// rows: this team's lineups. mine: its events that count, oldest first.
-function lineups(rows, mine) {
+// rows: this team's lineups. mine: its events that count, oldest first. manual: event ids typed in by the owner.
+function lineups(rows, mine, manual) {
   const counted = new Set(mine.map((e) => e.event_id));
   const used = rows.filter((g) => counted.has(g.event_id));
   if (!used.length) return [emptyNote('No lineups yet this season.')];
@@ -141,6 +142,7 @@ function lineups(rows, mine) {
   const top = [...golfers.values()].sort((a, b) => b.picks - a.picks || b.points / b.picks - a.points / a.picks).slice(0, 2);
   const box = el('div');
   const finish = el('p', { className: 'lineup-finish t-small' });
+  const manualBadge = el('span', { className: 'badge manual-badge t-tag' }, 'Manual');
   const show = (id) => {
     const event = mine.find((e) => String(e.event_id) === String(id));
     // Under a golfer who withdrew: their substitute's row, or a W/D credit row.
@@ -150,6 +152,7 @@ function lineups(rows, mine) {
       return [g];
     });
     // A missed week has no lineup and no finish.
+    manualBadge.hidden = !manual.has(event.event_id);
     finish.textContent = `Finish: ${event.missed ? 'DQ' : `${event.is_tied ? 'T' : ''}${event.finish}`}`;
     if (!six.length) return box.replaceChildren(emptyNote('No Lineup Submitted'));
     box.replaceChildren(table(`${event.event_name} lineup`, [
@@ -168,8 +171,8 @@ function lineups(rows, mine) {
   show(first);
   return [
     summaryCards(top.map((t) => ({ title: t.name, stats: [[num(t.picks), 'Picks'], [num(Math.round((t.points / t.picks) * 10) / 10), 'Avg DK pts']] }))),
-    // The event list on the left, the team's finish that week on the right, then the lineup.
-    el('section', { className: 'sheet-section' }, el('div', { className: 'lineup-head' }, choose, finish), box),
+    // The event list on the left, a Manual badge in the middle (lineups the owner typed in), the finish on the right.
+    el('section', { className: 'sheet-section' }, el('div', { className: 'lineup-head' }, choose, manualBadge, finish), box),
   ];
 }
 

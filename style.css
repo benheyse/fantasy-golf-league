@@ -204,6 +204,8 @@ tr.tappable { cursor: pointer; }
 /* Lineups tab: the event list and the week's finish share one line above the table */
 .lineup-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); margin-bottom: var(--space-16); }
 .lineup-finish { margin: 0; color: var(--ink-strong); white-space: nowrap; } /* the team's finish that week */
+.manual-badge { padding: 0 var(--space-4); background: var(--ink-muted); color: var(--surface); } /* small gray badge: a lineup typed in by the owner */
+.manual-badge[hidden] { display: none; }
 .sub-badge { background: var(--brand-blue); color: var(--on-brand-blue); } /* blue Sub badge after a substitute's name */
 .lineup-badge { margin-left: var(--space-6); padding: 0 var(--space-4); vertical-align: middle; } /* green Winner badge after the name */
 .sheet tr.wd td { color: var(--move-down); } /* a golfer who withdrew */
