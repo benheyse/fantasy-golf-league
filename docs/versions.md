@@ -8,6 +8,11 @@ How we number the website. Each version is a git tag (`v1.0.0`) and a GitHub rel
 
 The Claude Design system and site canvas get the same version label when they are updated for a release.
 
+## 1.1.1 (December 2026)
+
+- In the player profile, tapping an event row in Results (Money, Wins, Top 10s) or Bonus (Winner bonus, 6/6 bonus) opens the Lineups tab on that event.
+- Only tournament prizes open a lineup; segment, season, playoff and side prizes stay plain. Missed rows stay plain.
+
 ## 1.1.0 (December 2026)
 
 **Lineups tab** in the player profile (loads only when opened):

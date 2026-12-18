@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-18T20:01:50Z",
+    "at": "2026-12-18T20:40:33Z",
     "by": "Claude",
-    "note": "Version 1.1.0: Lineups tab (t-tag badges: Winner, Sub, Manual; withdrawn and W/D credit rows).",
+    "note": "Version 1.1.1: event rows in Results and Bonus open that event in the Lineups tab.",
     "via": "Claude Code"
   },
   "layout": "files",
