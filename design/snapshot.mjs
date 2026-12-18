@@ -36,6 +36,8 @@ const screens = [
   // The panel's other tabs. 'tab' is the tab to open before copying.
   { key: 'PlayerPanelResults', hash: 'standings', panel: true, tab: 'Results', title: 'Player panel, Results' },
   { key: 'PlayerPanelBonus', hash: 'standings', panel: true, tab: 'Bonus', title: 'Player panel, Bonus' },
+  // 'ready': wait for this to appear (the Lineups tab loads its own data).
+  { key: 'PlayerPanelLineups', hash: 'standings', panel: true, tab: 'Lineups', ready: '.lineup-head', title: 'Player panel, Lineups' },
   { key: 'Rules', hash: 'rules' },
   { key: 'Schedule', hash: 'schedule' },
 ];
@@ -113,6 +115,9 @@ try {
         await run(`document.querySelector('.row-open').click()`);
         await run(`new Promise((r) => setTimeout(r, 600))`);
         if (s.tab) await run(`[...document.querySelectorAll('.sheet-nav [role=tab]')].find((t) => t.textContent === ${JSON.stringify(s.tab)}).click()`);
+        if (s.ready && !(await run(`new Promise((done) => { const t0 = Date.now(); const t = setInterval(() => {
+          if (document.querySelector(${JSON.stringify(s.ready)})) { clearInterval(t); setTimeout(() => done(true), 300); }
+          else if (Date.now() - t0 > 15000) { clearInterval(t); done(false); } }, 200); })`))) throw new Error(`${s.key} did not finish loading`);
       }
       const got = await run(`(() => {
         document.querySelectorAll('select').forEach((x) => x.options[x.selectedIndex]?.setAttribute('selected', ''));

@@ -8,6 +8,16 @@ How we number the website. Each version is a git tag (`v1.0.0`) and a GitHub rel
 
 The Claude Design system and site canvas get the same version label when they are updated for a release.
 
+## 1.1.0 (December 2026)
+
+**Lineups tab** in the player profile (loads only when opened):
+- Two cards for the team's most-picked golfers: picks and average DK points.
+- An event list (oldest first, starting on the Sony) and the team's finish that week ("DQ" for a missed week).
+- That week's golfers with % drafted and DK points, and a DK points total.
+- A green Winner badge for the tournament winner, and a gray Manual badge for lineups the owner typed in.
+- A golfer who withdrew stays on a red row with their own points. Under it: their substitute (blue Sub badge) or a blue W/D credit row.
+- A missed week says "No Lineup Submitted".
+
 ## 1.0.0 (December 2026)
 
 The first stable version. The 2026 season is fully loaded, and the site is ready for 2027.
