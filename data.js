@@ -41,8 +41,12 @@ export const eventResults = (eventId) =>
 // the player panel. Only events that count, so the panel's lists add up to the standings.
 export const seasonResults = (year) =>
   read('event_results', { year: `eq.${year}`, status: 'eq.final', counts: 'is.true',
-    select: 'event_id,event_name,start_date,end_date,segment,member,member_id,finish,is_tied,missed,made_cut_bonus,winner_bonus,total' },
+    select: 'event_id,event_name,start_date,end_date,segment,member,member_id,finish,is_tied,missed,dk_score,adjusted_score,made_cut_bonus,winner_bonus,total' },
     'start_date,event_id,member');
+
+// One team's six golfers in every published event of a season.
+export const teamLineups = (year, member) =>
+  read('lineups', { year: `eq.${year}`, member: `eq.${member}`, status: 'eq.final' }, 'event_id,dk_points.desc');
 
 // Prize money won in a season, one row per prize.
 export const seasonPayouts = (seasonId) =>
