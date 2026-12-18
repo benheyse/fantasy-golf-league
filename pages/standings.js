@@ -1,5 +1,5 @@
 import { seasonStandings, seasonResults, seasonPayouts, schedule, movement } from '../data.js';
-import { num, date, table, tiedRanks, moveColumn, moveMark, el } from '../ui.js';
+import { num, date, table, tiedRanks, moveColumn, el } from '../ui.js';
 import { openSheet, emptyNote, panelTabs, pillTabs, statTiles, statCards, summaryCards } from '../sheet.js';
 import config from '../config.js';
 
@@ -16,7 +16,7 @@ export default async function standings({ year }) {
   const open = (r) => openSheet({
     title: [r.member, ...(badges.get(r.member_id) ?? []).map((b) => b.cloneNode())],
     tabs: profile(r, {
-      rank: rank(r), move: change[r.member], winners,
+      rank: rank(r), winners,
       mine: results.filter((e) => e.member_id === r.member_id),
       money: payouts.filter((p) => p.member_id === r.member_id),
     }),
@@ -46,7 +46,7 @@ const dollars = (amount) => `$${num(amount)}`;
 
 // The player panel's three tabs: Overview, Results and Bonus.
 // mine: this team's result in each event. money: its prizes. winners: event id -> golfer who won it.
-function profile(r, { rank, move, winners, mine, money }) {
+function profile(r, { rank, winners, mine, money }) {
   const earned = dollars(money.reduce((sum, p) => sum + Number(p.amount), 0));
   const missed = mine.filter((e) => e.missed);
   const wins = mine.filter((e) => e.finish === 1);
@@ -62,8 +62,8 @@ function profile(r, { rank, move, winners, mine, money }) {
   const tabs = panelTabs('Player profile', [
     { name: 'Overview', content: [
       statTiles([
-        { value: rank, label: `Points: ${num(r.points)}` },
-        { value: moveMark(move), label: 'Last event' },
+        { value: rank, label: 'Position' },
+        { value: num(r.points), label: 'Points' },
         { value: earned, label: 'Earnings' },
       ]),
       statCards([
