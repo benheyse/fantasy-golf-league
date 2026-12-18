@@ -156,7 +156,7 @@ tr.tappable { cursor: pointer; }
 
 /* Player panel: slides up from the bottom on phones, centered card on wider screens */
 .sheet-open { overflow: hidden; }
-.sheet { width: 100%; max-width: none; height: min(var(--sheet-height), var(--sheet-max-height)); max-height: none; margin: auto 0 0; padding: 0; border: 0;
+.sheet { width: 100%; max-width: none; height: var(--sheet-height-phone); max-height: none; margin: auto 0 0; padding: 0; border: 0;
   border-radius: var(--radius-xl) var(--radius-xl) 0 0; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sheet); overflow: hidden; }
 .sheet[open] { display: flex; flex-direction: column; animation: sheet-up .25s ease-out; /* token-exempt: motion has no token family */ }
 .sheet::backdrop { background: var(--scrim); }
@@ -213,7 +213,8 @@ tr.tappable { cursor: pointer; }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(16px); /* token-exempt: motion distance */ } }
 
 @media (min-width: 601px) {
-  .sheet { width: min(var(--sheet-max), 100% - var(--space-32)); max-width: revert; margin: auto; border-radius: var(--radius-xl); }
+  .sheet { width: min(var(--sheet-max), 100% - var(--space-32)); max-width: revert; height: min(var(--sheet-height), var(--sheet-max-height)); margin: auto;
+    border-radius: var(--radius-xl); }
   .sheet[open] { animation: sheet-in .2s ease-out; /* token-exempt: motion has no token family */ }
   .sheet-grip { display: none; }
   .sheet-top { padding-top: var(--space-28); }

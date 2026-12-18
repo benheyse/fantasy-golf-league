@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-18T00:21:58Z",
+    "at": "2026-12-18T00:25:21Z",
     "by": "Claude",
-    "note": "Player panel tiles: Position, Points, Earnings (no movement tile).",
+    "note": "Player panel on phones: 65% of the screen (sheet-height-phone).",
     "via": "Claude Code"
   },
   "layout": "files",

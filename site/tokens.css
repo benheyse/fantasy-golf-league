@@ -84,6 +84,7 @@
   --prose-max: 720px;
   --sheet-height: 760px;
   --sheet-max-height: 85vh;
+  --sheet-height-phone: 65dvh;
   --breakpoint-wide: 601px;
   --font-sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-script: "Dancing Script", cursive;
