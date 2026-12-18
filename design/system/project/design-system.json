@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-18T00:16:16Z",
+    "at": "2026-12-18T00:21:58Z",
     "by": "Claude",
-    "note": "Events headings: Points, W/D pts, League pts, Winner, 6/6 (last).",
+    "note": "Player panel tiles: Position, Points, Earnings (no movement tile).",
     "via": "Claude Code"
   },
   "layout": "files",

@@ -14,7 +14,7 @@ The player profile: a panel that slides up from the bottom on phones (a centered
 **Pills and lists.** `pillTabs()`: `section.sheet-section` (thin line on top, `space-16` above and below it) `> div.pills[role=tablist]` (SegmentPills look, centered, `space-12` side padding), then the open pill's list: a LeaderboardTable with `space-12` row padding, `t-sheet-cell` rows (medium weight) and a `t-detail-total` Total row, and a Pos column `sheet-rank-width` wide, or `p.sheet-empty.t-small`. A Total row goes in `tfoot`.
 
 **What each tab shows**
-- Overview: tiles for place (points under it), movement since the last event, and earnings; then the Results and Bonus cards.
+- Overview: tiles for Position, Points (season total) and Earnings; then the Results and Bonus cards.
 - Results: Starts (events played, missed) and Earnings; pills Money, Wins, Top 10s, Missed. A win also counts as a top 10. Money spells out "Segment 1" (stored as "Seg 1") and says "Playoffs" for "Final". Wins lists Date first.
 - Bonus: Winner and 6/6 (events, points); pills Winner bonus and 6/6 bonus.
 
