@@ -63,7 +63,7 @@ export default [
   {
     title: 'Withdrawals',
     blocks: [
-      'The time of a withdrawal is when @PGATOURComms posts it on X.',
+      'The time of a withdrawal is when [@PGATOURComms](https://x.com/PGATourComms) posts it on X.',
       { list: [
         '**Unqualified:** announced more than 12 hours before lock and you did not change your lineup. That spot scores 0. Check your lineup Wednesday evening.',
         ['**Qualified:** any of these:', [
