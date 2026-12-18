@@ -44,7 +44,7 @@ function majorBadges(results) {
 
 const dollars = (amount) => `$${num(amount)}`;
 
-// The player panel's three tabs: Overview, Results and Bonus.
+// The player panel's four tabs: Overview, Results, Bonus and Lineups.
 // mine: this team's result in each event. money: its prizes. winners: event id -> golfer who won it.
 function profile(r, { rank, winners, year, mine, money }) {
   const earned = dollars(money.reduce((sum, p) => sum + Number(p.amount), 0));
@@ -60,6 +60,19 @@ function profile(r, { rank, winners, year, mine, money }) {
   const bonus = (key) => ({ label: 'Points', get: (e) => plus(e[key]), type: 'total' });
 
   const lineupsBox = el('div', {}, emptyNote('Loading lineups…'));
+  // Lineups load once, the first time they're needed: opening the tab, or tapping an event in a list.
+  let loading = null;
+  const loadLineups = () => (loading ??= Promise.all([teamLineups(year, r.member), manualEntries(r.member_id)])
+    .then(([rows, manual]) => {
+      const built = lineups(rows, mine, new Set(manual.map((m) => m.event_id)));
+      lineupsBox.replaceChildren(...built.content);
+      return built;
+    })
+    .catch(() => { loading = null; lineupsBox.replaceChildren(emptyNote("We can't load lineups right now.")); return null; }));
+  // Tapping an event row in Results or Bonus opens the Lineups tab on that event.
+  const counted = new Set(mine.map((e) => e.event_id));
+  const toLineup = { canOpen: (e) => counted.has(e.event_id),
+    onOpen: (e) => { tabs.pick('Lineups'); loadLineups().then((built) => built?.select(e.event_id)); } };
   const tabs = panelTabs('Player profile', [
     { name: 'Overview', content: [
       statTiles([
@@ -90,11 +103,11 @@ function profile(r, { rank, winners, year, mine, money }) {
           { label: 'Pos', get: (p) => p.place, type: 'rank' },
           { label: 'Event', get: (p) => p.name, type: 'text' },
           { label: 'Earnings', get: (p) => p.amount, type: 'total' },
-        ], 'No prize money yet this season.', earned) },
-        { name: 'Wins', content: list('Wins', wins, [played, event, points], 'No event wins yet this season.') },
+        ], 'No prize money yet this season.', earned, toLineup) },
+        { name: 'Wins', content: list('Wins', wins, [played, event, points], 'No event wins yet this season.', null, toLineup) },
         { name: 'Top 10s', content: list('Top 10 finishes', top10, [
           { label: 'Pos', get: (e) => `${e.is_tied ? 'T' : ''}${e.finish}`, type: 'rank' }, event, points,
-        ], 'No top 10s yet this season.') },
+        ], 'No top 10s yet this season.', null, toLineup) },
         { name: 'Missed', content: list('Missed events', missed, [event, { ...played, type: 'total' }], 'No missed events this season.') },
       ]),
     ] },
@@ -106,31 +119,24 @@ function profile(r, { rank, winners, year, mine, money }) {
       pillTabs('Bonus lists', [
         { name: 'Winner bonus', content: list('Winner bonus', winner, [
           event, { label: 'Winner', get: (e) => winners.get(e.event_id) ?? '–', type: 'text' }, bonus('winner_bonus'),
-        ], 'No winner bonuses yet this season.', plus(r.winner_bonus)) },
+        ], 'No winner bonuses yet this season.', plus(r.winner_bonus), toLineup) },
         { name: '6/6 bonus', content: list('6/6 bonus', sixes, [event, bonus('made_cut_bonus')],
-          'No 6/6 bonuses yet this season.', plus(r.made_cut_bonus)) },
+          'No 6/6 bonuses yet this season.', plus(r.made_cut_bonus), toLineup) },
       ]),
     ] },
     { name: 'Lineups', content: lineupsBox },
   ]);
-  // Lineups load the first time the tab is opened, so the profile itself opens as fast as before.
-  const lineupsTab = [...tabs.bar.children].find((b) => b.textContent === 'Lineups');
-  lineupsTab.addEventListener('click', () => {
-    if (lineupsBox.dataset.loaded) return;
-    lineupsBox.dataset.loaded = 'yes';
-    Promise.all([teamLineups(year, r.member), manualEntries(r.member_id)])
-      .then(([rows, manual]) => lineupsBox.replaceChildren(...lineups(rows, mine, new Set(manual.map((m) => m.event_id)))))
-      .catch(() => { delete lineupsBox.dataset.loaded; lineupsBox.replaceChildren(emptyNote("We can't load lineups right now.")); });
-  }, { once: false });
+  [...tabs.bar.children].find((b) => b.textContent === 'Lineups').addEventListener('click', loadLineups);
   return tabs;
 }
 
 // The Lineups tab: the two most-picked golfers, then one event's six golfers (picked from a list).
 // rows: this team's lineups. mine: its events that count, oldest first. manual: event ids typed in by the owner.
+// Returns { content, select }; select(eventId) shows that event's lineup.
 function lineups(rows, mine, manual) {
   const counted = new Set(mine.map((e) => e.event_id));
   const used = rows.filter((g) => counted.has(g.event_id));
-  if (!used.length) return [emptyNote('No lineups yet this season.')];
+  if (!used.length) return { content: [emptyNote('No lineups yet this season.')], select: () => {} };
   // Picks and average DK points per golfer. Ties go to the higher average.
   const golfers = new Map();
   for (const g of used) {
@@ -169,11 +175,13 @@ function lineups(rows, mine, manual) {
   const choose = picker('Select event', mine.map((e) => [e.event_id, e.event_name]),
     first, show, 'lineup-picker');
   show(first);
-  return [
+  const content = [
     summaryCards(top.map((t) => ({ title: t.name, stats: [[num(t.picks), 'Picks'], [num(Math.round((t.points / t.picks) * 10) / 10), 'Avg DK pts']] }))),
     // The event list on the left, a Manual badge in the middle (lineups the owner typed in), the finish on the right.
     el('section', { className: 'sheet-section' }, el('div', { className: 'lineup-head' }, choose, manualBadge, finish), box),
   ];
+  const select = (id) => { choose.querySelector('select').value = id; show(id); };
+  return { content, select };
 }
 
 const withdrew = (g) => !g.sub && !g.credit && (Boolean(g.replaced_by) || g.wd_points !== null);
@@ -192,15 +200,16 @@ const plus = (points) => (Number(points) > 0 ? `+${num(points)}` : num(points));
 // A prize's reason is "Masters - 1st". Prizes without a place ("BMW - winners bracket")
 // show a dash under Pos and their full words under Event.
 // "Seg 1" reads as "Segment 1" and "Final" as "Playoffs".
-function prize({ reason, amount }) {
+function prize({ reason, amount, event_id }) {
   const [, name, place] = reason.match(/^(.*) - (\d+(?:st|nd|rd|th))$/) ?? [];
   const words = (name ?? reason.replace(' - ', ' · ')).replace(/^Seg (\d+)/, 'Segment $1').replace(/^Final\b/, 'Playoffs');
-  return { place: place ?? '–', name: words, amount: dollars(amount) };
+  return { place: place ?? '–', name: words, amount: dollars(amount), event_id }; // event_id: null for non-event prizes
 }
 
 // One pill's table (the title is for screen readers), or a short message when empty.
-function list(title, rows, columns, none, total) {
+// open: { onOpen, canOpen } makes rows tappable (an event row opens its lineup).
+function list(title, rows, columns, none, total, open = {}) {
   if (!rows.length) return emptyNote(none);
-  return table(title, columns, rows, { total: total && { label: 'Total', value: total },
+  return table(title, columns, rows, { ...open, total: total && { label: 'Total', value: total },
     styles: { caption: 'sr-only', cell: 't-sheet-cell', total: 't-detail-total' } });
 }

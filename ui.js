@@ -31,17 +31,19 @@ export function tiedRanks(rows) {
 // options.styles: type styles for { caption, label, cell, total } (default t-heading, t-label, t-cell; total: cell).
 // options.rowClass: row => class name. options.onOpen: row => void makes each row
 // tappable; the 'text' column becomes a button so keyboards and screen readers can use it.
+// options.canOpen: row => false leaves that row plain (default: every row opens).
 // options.total: { label, value } adds a last row with the list's total.
 // options.line: { place, text, link? } adds a message row under the last row ranked at or above place.
 // It can also be a list of them (null entries are skipped). blue: true shows the text in the league blue.
 const TABLE_STYLES = { caption: 't-heading', label: 't-label', cell: 't-cell' };
-export function table(caption, columns, rows, { rowClass = () => '', onOpen, line, total, styles = {} } = {}) {
+export function table(caption, columns, rows, { rowClass = () => '', onOpen, canOpen = () => true, line, total, styles = {} } = {}) {
   const s = { ...TABLE_STYLES, ...styles };
   if (!rows.length) return el('p', { className: 'message' }, 'No results yet.');
   const kind = (column) => column.type ?? 'number';
+  const opens = (row) => Boolean(onOpen) && canOpen(row);
   const cell = (column, row) => {
     const value = column.get(row);
-    if (!onOpen || kind(column) !== 'text') return [value].flat();
+    if (!opens(row) || kind(column) !== 'text') return [value].flat();
     return [el('button', { type: 'button', className: 'row-open', 'aria-haspopup': 'dialog' }, ...[value].flat())];
   };
   return el('div', { className: 'table-wrap' }, el('table', {},
@@ -49,9 +51,9 @@ export function table(caption, columns, rows, { rowClass = () => '', onOpen, lin
     el('thead', {}, el('tr', {}, ...columns.map((c) =>
       el('th', { scope: 'col', className: `${kind(c)} ${c.labelStyle ?? s.label}` }, ...[c.label].flat())))),
     el('tbody', {}, ...rows.flatMap((row, i) => {
-      const tr = el('tr', { className: [rowClass(row), onOpen ? 'tappable' : ''].join(' ').trim() },
+      const tr = el('tr', { className: [rowClass(row), opens(row) ? 'tappable' : ''].join(' ').trim() },
         ...columns.map((c) => el('td', { className: `${kind(c)} ${s.cell}` }, ...cell(c, row))));
-      if (onOpen) tr.addEventListener('click', () => onOpen(row));
+      if (opens(row)) tr.addEventListener('click', () => onOpen(row));
       const next = rows[i + 1];
       const here = [line].flat().filter((l) => l && row.rank <= l.place && next && next.rank > l.place);
       return [tr, ...here.map((l) => messageRow(l.text, columns.length, l.link, l.blue))];
