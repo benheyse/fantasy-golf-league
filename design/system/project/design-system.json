@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-17T23:43:54Z",
+    "at": "2026-12-18T00:06:21Z",
     "by": "Claude",
-    "note": "Message rows (t-line) now 9px.",
+    "note": "Events: Total is the 3rd column (after Player). Rules: links allowed in rules text.",
     "via": "Claude Code"
   },
   "layout": "files",

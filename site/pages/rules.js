@@ -1,9 +1,14 @@
 // Rules page. Each season has its own rules file: site/<year>/rules.js.
 // A season without that file shows "not posted yet".
-import { el, table } from '../ui.js';
+import { el, linkIcon, table } from '../ui.js';
 
-// **bold** inside a line of text.
-const rich = (text) => text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? el('strong', {}, part) : part));
+// **bold** and [link text](https://...) inside a line of text. Links open in a new tab.
+const bold = (text) => text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? el('strong', {}, part) : part));
+const rich = (text) => text.split(/\[([^\]]+)\]\((https:[^)\s]+)\)/).flatMap((part, i, all) => {
+  if (i % 3 === 0) return bold(part);
+  if (i % 3 === 1) return [el('a', { href: all[i + 1], target: '_blank', rel: 'noopener' }, part, linkIcon())];
+  return [];
+});
 
 // A list item is text, or [text, [sub-items]].
 const list = (items) => el('ul', {}, ...items.map((item) => Array.isArray(item)

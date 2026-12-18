@@ -70,7 +70,7 @@ export function messageRow(text, span, link, blue) {
 }
 
 // A small "goes to another page" arrow (box with an arrow out of it), after a link's words.
-function linkIcon() {
+export function linkIcon() {
   const icon = el('span', { className: 'link-icon', 'aria-hidden': 'true' });
   icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
     + '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';

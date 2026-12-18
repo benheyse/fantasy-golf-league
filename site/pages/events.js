@@ -19,13 +19,13 @@ export default async function events({ year, id, go }) {
     table([event.name, detail], [
       { label: 'Pos', get: (r) => (r.missed ? '–' : `${r.is_tied ? 'T' : ''}${r.finish}`), type: 'rank' },
       { label: 'Player', get: (r) => r.member + (r.missed ? ' (missed)' : ''), type: 'text' },
+      { label: 'Total', get: (r) => num(r.total), type: 'total' },
       { label: 'DK score', get: score('dk_score') },
       { label: 'WD points', get: score('wd_points') },
       { label: 'Adjusted', get: score('adjusted_score') },
       { label: 'League points', get: score('finish_points') },
       { label: '6/6 Bonus', get: score('made_cut_bonus') },
       { label: 'Winner bonus', get: score('winner_bonus') },
-      { label: 'Total', get: (r) => num(r.total), type: 'total' },
     ], rows, { rowClass: (r) => (r.missed ? 'missed' : '') }),
   ] };
 }
