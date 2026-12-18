@@ -48,6 +48,10 @@ export const seasonResults = (year) =>
 export const teamLineups = (year, member) =>
   read('lineups', { year: `eq.${year}`, member: `eq.${member}`, status: 'eq.final' }, 'event_id,dk_points.desc');
 
+// Events where this team's lineup was typed in by the owner (not sent through DraftKings).
+export const manualEntries = (memberId) =>
+  read('entries', { member_id: `eq.${memberId}`, dk_entry_id: 'eq.manual', select: 'event_id' }, 'event_id');
+
 // Prize money won in a season, one row per prize.
 export const seasonPayouts = (seasonId) =>
   read('payouts', { season_id: `eq.${seasonId}`, select: 'member_id,amount,reason,won_on' }, 'won_on,id');
