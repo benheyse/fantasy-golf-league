@@ -10,7 +10,7 @@ export function icon(path, size = 16) {
   svg.innerHTML = path;
   return svg;
 }
-export const icons = {
+const icons = {
   close: '<path d="M5 5l14 14M19 5L5 19"/>',
   chevron: '<path d="M9 5l7 7-7 7"/>',
   trophy: '<path d="M7 3h10v7a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 15v5M8 21h8"/>',

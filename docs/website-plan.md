@@ -23,8 +23,7 @@
 - Original 2026 site: https://benheyse.github.io/2026-golf-league/
 
 ## Roadmap
-- Thorough review of the presentation layer (2026 and new site), then clean up the design.
-- Phone layout.
+- Done (Dec 2026): presentation review and design cleanup (design system in Claude Design), phone layout, player profile, major winner badges.
 - Lineups: the owner has a different goal for this and will plan it separately.
 - Finished seasons saved as files, after 2026 is fully loaded. Until then, show a clear message if data can't load.
 

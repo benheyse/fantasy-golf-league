@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-18T00:36:12Z",
+    "at": "2026-12-18T00:54:14Z",
     "by": "Claude",
-    "note": "Active pills are brand-blue; player panel on phones is 70% of the screen.",
+    "note": "Version 1.0.0: cleanup (unused t-sheet-heading removed), README color notes.",
     "via": "Claude Code"
   },
   "layout": "files",

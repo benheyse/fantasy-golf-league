@@ -1,4 +1,4 @@
-A fantasy golf league's results site, read mostly on phones. It borrows the calm of a professional golf leaderboard: a white page, black type, thin gray rules, small capital column labels and one green accent. Data is the hero; decoration is almost absent.
+A fantasy golf league's results site, read mostly on phones. It borrows the calm of a professional golf leaderboard: a white page, black type, thin gray rules, small capital column labels, a green season badge and the league blue for what the visitor picks or should notice. Data is the hero; decoration is almost absent.
 
 ## Content
 
@@ -14,6 +14,7 @@ A fantasy golf league's results site, read mostly on phones. It borrows the calm
 - `surface` for every background. `ink` for text, `ink-strong` for what must win (selected tab, totals, the close ✕, the scorecard rule), `ink-muted` for labels and secondary text, `ink-faint` only for unselected tabs and missed rows.
 - Separate things with `line` hairlines, not boxes or shadows. A black `border-track` rule marks the selected tab and the top of each table.
 - `accent` appears once per page: the season badge, with `on-accent` text. Do not use it for links or buttons.
+- `brand-blue` (the league blue, with `on-brand-blue` text or icons) marks the active pill, the message rows inside tables, the icon tiles on player panel cards and the tournament winner on Events.
 - Shadows only on things that float: `shadow-menu`, `shadow-sheet`, `shadow-raised`. `scrim` dims the page behind the player panel.
 
 ## Type
@@ -27,7 +28,7 @@ A fantasy golf league's results site, read mostly on phones. It borrows the calm
 - Spacing tokens are named by their size in pixels (`space-16` is 16px). Use the scale; to change one spot alone, give it its own token rather than a one-off number.
 - Pills (`radius-pill`) for every control; `radius-xl` for the player panel; small radii for the badge and menu.
 - Content is at most `content-max` wide with `space-16` gutters on phones and `space-24` on wider screens.
-- Phones first. Tables keep about four or five columns on a phone; anything more belongs in the PlayerPanel.
+- Phones first. Tables keep about four or five columns on a phone; anything more belongs in the PlayerPanel. Events is the one exception: its nine columns scroll sideways, with Pos, Player and Points first.
 
 ## Interaction
 

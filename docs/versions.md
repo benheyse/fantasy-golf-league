@@ -1,0 +1,37 @@
+# Site versions
+
+How we number the website. Each version is a git tag (`v1.0.0`) and a GitHub release.
+
+- **Patch (1.0.1):** a fix, or a small wording or style change.
+- **Minor (1.1.0):** a new feature that fits the current site (for example, the 2027 Rules page or a new card).
+- **Major (2.0.0):** a big change in what the site is (for example, playoffs or lineups).
+
+The Claude Design system and site canvas get the same version label when they are updated for a release.
+
+## 1.0.0 (December 2026)
+
+The first stable version. The 2026 season is fully loaded, and the site is ready for 2027.
+
+**Pages**
+- Standings: season table with movement arrows, major winner badges, a profile tip row and the playoff line.
+- Segments: one table per segment, picked with pills, with the "Top 3 are paid" line.
+- Events: every published event, with Points next to Player; the other columns scroll sideways on phones.
+- Schedule: the full season, posted or not, with event types, Signature Events and planned prizes.
+- Rules: each season's rules from its own file, with bold text and links.
+
+**Player profile** (tap any name on Standings)
+- Overview: Position, Points and Earnings, then Results and Bonus cards.
+- Results: Starts and Earnings, then Money, Wins, Top 10s and Missed lists.
+- Bonus: Winner and 6/6 bonus lists.
+- Slides up over 70% of a phone screen; a centered card on wider screens.
+
+**Seasons**
+- One link per season (`/2026/`, `/2027/`); the home page opens the current season.
+- Past Seasons menu (closes on an outside tap or Escape); finished seasons show a green season badge.
+- Pages show "No results yet" before a season's first event.
+
+**Design**
+- Every color, size and text style is a token in `design/system/project/tokens.json`.
+- The design system and the site canvas in Claude Design match the live site.
+
+**Not in 1.0:** playoffs, lineups, the 2027 rules, finished seasons saved as files.

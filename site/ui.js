@@ -97,7 +97,7 @@ export function pills(label, options, selected, onPick) {
 }
 
 // Places gained or lost since the last event: green ↑4, red ↓2, or a gray dash for no change.
-export function moveMark(n) {
+function moveMark(n) {
   if (!n) return el('span', {}, el('span', { 'aria-hidden': 'true' }, '–'), el('span', { className: 'sr-only' }, 'No change'));
   return el('span', { className: n > 0 ? 'up' : 'down' }, el('span', { 'aria-hidden': 'true' }, `${n > 0 ? '↑' : '↓'}${Math.abs(n)}`),
     el('span', { className: 'sr-only' }, `${n > 0 ? 'Up' : 'Down'} ${Math.abs(n)}`));
