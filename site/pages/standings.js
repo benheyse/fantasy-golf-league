@@ -149,7 +149,9 @@ function lineups(rows, mine) {
       if (g.wd_points !== null) return [g, { golfer_name: 'W/D credit', dk_points: g.wd_points, drafted_pct: null, credit: true }];
       return [g];
     });
-    finish.textContent = `Finish: ${event.is_tied ? 'T' : ''}${event.finish}`;
+    // A missed week has no lineup and no finish.
+    finish.textContent = `Finish: ${event.missed ? 'DQ' : `${event.is_tied ? 'T' : ''}${event.finish}`}`;
+    if (!six.length) return box.replaceChildren(emptyNote('No Lineup Submitted'));
     box.replaceChildren(table(`${event.event_name} lineup`, [
       { label: 'Golfer', get: golferCell, type: 'text' },
       { label: 'Drafted', get: (g) => (g.drafted_pct === null ? '–' : `${Math.round(g.drafted_pct)}%`) },
