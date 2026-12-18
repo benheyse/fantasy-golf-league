@@ -54,7 +54,7 @@ export const manualEntries = (memberId) =>
 
 // Prize money won in a season, one row per prize.
 export const seasonPayouts = (seasonId) =>
-  read('payouts', { season_id: `eq.${seasonId}`, select: 'member_id,amount,reason,won_on' }, 'won_on,id');
+  read('payouts', { season_id: `eq.${seasonId}`, select: 'member_id,event_id,amount,reason,won_on' }, 'won_on,id');
 
 // Places each team moved since the last event: { member: +2 } means up two.
 // Ranks ties the same way the standings do (equal points share a place).
