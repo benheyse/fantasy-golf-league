@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-18T00:06:21Z",
+    "at": "2026-12-18T00:16:16Z",
     "by": "Claude",
-    "note": "Events: Total is the 3rd column (after Player). Rules: links allowed in rules text.",
+    "note": "Events headings: Points, W/D pts, League pts, Winner, 6/6 (last).",
     "via": "Claude Code"
   },
   "layout": "files",
