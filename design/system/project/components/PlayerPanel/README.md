@@ -18,7 +18,7 @@ The player profile: a panel that slides up from the bottom on phones (a centered
 - Results: Starts (events played, missed) and Earnings; pills Money, Wins, Top 10s, Missed. A win also counts as a top 10. Money spells out "Segment 1" (stored as "Seg 1") and says "Playoffs" for "Final". Wins lists Date first.
 - Bonus: Winner and 6/6 (events, points); pills Winner bonus and 6/6 bonus.
 
-**Tokens:** `surface`, `radius-xl`, `shadow-sheet`, `scrim`, `sheet-max` (width), `sheet-height-phone` (height on phones, about 65% of the screen), `sheet-height` / `sheet-max-height` (height on wider screens: the smaller of the two), `grip` + `grip-width`/`grip-height`/`radius-xs`, `shadow-raised` (close), `card` / `card-hover`, `brand-blue` + `on-brand-blue` + `radius-tile` + `card-icon-size` (icon tile, 18px icon), `line` + `border-hairline`, `ink-strong` (numbers), `ink-muted` (labels, empty note), `move-up` / `move-down` / `ink-faint` (movement), `space-2`…`space-52`.
+**Tokens:** `surface`, `radius-xl`, `shadow-sheet`, `scrim`, `sheet-max` (width), `sheet-height-phone` (height on phones, 70% of the screen), `sheet-height` / `sheet-max-height` (height on wider screens: the smaller of the two), `grip` + `grip-width`/`grip-height`/`radius-xs`, `shadow-raised` (close), `card` / `card-hover`, `brand-blue` + `on-brand-blue` + `radius-tile` + `card-icon-size` (icon tile, 18px icon), `line` + `border-hairline`, `ink-strong` (numbers), `ink-muted` (labels, empty note), `move-up` / `move-down` / `ink-faint` (movement), `space-2`…`space-52`.
 
 - Opens when a player row is tapped. Closes with the ✕, Esc, a tap outside, or a page change.
 - The panel keeps one height on every tab, so it doesn't jump.
