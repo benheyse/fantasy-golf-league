@@ -1,6 +1,6 @@
 # PlayerPanel
 
-The player profile: a panel that slides up from the bottom on phones (a centered card on wider screens). Three tabs: Overview, Results and Bonus.
+The player profile: a panel that slides up from the bottom on phones (a centered card on wider screens). Four tabs: Overview, Results, Bonus and Lineups.
 
 **Markup** (built by `openSheet()` in `site/sheet.js`): `dialog.sheet > .sheet-grip` + `button.sheet-close` (an SVG ✕) + `.sheet-top` + `.sheet-body`.
 - `.sheet-top` stays put: `header.sheet-head > h2.t-sheet-title` (team name, then any major winner badges), then `div.tabs.sheet-nav[role=tablist] > button.t-tab[role=tab][aria-selected]` (the PageTabs look, starting at the left, `space-24` apart).
@@ -17,8 +17,11 @@ The player profile: a panel that slides up from the bottom on phones (a centered
 - Overview: tiles for Position, Points (season total) and Earnings; then the Results and Bonus cards.
 - Results: Starts (events played, missed) and Earnings; pills Money, Wins, Top 10s, Missed. A win also counts as a top 10. Money spells out "Segment 1" (stored as "Seg 1") and says "Playoffs" for "Final". Wins lists Date first.
 - Bonus: Winner and 6/6 (events, points); pills Winner bonus and 6/6 bonus.
+- Lineups (loads the first time the tab is opened): two summary cards for the team's two most-picked golfers (golfer name; Picks and average DK points; a tie goes to the higher average). Then a `section.sheet-section > div.lineup-head`: the Picker (events oldest first, the first event selected) on the left and `p.lineup-finish.t-small` ("Finish: T5", the team's league finish that week, `ink-strong`) on the right. Then the lineup table: Golfer, Drafted (whole %), DK pts, sorted by points, and a `tfoot` row "DK points" (the column's sum: DK score plus W/D points, the Adjusted score on Events).
+  - The tournament winner gets a `span.badge.lineup-badge.t-tag` "Winner" (`accent` / `on-accent`) after the name.
+  - A golfer who withdrew keeps their row, `tr.wd` (all `move-down` red), with their own DK points. Under it: their substitute's row (black, a `.sub-badge` "Sub" badge in `brand-blue` / `on-brand-blue`, Drafted "–", the substitute's points) or a `tr.credit` "W/D credit" row (all `brand-blue`, Drafted "–", points as "+19").
 
-**Tokens:** `surface`, `radius-xl`, `shadow-sheet`, `scrim`, `sheet-max` (width), `sheet-height-phone` (height on phones, 70% of the screen), `sheet-height` / `sheet-max-height` (height on wider screens: the smaller of the two), `grip` + `grip-width`/`grip-height`/`radius-xs`, `shadow-raised` (close), `card` / `card-hover`, `brand-blue` + `on-brand-blue` + `radius-tile` + `card-icon-size` (icon tile, 18px icon), `line` + `border-hairline`, `ink-strong` (numbers), `ink-muted` (labels, empty note), `move-up` / `move-down` / `ink-faint` (movement), `space-2`…`space-52`.
+**Tokens:** `surface`, `radius-xl`, `shadow-sheet`, `scrim`, `sheet-max` (width), `sheet-height-phone` (height on phones, 70% of the screen), `sheet-height` / `sheet-max-height` (height on wider screens: the smaller of the two), `grip` + `grip-width`/`grip-height`/`radius-xs`, `shadow-raised` (close), `card` / `card-hover`, `brand-blue` + `on-brand-blue` + `radius-tile` + `card-icon-size` (icon tile, 18px icon), `line` + `border-hairline`, `ink-strong` (numbers), `ink-muted` (labels, empty note), `move-up` / `move-down` / `ink-faint` (movement; `move-down` also marks a withdrawn golfer), `accent` / `on-accent` (Winner badge), `t-tag` (lineup badges), `space-2`…`space-52`.
 
 - Opens when a player row is tapped. Closes with the ✕, Esc, a tap outside, or a page change.
 - The panel keeps one height on every tab, so it doesn't jump.
@@ -26,4 +29,4 @@ The player profile: a panel that slides up from the bottom on phones (a centered
 - Say "6/6", not "No Cut", for the all-six-made-the-cut bonus.
 - All four Results pills must fit on one line on a 375px phone.
 - New per-player features go here, so tables can stay narrow on phones.
-- The preview shows the three tabs one above the other, without motion.
+- The preview shows the first three tabs one above the other, without motion.

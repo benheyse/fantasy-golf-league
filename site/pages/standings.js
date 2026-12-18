@@ -1,5 +1,5 @@
-import { seasonStandings, seasonResults, seasonPayouts, schedule, movement } from '../data.js';
-import { num, date, table, tiedRanks, moveColumn, el } from '../ui.js';
+import { seasonStandings, seasonResults, seasonPayouts, schedule, movement, teamLineups } from '../data.js';
+import { num, date, table, tiedRanks, moveColumn, el, picker } from '../ui.js';
 import { openSheet, emptyNote, panelTabs, pillTabs, statTiles, statCards, summaryCards } from '../sheet.js';
 import config from '../config.js';
 
@@ -16,7 +16,7 @@ export default async function standings({ year }) {
   const open = (r) => openSheet({
     title: [r.member, ...(badges.get(r.member_id) ?? []).map((b) => b.cloneNode())],
     tabs: profile(r, {
-      rank: rank(r), winners,
+      rank: rank(r), winners, year,
       mine: results.filter((e) => e.member_id === r.member_id),
       money: payouts.filter((p) => p.member_id === r.member_id),
     }),
@@ -46,7 +46,7 @@ const dollars = (amount) => `$${num(amount)}`;
 
 // The player panel's three tabs: Overview, Results and Bonus.
 // mine: this team's result in each event. money: its prizes. winners: event id -> golfer who won it.
-function profile(r, { rank, winners, mine, money }) {
+function profile(r, { rank, winners, year, mine, money }) {
   const earned = dollars(money.reduce((sum, p) => sum + Number(p.amount), 0));
   const missed = mine.filter((e) => e.missed);
   const wins = mine.filter((e) => e.finish === 1);
@@ -59,6 +59,7 @@ function profile(r, { rank, winners, mine, money }) {
   const points = { label: 'Points', get: (e) => num(e.total), type: 'total' };
   const bonus = (key) => ({ label: 'Points', get: (e) => plus(e[key]), type: 'total' });
 
+  const lineupsBox = el('div', {}, emptyNote('Loading lineups…'));
   const tabs = panelTabs('Player profile', [
     { name: 'Overview', content: [
       statTiles([
@@ -110,8 +111,74 @@ function profile(r, { rank, winners, mine, money }) {
           'No 6/6 bonuses yet this season.', plus(r.made_cut_bonus)) },
       ]),
     ] },
+    { name: 'Lineups', content: lineupsBox },
   ]);
+  // Lineups load the first time the tab is opened, so the profile itself opens as fast as before.
+  const lineupsTab = [...tabs.bar.children].find((b) => b.textContent === 'Lineups');
+  lineupsTab.addEventListener('click', () => {
+    if (lineupsBox.dataset.loaded) return;
+    lineupsBox.dataset.loaded = 'yes';
+    teamLineups(year, r.member).then((rows) => lineupsBox.replaceChildren(...lineups(rows, mine)))
+      .catch(() => { delete lineupsBox.dataset.loaded; lineupsBox.replaceChildren(emptyNote("We can't load lineups right now.")); });
+  }, { once: false });
   return tabs;
+}
+
+// The Lineups tab: the two most-picked golfers, then one event's six golfers (picked from a list).
+// rows: this team's lineups. mine: its events that count, oldest first.
+function lineups(rows, mine) {
+  const counted = new Set(mine.map((e) => e.event_id));
+  const used = rows.filter((g) => counted.has(g.event_id));
+  if (!used.length) return [emptyNote('No lineups yet this season.')];
+  // Picks and average DK points per golfer. Ties go to the higher average.
+  const golfers = new Map();
+  for (const g of used) {
+    const t = golfers.get(g.golfer_name) ?? { name: g.golfer_name, picks: 0, points: 0 };
+    t.picks += 1;
+    t.points += Number(g.dk_points);
+    golfers.set(g.golfer_name, t);
+  }
+  const top = [...golfers.values()].sort((a, b) => b.picks - a.picks || b.points / b.picks - a.points / a.picks).slice(0, 2);
+  const box = el('div');
+  const finish = el('p', { className: 'lineup-finish t-small' });
+  const show = (id) => {
+    const event = mine.find((e) => String(e.event_id) === String(id));
+    // Under a golfer who withdrew: their substitute's row, or a W/D credit row.
+    const six = used.filter((g) => g.event_id === event.event_id).flatMap((g) => {
+      if (g.replaced_by) return [g, { golfer_name: g.replaced_by, dk_points: g.replacement_points, drafted_pct: null, sub: true }];
+      if (g.wd_points !== null) return [g, { golfer_name: 'W/D credit', dk_points: g.wd_points, drafted_pct: null, credit: true }];
+      return [g];
+    });
+    finish.textContent = `Finish: ${event.is_tied ? 'T' : ''}${event.finish}`;
+    box.replaceChildren(table(`${event.event_name} lineup`, [
+      { label: 'Golfer', get: golferCell, type: 'text' },
+      { label: 'Drafted', get: (g) => (g.drafted_pct === null ? '–' : `${Math.round(g.drafted_pct)}%`) },
+      { label: 'DK pts', get: (g) => (g.credit ? `+${num(g.dk_points)}` : num(g.dk_points)), type: 'total' },
+    ], six, { rowClass: (g) => (withdrew(g) ? 'wd' : g.credit ? 'credit' : ''),
+      // The column's sum: DK score plus W/D points (the Adjusted score on Events).
+      total: { label: 'DK points', value: num(event.adjusted_score) },
+      styles: { caption: 'sr-only', cell: 't-sheet-cell', total: 't-detail-total' } }));
+  };
+  const first = mine[0].event_id;
+  // Oldest first; the season's first event starts selected.
+  const choose = picker('Select event', mine.map((e) => [e.event_id, e.event_name]),
+    first, show, 'lineup-picker');
+  show(first);
+  return [
+    summaryCards(top.map((t) => ({ title: t.name, stats: [[num(t.picks), 'Picks'], [num(Math.round((t.points / t.picks) * 10) / 10), 'Avg DK pts']] }))),
+    // The event list on the left, the team's finish that week on the right, then the lineup.
+    el('section', { className: 'sheet-section' }, el('div', { className: 'lineup-head' }, choose, finish), box),
+  ];
+}
+
+const withdrew = (g) => !g.sub && !g.credit && (Boolean(g.replaced_by) || g.wd_points !== null);
+
+// A golfer's name. The tournament winner gets a green Winner badge; a substitute a blue Sub badge.
+// A golfer who withdrew keeps their row (red, with their own DK points); the row under it is the
+// substitute or the W/D credit (blue).
+function golferCell(g) {
+  const badge = g.sub ? 'Sub' : g.won_tournament ? 'Winner' : null;
+  return [g.golfer_name, ...(badge ? [el('span', { className: `badge lineup-badge t-tag${g.sub ? ' sub-badge' : ''}` }, badge)] : [])];
 }
 
 // "+3"; a plain 0 when there is none.

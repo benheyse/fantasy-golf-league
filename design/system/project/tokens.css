@@ -103,6 +103,13 @@
   font-weight: 700;
   letter-spacing: 0.5px;
 }
+.t-tag {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
 .t-title {
   font-family: var(--font-sans);
   font-size: 28px;

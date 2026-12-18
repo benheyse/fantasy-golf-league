@@ -13,8 +13,8 @@ A fantasy golf league's results site, read mostly on phones. It borrows the calm
 
 - `surface` for every background. `ink` for text, `ink-strong` for what must win (selected tab, totals, the close ✕, the scorecard rule), `ink-muted` for labels and secondary text, `ink-faint` only for unselected tabs and missed rows.
 - Separate things with `line` hairlines, not boxes or shadows. A black `border-track` rule marks the selected tab and the top of each table.
-- `accent` appears once per page: the season badge, with `on-accent` text. Do not use it for links or buttons.
-- `brand-blue` (the league blue, with `on-brand-blue` text or icons) marks the active pill, the message rows inside tables, the icon tiles on player panel cards and the tournament winner on Events.
+- `accent` is for badges only: the season badge, and the small Winner badge in a lineup, with `on-accent` text. Do not use it for links or buttons.
+- `brand-blue` (the league blue, with `on-brand-blue` text or icons) marks the active pill, the message rows inside tables, the Sub badge and W/D credit row in a lineup, the icon tiles on player panel cards and the tournament winner on Events.
 - Shadows only on things that float: `shadow-menu`, `shadow-sheet`, `shadow-raised`. `scrim` dims the page behind the player panel.
 
 ## Type

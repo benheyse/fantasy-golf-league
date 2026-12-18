@@ -199,7 +199,15 @@ tr.tappable { cursor: pointer; }
 /* Panel tables: the site's table, with taller rows */
 .sheet td, .sheet tfoot th { height: auto; padding-block: var(--space-12); color: var(--ink-strong); }
 .sheet tfoot th, .sheet tfoot td { border-bottom: 0; text-transform: none; }
+.sheet th { white-space: nowrap; } /* short labels stay on one line */
 .sheet .rank { width: var(--sheet-rank-width); } /* clear gap between Pos and Event */
+/* Lineups tab: the event list and the week's finish share one line above the table */
+.lineup-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); margin-bottom: var(--space-16); }
+.lineup-finish { margin: 0; color: var(--ink-strong); white-space: nowrap; } /* the team's finish that week */
+.sub-badge { background: var(--brand-blue); color: var(--on-brand-blue); } /* blue Sub badge after a substitute's name */
+.lineup-badge { margin-left: var(--space-6); padding: 0 var(--space-4); vertical-align: middle; } /* green Winner badge after the name */
+.sheet tr.wd td { color: var(--move-down); } /* a golfer who withdrew */
+.sheet tr.credit td { color: var(--brand-blue); } /* the W/D credit row under them */
 .sheet-empty { margin: 0; padding: var(--space-16) 0; color: var(--ink-muted); text-align: center; }
 /* Scorecard lists (Rules page) */
 .details { display: grid; grid-template-columns: 1fr auto; margin: 0; border-top: var(--border-rule) solid var(--ink-strong); }
