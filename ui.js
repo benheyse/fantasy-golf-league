@@ -80,12 +80,12 @@ export function linkIcon() {
 }
 
 // label shows above the pill, e.g. "Select Event".
-export function picker(label, options, selected, onPick, id = 'picker') {
-  const select = el('select', { id, className: 't-small' }, ...options.map(([value, text]) => el('option', { value }, text)));
+export function picker(label, options, selected, onPick) {
+  const select = el('select', { id: 'picker', className: 't-small' }, ...options.map(([value, text]) => el('option', { value }, text)));
   select.value = selected;
   select.addEventListener('change', () => onPick(select.value));
   return el('div', { className: 'field' },
-    el('label', { className: 'sr-only', htmlFor: id }, label),
+    el('label', { className: 'sr-only', htmlFor: 'picker' }, label),
     el('span', { className: 'picker' }, select));
 }
 

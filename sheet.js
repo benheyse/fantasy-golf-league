@@ -13,6 +13,7 @@ export function icon(path, size = 16) {
 const icons = {
   close: '<path d="M5 5l14 14M19 5L5 19"/>',
   chevron: '<path d="M9 5l7 7-7 7"/>',
+  down: '<path d="M6 9l6 6 6-6"/>',
   trophy: '<path d="M7 3h10v7a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 15v5M8 21h8"/>',
   medal: '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/>',
   // Solid discs; the mark inside is cut out in the tile's blue.
@@ -73,6 +74,19 @@ export const panelTabs = (label, sections) =>
 export function pillTabs(label, sections) {
   const { bar, panels } = tabSet(label, sections, 'pills', 'pill t-pill');
   return el('section', { className: 'sheet-section' }, bar, panels);
+}
+
+// A pill dropdown that shows its label and the choice: "Event  Masters". The real select is
+// invisible on top of the pill, so a tap anywhere opens the device's own list.
+// options: [[value, text]]. Returns { node, set }; set(value) changes the choice without calling onPick.
+export function labeledPicker(label, options, selected, onPick) {
+  const select = el('select', { id: 'panel-picker', className: 't-picker' }, ...options.map(([value, text]) => el('option', { value }, text)));
+  const choice = el('span', { className: 'picker-choice', 'aria-hidden': 'true' });
+  const set = (value) => { select.value = value; choice.textContent = select.selectedOptions[0].text; };
+  select.addEventListener('change', () => { set(select.value); onPick(select.value); });
+  set(selected);
+  return { set, node: el('div', { className: 'picker labeled-picker t-picker' },
+    el('label', { htmlFor: 'panel-picker' }, label), choice, icon(icons.down), select) };
 }
 
 // A short gray message for an empty list.

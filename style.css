@@ -167,8 +167,8 @@ tr.tappable { cursor: pointer; }
 .sheet-head h2 { margin: 0; color: var(--ink-strong); overflow-wrap: anywhere; }
 .sheet-head .major-badge { height: var(--major-badge-height-title); }
 .sheet-head .major-badge.large { height: var(--major-badge-height-title-large); }
-/* Panel tabs: the page tabs' look, starting at the left */
-.sheet-nav { gap: var(--space-24); justify-content: flex-start; margin-top: var(--space-14); }
+/* Panel tabs: the page tabs' look. Phones: five tabs share the width, like the page tabs */
+.sheet-nav { margin-top: var(--space-14); }
 .sheet-nav button:not([aria-selected="true"]):hover { border-color: transparent; }
 /* Cards. Every card has the same corners, gray, inner padding and gap to the next card. */
 .stat-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
@@ -201,11 +201,15 @@ tr.tappable { cursor: pointer; }
 .sheet tfoot th, .sheet tfoot td { border-bottom: 0; text-transform: none; }
 .sheet th { white-space: nowrap; } /* short labels stay on one line */
 .sheet .rank { width: var(--sheet-rank-width); } /* clear gap between Pos and Event */
-/* Lineups tab: the event list and the week's finish share one line above the table */
-.lineup-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); margin-bottom: var(--space-16); }
+/* Labeled dropdown (Lineups tab): label in black, choice in gray; the select is an invisible layer on top */
+.labeled-picker { position: relative; width: fit-content; padding: 0 var(--space-14) 0 var(--space-16); color: var(--ink-strong); box-shadow: var(--shadow-raised); }
+.picker-choice { color: var(--ink-muted); }
+.labeled-picker select { position: absolute; inset: 0; width: 100%; opacity: 0; /* token-exempt: hides the native look, keeps the native list */ }
+/* Lineups tab: the event's name and the week's finish share one line above the table */
+.lineup-title { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); margin: var(--space-16) 0 var(--space-8); }
+.lineup-title h3 { margin: 0; color: var(--ink-strong); }
 .lineup-finish { margin: 0; color: var(--ink-strong); white-space: nowrap; } /* the team's finish that week */
-.manual-badge { padding: 0 var(--space-4); background: var(--ink-muted); color: var(--surface); } /* small gray badge: a lineup typed in by the owner */
-.manual-badge[hidden] { display: none; }
+.manual-badge { background: var(--ink-muted); color: var(--surface); } /* small gray badge: a lineup typed in by the owner */
 .sub-badge { background: var(--brand-blue); color: var(--on-brand-blue); } /* blue Sub badge after a substitute's name */
 .lineup-badge { margin-left: var(--space-6); padding: 0 var(--space-4); vertical-align: middle; } /* green Winner badge after the name */
 .sheet tr.wd td { color: var(--move-down); } /* a golfer who withdrew */
@@ -226,6 +230,7 @@ tr.tappable { cursor: pointer; }
   .sheet-grip { display: none; }
   .sheet-top { padding-top: var(--space-28); }
   .sheet-body { padding-bottom: var(--space-32); }
+  .sheet-nav { gap: var(--space-24); justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } }
 
