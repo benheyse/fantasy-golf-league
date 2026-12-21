@@ -19,7 +19,7 @@ The canvas uses the site's real CSS and class names, so it looks exactly like th
   weights in `style.css`. A `-wide` style replaces its base style on screens 601px and up.
 - `npm run design` rebuilds the CSS from the tokens and checks `style.css`. It fails on a
   typed color, font setting or length, an unknown token, or an unknown `t-*` class.
-  A real exception needs a `token-exempt` comment on its line (there are four today).
+  A real exception needs a `token-exempt` comment on its line.
 - When a design change has no token, we add a token. We do not add a one-off value.
 - Edits on the canvas are read as design intent, never copied as-is. A change made on
   one table row means "all rows"; a padding change on the phone header means "the
@@ -28,6 +28,7 @@ The canvas uses the site's real CSS and class names, so it looks exactly like th
 ## 1. Code → Design (Claude Code)
 
 1. `npm run design` (refreshes the design system copy).
+   If a badge changed, also `npm run badges` (its pictures in Assets > Badges).
 2. `npm run snapshot` (fresh canvas screens from the real site).
 3. Claude publishes both: the design system's changed files (index last), and the
    canvas's artboards. The canvas also gets fresh uploads of `tokens.css` and

@@ -10,6 +10,7 @@
     "league": "node --env-file=.env scripts/league.ts",
     "design": "node design/build.mjs",
     "design:check": "node design/build.mjs --check",
+    "badges": "node design/badges.mjs",
     "snapshot": "node design/snapshot.mjs"
   },
   "dependencies": {

@@ -1,4 +1,4 @@
-A fantasy golf league's results site, read mostly on phones. It borrows the calm of a professional golf leaderboard: a white page, black type, thin gray rules, small capital column labels, a green season badge and the league blue for what the visitor picks or should notice. Data is the hero; decoration is almost absent.
+A fantasy golf league's results site, read mostly on phones. It borrows the calm of a professional golf leaderboard: a white page, black type, thin gray rules, small capital column labels, a black season badge and the league blue for what the visitor picks or should notice. Data is the hero; decoration is almost absent.
 
 ## Content
 
@@ -13,9 +13,13 @@ A fantasy golf league's results site, read mostly on phones. It borrows the calm
 
 - `surface` for every background. `ink` for text, `ink-strong` for what must win (selected tab, totals, the close ✕, the scorecard rule), `ink-muted` for labels and secondary text, `ink-faint` only for unselected tabs and missed rows.
 - Separate things with `line` hairlines, not boxes or shadows. A black `border-track` rule marks the selected tab and the top of each table.
-- `accent` is for badges only: the season badge, and the small Winner badge in a lineup, with `on-accent` text. Do not use it for links or buttons.
-- `brand-blue` (the league blue, with `on-brand-blue` text or icons) marks the active pill, the message rows inside tables, the Sub badge and W/D credit row in a lineup, the icon tiles on player panel cards and the tournament winner on Events.
+- `accent` is for badges only: the small Winner badge in a lineup, and the spare green season badge, with `on-accent` text. Do not use it for links or buttons.
+- `brand-blue` (the league blue, with `on-brand-blue` text or icons) marks the tile in the season badge, the active pill, the message rows inside tables, the Sub badge and W/D credit row in a lineup, the icon tiles on player panel cards and the tournament winner on Events.
 - Shadows only on things that float: `shadow-menu`, `shadow-sheet`, `shadow-raised`. `scrim` dims the page behind the player panel.
+
+## Badges
+
+- Five kinds: Season, Winner, Sub, Manual and Major winner. Names, meanings, places and classes are in Assets > Badges (`assets/Badges/README.md`). Read it before changing any badge, and change only the one asked for.
 
 ## Type
 

@@ -1,6 +1,24 @@
 {
   "v": 3,
-  "assetGroups": {},
+  "assetGroups": {
+    "Badges": {
+      "name": "Badges",
+      "tile": "m",
+      "order": [
+        "season-badge.png",
+        "season-badge-green.png",
+        "winner-badge.png",
+        "sub-badge.png",
+        "manual-badge.png",
+        "major-the-players.svg",
+        "major-masters.svg",
+        "major-pga-champ.svg",
+        "major-us-open.svg",
+        "major-the-open.svg"
+      ],
+      "files": {}
+    }
+  },
   "blobs": {},
   "createdOnFiles": {
     "at": "2026-12-08T18:48:18Z",
@@ -10,11 +28,13 @@
     "readme": "project/README.md",
     "sections": []
   },
-  "groups": [],
+  "groups": [
+    "Badges"
+  ],
   "lastChange": {
-    "at": "2026-12-21T18:08:21Z",
+    "at": "2026-12-21T21:03:37Z",
     "by": "Claude",
-    "note": "Version 1.2.0: player panel Stats tab, labeled Event dropdown (t-picker), event heading above the lineup (t-sheet-heading).",
+    "note": "Season badge: new black look, 10% smaller; original green kept as a spare.",
     "via": "Claude Code"
   },
   "layout": "files",

@@ -26,6 +26,8 @@ export default {
       playoffLine: null, // set the playoff cutoff once the final member count is known
     },
   },
+  // The year badge on finished seasons: 'black' (golfer in a white circle) or 'green' (the original).
+  seasonBadge: 'black',
   // Logo badges for major winners, by event name (exactly as in the schedule). A team that
   // wins one of these events gets the logo after its name on Standings. SVGs in assets/,
   // shown in their own colours. { file, large: true } draws a taller-than-wide logo a bit bigger.
