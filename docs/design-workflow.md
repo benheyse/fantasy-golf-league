@@ -32,7 +32,8 @@ The canvas uses the site's real CSS and class names, so it looks exactly like th
 2. `npm run snapshot` (fresh canvas screens from the real site).
 3. Claude publishes both: the design system's changed files (index last), and the
    canvas's artboards. The canvas also gets fresh uploads of `tokens.css` and
-   `style.css` when they changed (new `/_blob/` urls go in `league/site-canvas/config.json`,
+   `style.css` when they changed (upload `league/site-canvas/style.css`, which snapshot
+   writes with the golfer picture built in; new `/_blob/` urls go in `league/site-canvas/config.json`,
    then snapshot again).
 
 ## 2. Polish (owner, in Claude Design)

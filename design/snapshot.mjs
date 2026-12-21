@@ -233,4 +233,8 @@ if (ds && !index.designSystems.some((d) => d.namespace === ds.namespace)) {
   index.designSystems.push({ ...ds, version: null, copiedAt: now });
 }
 writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n');
+
+// The canvas can't follow the stylesheet's relative image url, so its copy has the golfer built in.
+const golfer = `data:image/svg+xml;base64,${readFileSync(join(root, 'site/assets/golfer.svg')).toString('base64')}`;
+writeFileSync(join(home, 'style.css'), readFileSync(join(root, 'site/style.css'), 'utf8').replaceAll('assets/golfer.svg', golfer));
 console.log(`wrote ${Object.keys(boardsNow).length} artboards and canvas.json to league/site-canvas/project/`);

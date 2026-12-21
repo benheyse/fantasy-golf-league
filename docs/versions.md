@@ -8,6 +8,12 @@ How we number the website. Each version is a git tag (`v1.0.0`) and a GitHub rel
 
 The Claude Design system and site canvas get the same version label when they are updated for a release.
 
+## 1.2.1 (December 2026)
+
+- New season badge beside each page heading: black, with the league golfer in a white circle and the year. Finished seasons only, as before.
+- The original green badge is kept as a spare. `seasonBadge` in `site/config.js` switches between `'black'` and `'green'`.
+- The design system has a Badges section in Assets that names every badge.
+
 ## 1.2.0 (December 2026)
 
 **Stats tab** in the player profile:
