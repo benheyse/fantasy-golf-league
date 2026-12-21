@@ -35,14 +35,21 @@ for (const [k, v] of Object.entries({ class: 'seasons-caret', viewBox: '0 0 16 1
   'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) caret.setAttribute(k, v);
 caret.innerHTML = '<path d="M4 6l4 4 4-4"/>';
 
-// Finished seasons get a "2026 Season" badge beside each page's first heading,
+// Finished seasons get a badge with the year beside each page's first heading,
 // so visitors notice they are looking at an old year. Active and upcoming seasons show none.
 const complete = seasonStatus(year).then((s) => s === 'complete').catch(() => false);
+// Two looks, set by config.seasonBadge: 'black' (golfer in a white circle) or 'green' (the original).
+function seasonBadge() {
+  if (config.seasonBadge === 'green') return el('span', { className: 'badge heading-badge t-badge' }, String(year));
+  const golfer = el('span', { className: 'season-badge-tile' }, el('span', { className: 'season-badge-golfer' }));
+  return el('span', { className: 'season-badge t-season-badge' },
+    el('span', { className: 'season-badge-circle', 'aria-hidden': 'true' }, golfer), String(year));
+}
 function addBadge() {
   const heading = main.querySelector('caption, h2');
   if (!heading?.firstChild) return;
   // After the heading's own words (Events keeps its date line underneath).
-  heading.insertBefore(el('span', { className: 'badge heading-badge t-badge' }, String(year)), heading.firstChild.nextSibling);
+  heading.insertBefore(seasonBadge(), heading.firstChild.nextSibling);
 }
 
 // A page may add one control to the title row (Events puts its picker there).

@@ -34,7 +34,7 @@ summary::-webkit-details-marker { display: none; }
 .seasons summary { display: inline-flex; align-items: center; gap: var(--space-6); border-radius: var(--radius-pill); }
 .seasons-badge { display: inline-flex; align-items: center; justify-content: center; width: var(--control-height); height: var(--control-height);
   border: var(--border-hairline) solid var(--line); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink-strong); box-shadow: var(--shadow-raised); }
-/* Golfer silhouette in the season badge; the file is only a shape, so the color comes from here. */
+/* Golfer silhouette in the Past Seasons button; the file is only a shape, so the color comes from here. */
 .seasons-icon { width: var(--space-28); height: var(--space-28); background: var(--brand-blue);
   -webkit-mask: url(assets/golfer.svg) center / contain no-repeat; mask: url(assets/golfer.svg) center / contain no-repeat; }
 .seasons summary:hover .seasons-badge { border-color: var(--line-strong); }
@@ -54,7 +54,15 @@ button { cursor: pointer; }
 .title { padding-top: var(--space-24); }
 .badge { display: inline-block; padding: var(--space-2) var(--space-8); border-radius: var(--radius-sm);
   background: var(--accent); color: var(--on-accent); text-transform: uppercase; }
-/* Beside a table or rules heading, centered on its words */
+/* Season badge: black pill with the league golfer, beside a page heading and centered on its words */
+.season-badge { display: inline-flex; align-items: center; gap: var(--space-5); height: var(--season-badge-height); margin-left: var(--space-10);
+  padding: 0 var(--space-10) 0 var(--space-4); border-radius: var(--radius-pill); background: var(--ink-strong); color: var(--surface); white-space: nowrap; vertical-align: middle; }
+.season-badge-circle { display: inline-flex; align-items: center; justify-content: center; width: var(--season-badge-circle); height: var(--season-badge-circle);
+  border-radius: var(--radius-pill); background: var(--surface); }
+.season-badge-tile { display: inline-flex; align-items: center; justify-content: center; width: 49.5%; height: 72%; border-radius: 22.7% / 15.6%; background: var(--brand-blue); } /* token-exempt: shape scales with the circle */
+.season-badge-golfer { width: 54.5%; height: 87.5%; background: var(--on-brand-blue); /* token-exempt: scales with the tile */
+  -webkit-mask: url(assets/golfer.svg) center / contain no-repeat; mask: url(assets/golfer.svg) center / contain no-repeat; }
+/* Spare: the original green Season badge (badge heading-badge t-badge). config.seasonBadge switches back to it. */
 .heading-badge { margin: 0 0 0 var(--space-10); vertical-align: middle; }
 h1 { margin: 0 0 var(--space-20); }
 
@@ -141,6 +149,8 @@ td.line.blue { color: var(--brand-blue); } /* every message row today */
   td { height: var(--row-height-wide); padding: var(--space-7) var(--space-10); }
   th { padding: var(--space-6) var(--space-10) var(--space-12); }
   .rank { width: var(--rank-width-wide); }
+  .season-badge { gap: var(--space-6); height: var(--season-badge-height-wide); padding: 0 var(--space-12) 0 var(--space-5); }
+  .season-badge-circle { width: var(--season-badge-circle-wide); height: var(--season-badge-circle-wide); }
   .major-badge { height: var(--major-badge-height-wide); }
   .major-badge.large { height: var(--major-badge-height-large-wide); }
   .move { width: var(--move-width-wide); padding-left: var(--space-8); padding-right: var(--space-12); }
