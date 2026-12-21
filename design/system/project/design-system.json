@@ -12,9 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "at": "2026-12-18T20:40:33Z",
+    "at": "2026-12-21T18:08:21Z",
     "by": "Claude",
-    "note": "Version 1.1.1: event rows in Results and Bonus open that event in the Lineups tab.",
+    "note": "Version 1.2.0: player panel Stats tab, labeled Event dropdown (t-picker), event heading above the lineup (t-sheet-heading).",
     "via": "Claude Code"
   },
   "layout": "files",

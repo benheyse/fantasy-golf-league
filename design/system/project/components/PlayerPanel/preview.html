@@ -1,11 +1,11 @@
-<!-- @dsCard group="Overlays" height=2080 width=390 subtitle="Phone bottom panel: Overview, Results and Bonus tabs (static rendering)" -->
+<!-- @dsCard group="Overlays" height=3580 width=390 subtitle="Phone bottom panel: Overview, Results, Bonus, Lineups and Stats tabs (static rendering)" -->
 <div class="t-body" style="display:grid;gap:20px">
   <div style="position:relative;width:390px;height:680px;background:var(--scrim);overflow:hidden">
     <dialog class="sheet" open style="position:absolute;inset:auto 0 0 0;height:640px;animation:none">
       <div class="sheet-grip"></div>
       <button type="button" class="sheet-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       <div class="sheet-top"><header class="sheet-head"><h2 class="t-sheet-title">sandsave21</h2></header>
-        <div role="tablist" class="tabs sheet-nav"><button type="button" role="tab" class="t-tab" aria-selected="true">Overview</button><button type="button" role="tab" class="t-tab" aria-selected="false">Results</button><button type="button" role="tab" class="t-tab" aria-selected="false">Bonus</button></div></div>
+        <div role="tablist" class="tabs sheet-nav"><button type="button" role="tab" class="t-tab" aria-selected="true">Overview</button><button type="button" role="tab" class="t-tab" aria-selected="false">Results</button><button type="button" role="tab" class="t-tab" aria-selected="false">Bonus</button><button type="button" role="tab" class="t-tab" aria-selected="false">Lineups</button><button type="button" role="tab" class="t-tab" aria-selected="false">Stats</button></div></div>
       <div class="sheet-body">
         <div class="stat-cards three"><div class="stat-tile"><span class="stat-value t-card-stat">2</span><span class="stat-unit t-card-unit">Position</span></div>
           <div class="stat-tile"><span class="stat-value t-card-stat">535.5</span><span class="stat-unit t-card-unit">Points</span></div>
@@ -20,7 +20,7 @@
       <div class="sheet-grip"></div>
       <button type="button" class="sheet-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       <div class="sheet-top"><header class="sheet-head"><h2 class="t-sheet-title">sandsave21</h2></header>
-        <div role="tablist" class="tabs sheet-nav"><button type="button" role="tab" class="t-tab" aria-selected="false">Overview</button><button type="button" role="tab" class="t-tab" aria-selected="true">Results</button><button type="button" role="tab" class="t-tab" aria-selected="false">Bonus</button></div></div>
+        <div role="tablist" class="tabs sheet-nav"><button type="button" role="tab" class="t-tab" aria-selected="false">Overview</button><button type="button" role="tab" class="t-tab" aria-selected="true">Results</button><button type="button" role="tab" class="t-tab" aria-selected="false">Bonus</button><button type="button" role="tab" class="t-tab" aria-selected="false">Lineups</button><button type="button" role="tab" class="t-tab" aria-selected="false">Stats</button></div></div>
       <div class="sheet-body">
         <div class="stat-cards"><section class="summary-card"><h3 class="t-sheet-stat">Starts</h3><div class="summary-stats"><div><span class="stat-value t-sheet-stat">27</span><span class="stat-unit t-card-unit">Events</span></div><div><span class="stat-value t-sheet-stat">1</span><span class="stat-unit t-card-unit">Missed</span></div></div></section>
           <section class="summary-card"><h3 class="t-sheet-stat">Earnings</h3><div class="summary-stats"><div><span class="stat-value t-sheet-stat">$450</span><span class="stat-unit t-card-unit">Total</span></div></div></section></div>
@@ -38,7 +38,7 @@
       <div class="sheet-grip"></div>
       <button type="button" class="sheet-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       <div class="sheet-top"><header class="sheet-head"><h2 class="t-sheet-title">sandsave21</h2></header>
-        <div role="tablist" class="tabs sheet-nav"><button type="button" role="tab" class="t-tab" aria-selected="false">Overview</button><button type="button" role="tab" class="t-tab" aria-selected="false">Results</button><button type="button" role="tab" class="t-tab" aria-selected="true">Bonus</button></div></div>
+        <div role="tablist" class="tabs sheet-nav"><button type="button" role="tab" class="t-tab" aria-selected="false">Overview</button><button type="button" role="tab" class="t-tab" aria-selected="false">Results</button><button type="button" role="tab" class="t-tab" aria-selected="true">Bonus</button><button type="button" role="tab" class="t-tab" aria-selected="false">Lineups</button><button type="button" role="tab" class="t-tab" aria-selected="false">Stats</button></div></div>
       <div class="sheet-body">
         <div class="stat-cards"><section class="summary-card"><h3 class="t-sheet-stat">Winner</h3><div class="summary-stats"><div><span class="stat-value t-sheet-stat">5</span><span class="stat-unit t-card-unit">Events</span></div><div><span class="stat-value t-sheet-stat">+15</span><span class="stat-unit t-card-unit">Points</span></div></div></section>
           <section class="summary-card"><h3 class="t-sheet-stat">6/6</h3><div class="summary-stats"><div><span class="stat-value t-sheet-stat">4</span><span class="stat-unit t-card-unit">Events</span></div><div><span class="stat-value t-sheet-stat">+12</span><span class="stat-unit t-card-unit">Points</span></div></div></section></div>
@@ -50,6 +50,28 @@
           <tr><td class="text t-sheet-cell">Event four</td><td class="text t-sheet-cell">Golfer four</td><td class="total t-sheet-cell">+3</td></tr>
           <tr><td class="text t-sheet-cell">Event five</td><td class="text t-sheet-cell">Golfer five</td><td class="total t-sheet-cell">+3</td></tr></tbody><tfoot><tr><th scope="row" colspan="2" class="text t-sheet-cell">Total</th><td class="total t-sheet-cell">+15</td></tr></tfoot></table></div></section>
       </div>
+    </dialog>
+  </div>
+  <div style="position:relative;width:390px;height:780px;background:var(--scrim);overflow:hidden">
+    <dialog class="sheet" open style="position:absolute;inset:auto 0 0 0;height:740px;animation:none">
+      <div class="sheet-grip"></div>
+      <button type="button" class="sheet-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="sheet-top"><header class="sheet-head"><h2 class="t-sheet-title">sandsave21</h2></header>
+        <div role="tablist" class="tabs sheet-nav"><button type="button" role="tab" class="t-tab" aria-selected="false">Overview</button><button type="button" role="tab" class="t-tab" aria-selected="false">Results</button><button type="button" role="tab" class="t-tab" aria-selected="false">Bonus</button><button type="button" role="tab" class="t-tab" aria-selected="true">Lineups</button><button type="button" role="tab" class="t-tab" aria-selected="false">Stats</button></div></div>
+      <div class="sheet-body">
+        <div class="picker labeled-picker t-picker"><label for="pp">Event</label><span class="picker-choice" aria-hidden="true">Event one</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select id="pp" class="t-picker"><option>Event one</option></select></div>
+        <div class="lineup-title"><h3 class="t-sheet-heading">Event one<span class="badge lineup-badge manual-badge t-tag">Manual</span></h3><p class="lineup-finish t-small">Finish: T5</p></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col" class="text t-label">Golfer</th><th scope="col" class="number t-label">Drafted</th><th scope="col" class="total t-label">DK pts</th></tr></thead><tbody><tr class=""><td class="text t-sheet-cell">Golfer one<span class="badge lineup-badge t-tag">Winner</span></td><td class="number t-sheet-cell">23%</td><td class="total t-sheet-cell">120</td></tr><tr class=""><td class="text t-sheet-cell">Golfer two</td><td class="number t-sheet-cell">17%</td><td class="total t-sheet-cell">90</td></tr><tr class=""><td class="text t-sheet-cell">Golfer three</td><td class="number t-sheet-cell">10%</td><td class="total t-sheet-cell">80</td></tr><tr class=""><td class="text t-sheet-cell">Golfer four</td><td class="number t-sheet-cell">7%</td><td class="total t-sheet-cell">70</td></tr><tr class="wd"><td class="text t-sheet-cell">Golfer five</td><td class="number t-sheet-cell">3%</td><td class="total t-sheet-cell">2</td></tr><tr class=""><td class="text t-sheet-cell">Golfer six<span class="badge lineup-badge sub-badge t-tag">Sub</span></td><td class="number t-sheet-cell">–</td><td class="total t-sheet-cell">60</td></tr><tr class="wd"><td class="text t-sheet-cell">Golfer seven</td><td class="number t-sheet-cell">14%</td><td class="total t-sheet-cell">0</td></tr><tr class="credit"><td class="text t-sheet-cell">W/D credit</td><td class="number t-sheet-cell">–</td><td class="total t-sheet-cell">+20</td></tr></tbody><tfoot><tr><th scope="row" colspan="2" class="text t-detail-total">DK points</th><td class="total t-detail-total">442</td></tr></tfoot></table></div>
+      </div>
+    </dialog>
+  </div>
+  <div style="position:relative;width:390px;height:680px;background:var(--scrim);overflow:hidden">
+    <dialog class="sheet" open style="position:absolute;inset:auto 0 0 0;height:640px;animation:none">
+      <div class="sheet-grip"></div>
+      <button type="button" class="sheet-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="sheet-top"><header class="sheet-head"><h2 class="t-sheet-title">sandsave21</h2></header>
+        <div role="tablist" class="tabs sheet-nav"><button type="button" role="tab" class="t-tab" aria-selected="false">Overview</button><button type="button" role="tab" class="t-tab" aria-selected="false">Results</button><button type="button" role="tab" class="t-tab" aria-selected="false">Bonus</button><button type="button" role="tab" class="t-tab" aria-selected="false">Lineups</button><button type="button" role="tab" class="t-tab" aria-selected="true">Stats</button></div></div>
+      <div class="sheet-body"><div class="stat-cards"><section class="summary-card"><h3 class="t-sheet-stat">Golfer one</h3><div class="summary-stats"><div><span class="stat-value t-sheet-stat">9</span><span class="stat-unit t-card-unit">Picks</span></div><div><span class="stat-value t-sheet-stat">76.4</span><span class="stat-unit t-card-unit">Avg DK pts</span></div></div></section><section class="summary-card"><h3 class="t-sheet-stat">Golfer two</h3><div class="summary-stats"><div><span class="stat-value t-sheet-stat">7</span><span class="stat-unit t-card-unit">Picks</span></div><div><span class="stat-value t-sheet-stat">79.1</span><span class="stat-unit t-card-unit">Avg DK pts</span></div></div></section></div></div>
     </dialog>
   </div>
 </div>

@@ -8,6 +8,16 @@ How we number the website. Each version is a git tag (`v1.0.0`) and a GitHub rel
 
 The Claude Design system and site canvas get the same version label when they are updated for a release.
 
+## 1.2.0 (December 2026)
+
+**Stats tab** in the player profile:
+- The two most-picked golfer cards moved here from Lineups. More stats will be added later.
+
+**Lineups tab**
+- A new "Event" dropdown at the top: the label in black, the tournament name in gray.
+- The tournament name is now a heading above the table, with the team's finish on the same row.
+- The Manual badge sits next to the heading.
+
 ## 1.1.1 (December 2026)
 
 - In the player profile, tapping an event row in Results (Money, Wins, Top 10s) or Bonus (Winner bonus, 6/6 bonus) opens the Lineups tab on that event.

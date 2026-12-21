@@ -31,4 +31,4 @@ The player profile: a panel that slides up from the bottom on phones (a centered
 - Say "6/6", not "No Cut", for the all-six-made-the-cut bonus.
 - All four Results pills must fit on one line on a 375px phone.
 - New per-player features go here, so tables can stay narrow on phones.
-- The preview shows the first three tabs one above the other, without motion.
+- The preview shows all five tabs one above the other, without motion.

@@ -1,6 +1,6 @@
 # Picker
 
-A pill-shaped dropdown for choosing an event (Segments uses SegmentPills). On Events it sits alone in the title row, above the event heading.
+A pill-shaped dropdown for choosing an event (Segments uses SegmentPills; the player panel's Lineups tab uses the labeled dropdown described in PlayerPanel). On Events it sits alone in the title row, above the event heading.
 
 **Markup** (built by `picker()` in `site/ui.js`): `div.field > label.sr-only[for]` (e.g. "Select Event", heard by screen readers, not shown) + `span.picker > select.t-small`. The Events page hands it to the page frame (`site/app.js`), which puts it at the start of `.inner.title` and adds `title-with-picker` (flex row, centered). The season badge is no longer here; it sits beside the event heading (see SeasonTitle).
 
