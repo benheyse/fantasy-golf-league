@@ -36,8 +36,9 @@ const screens = [
   // The panel's other tabs. 'tab' is the tab to open before copying.
   { key: 'PlayerPanelResults', hash: 'standings', panel: true, tab: 'Results', title: 'Player panel, Results' },
   { key: 'PlayerPanelBonus', hash: 'standings', panel: true, tab: 'Bonus', title: 'Player panel, Bonus' },
-  // 'ready': wait for this to appear (the Lineups tab loads its own data).
-  { key: 'PlayerPanelLineups', hash: 'standings', panel: true, tab: 'Lineups', ready: '.lineup-head', title: 'Player panel, Lineups' },
+  // 'ready': wait for this to appear (Lineups and Stats load their own data).
+  { key: 'PlayerPanelLineups', hash: 'standings', panel: true, tab: 'Lineups', ready: '.lineup-title', title: 'Player panel, Lineups' },
+  { key: 'PlayerPanelStats', hash: 'standings', panel: true, tab: 'Stats', ready: '[aria-label="Stats"] .stat-cards', title: 'Player panel, Stats' },
   { key: 'Rules', hash: 'rules' },
   { key: 'Schedule', hash: 'schedule' },
 ];
