@@ -36,6 +36,7 @@ Use only the public (publishable) key and these views:
 | `schedule` | Events, dates, week number |
 | `event_results` | One row per team per event, with points and bonuses |
 | `lineups` | Golfers each team picked |
+| `draft_styles` | One row per team per season for Draft Style on the Stats tab: style, low-owned and chalk picks and how they did. Definitions are at the top of its newest migration (it calls low owned "rare" and chalk "popular") |
 | `money_won` | Prize money per team per season: `rank`, `total`, `payouts` (count). Filter by `year` |
 | `payouts` (table) | Each prize: `member_id`, `amount`, `kind` (event, segment, final, playoff, side), `reason`, `won_on`, `event_id`, `segment` |
 

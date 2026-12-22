@@ -208,3 +208,36 @@ test('schedule: draft events, planned prizes, then a weekly file fills a schedul
   assert.equal((await l.q('select count(*)::int n from planned_prizes'))[0].n, 3);
   await assert.rejects(l.q('select load_schedule($1)', [sched]), /permission denied/);
 });
+
+test('draft styles: rare, popular and solo picks, and nothing from drafts', async () => {
+  const l = await league(20);
+  const points = Object.fromEntries(pool.map((g, i) => [g, i === 11 ? 100 : 50])); // Golfer L scores 100, the rest 50
+  const lineup = (...last: number[]) => [...pool.slice(0, 6 - last.length), ...last.map(i => pool[i])];
+  // team1 has L alone, team2 has K alone, team3 and team4 share J. Everyone else drafts A to F.
+  const picks: any = { team1: lineup(11), team2: lineup(10), team3: lineup(9), team4: lineup(9) };
+  await l.imp(contest(names(20).map(n => entry(n, 300, picks[n] ?? lineup())), {},
+    { golfers: pool.map(name => ({ name, drafted_pct: 10, points: points[name] })) }));
+  assert.equal((await l.q('select * from draft_styles')).length, 0); // still a draft
+  await l.q("update events set status='final'");
+  await l.db.exec('reset role; set role anon');
+  const r = Object.fromEntries((await l.q('select * from draft_styles')).map(x => [x.member, x]));
+  assert.equal(Object.keys(r).length, 20);
+  assert.deepEqual([+r.team1.picks, +r.team1.rare_picks, +r.team1.solo_picks, +r.team1.popular_picks, +r.team1.golfers_used], [6, 1, 1, 5, 6]);
+  assert.deepEqual([+r.team3.rare_picks, +r.team3.solo_picks], [1, 0]);
+  // Rare picks averaged 62.5 (100, 50, 50, 50): team1 was 37.5 better, team2 12.5 worse.
+  assert.deepEqual([+r.team1.rare_vs_league, r.team1.rare_result], [37.5, 'Paid off']);
+  assert.deepEqual([+r.team2.rare_vs_league, r.team2.rare_result], [-12.5, 'Backfired']);
+  assert.deepEqual([+r.team1.popular_vs_league, r.team1.popular_result], [0, 'Broke even']);
+  assert.deepEqual(r.team1.best_rare_pick, { golfer: 'Golfer L', event: 'Test Open', points: 100, teams: 1 });
+  assert.deepEqual([r.team1.style, r.team4.style, r.team5.style], ['Contrarian', 'Contrarian', 'Crowd Favorite']);
+  assert.deepEqual([r.team5.rare_vs_league, r.team5.rare_result, r.team5.best_rare_pick], [null, null, null]);
+});
+
+test('draft styles: chalk starts at 25% of the teams', async () => {
+  const l = await league(20);
+  // 5 of 20 teams have Golfer K (25%), 4 have Golfer L (20%), 11 have Golfer F.
+  await l.imp(contest(names(20).map((n, i) => entry(n, 300, [...pool.slice(0, 5), pool[i < 5 ? 10 : i < 9 ? 11 : 5]]))));
+  await l.q("update events set status='final'");
+  const r = Object.fromEntries((await l.q('select * from draft_styles')).map(x => [x.member, x]));
+  assert.deepEqual([+r.team1.popular_picks, +r.team6.popular_picks, +r.team6.rare_picks], [6, 5, 0]);
+});

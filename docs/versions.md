@@ -8,6 +8,13 @@ How we number the website. Each version is a git tag (`v1.0.0`) and a GitHub rel
 
 The Claude Design system and site canvas get the same version label when they are updated for a release.
 
+## 1.3.0 (December 2026)
+
+**Stats tab** in the player profile:
+- A "Most Drafted" title above the two most-picked golfers.
+- New Draft Style section: Contrarian, Balanced or Chalky, whether low-owned and chalk picks paid off, golfers used, solo picks and the best low-owned pick.
+- The numbers come from a new database view, `draft_styles`. It stores nothing and does not touch scoring.
+
 ## 1.2.1 (December 2026)
 
 - New season badge beside each page heading: black, with the league golfer in a white circle and the year. Finished seasons only, as before.
