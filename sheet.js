@@ -92,8 +92,8 @@ export function labeledPicker(label, options, selected, onPick) {
 // A short gray message for an empty list.
 export const emptyNote = (text) => el('p', { className: 'sheet-empty t-small' }, text);
 
-// A row of cards with one centered number each. tiles: [{ value (text or node), label }].
-export const statTiles = (tiles) => el('div', { className: 'stat-cards three' }, ...tiles.map(({ value, label }) =>
+// A row of two or three cards with one centered number each. tiles: [{ value (text or node), label }].
+export const statTiles = (tiles) => el('div', { className: tiles.length === 3 ? 'stat-cards three' : 'stat-cards' }, ...tiles.map(({ value, label }) =>
   el('div', { className: 'stat-tile' }, el('span', { className: 'stat-value t-card-stat' }, value), el('span', { className: 'stat-unit t-card-unit' }, label))));
 
 // Two-up cards that open a tab. cards: [{ title, onOpen, stats: [{ icon, value, unit }] }].
@@ -115,3 +115,27 @@ export const summaryCards = (cards) => el('div', { className: 'stat-cards' }, ..
   el('section', { className: 'summary-card' }, el('h3', { className: 't-sheet-stat' }, title),
     el('div', { className: 'summary-stats' }, ...stats.map(([value, label]) =>
       el('div', {}, el('span', { className: 'stat-value t-sheet-stat' }, value), el('span', { className: 'stat-unit t-card-unit' }, label)))))));
+
+// A titled group of cards. line: true puts a thin line above it.
+export const cardGroup = (title, cards, { line = false } = {}) => el('section', { className: line ? 'card-group sheet-section' : 'card-group' },
+  el('h3', { className: 't-sheet-heading' }, title), ...cards);
+
+// Full-width card: a label, a short note and a dot on a line between two ends. position: 0 (left) to 100 (right). ends: [[lines], [lines]]; a line is text or a list of text and nodes.
+export const scaleCard = ({ value, note, position, ends }) => el('div', { className: 'scale-card' },
+  el('span', { className: 'stat-value t-card-stat' }, value), el('span', { className: 'stat-unit t-card-unit' }, note),
+  el('div', { className: 'scale-line', 'aria-hidden': 'true' }, el('span', { className: 'scale-dot', style: `left: ${position}%` })),
+  el('div', { className: 'scale-ends stat-unit t-card-unit' }, ...ends.map((lines) => el('div', {}, ...lines.flatMap((l) => [' ', el('span', {}, ...[l].flat())])))));
+
+// Two-up cards with a title, a thin line, then a verdict in words. cards: [{ title, verdict, tone: 'good' | 'bad' | '', note: [lines] }].
+export const verdictCards = (cards) => el('div', { className: 'stat-cards' }, ...cards.map(({ title, verdict, tone, note }) =>
+  el('section', { className: 'summary-card verdict-card' }, el('h3', { className: 't-sheet-stat' }, title),
+    el('span', { className: `verdict ${tone} t-card-stat` }, verdict),
+    ...note.flatMap((line) => [' ', el('span', { className: 'stat-unit t-card-unit' }, line)]))));
+
+// Full-width card: a label, a name and a detail on the left, one number on the right.
+export const highlightCard = ({ label, name, detail, value, unit }) => el('div', { className: 'highlight-card' },
+  el('div', {}, el('span', { className: 'stat-unit t-card-unit' }, label), el('span', { className: 'stat-value t-sheet-stat' }, name), el('span', { className: 'stat-unit t-card-unit' }, detail)),
+  el('div', {}, el('span', { className: 'stat-value t-card-stat' }, value), el('span', { className: 'stat-unit t-card-unit' }, unit)));
+
+// Small gray centered text under a group of cards. lines: a list of short lines.
+export const cardNote = (lines) => el('p', { className: 'card-note t-card-unit' }, ...lines.flatMap((l) => [' ', el('span', {}, l)]));

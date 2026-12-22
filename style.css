@@ -184,7 +184,7 @@ tr.tappable { cursor: pointer; }
 .stat-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
 .stat-cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .stat-cards + .stat-cards { margin-top: var(--space-12); }
-.stat-tile, .stat-card, .summary-card { padding: var(--space-12); border: 0; border-radius: var(--radius-xl); background: var(--card); }
+.stat-tile, .stat-card, .summary-card, .scale-card, .highlight-card { padding: var(--space-12); border: 0; border-radius: var(--radius-xl); background: var(--card); }
 .stat-value { color: var(--ink-strong); }
 .stat-unit { color: var(--ink-muted); }
 /* One centered number */
@@ -202,6 +202,30 @@ tr.tappable { cursor: pointer; }
 .summary-card h3 { margin: 0 0 var(--space-6); padding-bottom: var(--space-6); border-bottom: var(--border-hairline) solid var(--line); color: var(--ink-strong); }
 .summary-stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-8); }
 .summary-stats > div { display: flex; flex-direction: column; }
+/* Stats tab: titled groups of cards, all the same distance apart */
+.card-group { display: grid; gap: var(--space-12); }
+.card-group > h3 { margin: 0; color: var(--ink-strong); }
+.card-group > .stat-cards { margin-top: 0; }
+.card-group .stat-tile { padding-block: var(--space-14); }
+/* A label and a dot on a line between two ends */
+.scale-card { display: flex; flex-direction: column; text-align: center; }
+.scale-line { position: relative; height: var(--grip-height); margin: var(--space-18) var(--space-8) var(--space-10); border-radius: var(--radius-pill); background: var(--grip); }
+.scale-dot { position: absolute; top: 50%; width: var(--scale-dot-size); height: var(--scale-dot-size); border-radius: var(--radius-pill); background: var(--brand-blue); transform: translate(-50%, -50%); }
+.scale-ends { display: flex; justify-content: space-between; text-align: left; }
+.scale-ends > div:last-child { text-align: right; }
+.scale-ends > div > span { display: block; }
+/* A result in words */
+.verdict-card > span { display: block; }
+.verdict { color: var(--ink-muted); }
+.verdict.good { color: var(--move-up); }
+.verdict.bad { color: var(--move-down); }
+/* Words on the left, one number on the right */
+.highlight-card { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding-inline: var(--space-16); }
+.highlight-card > div { display: flex; flex-direction: column; }
+.highlight-card > div:last-child { flex: none; text-align: right; }
+/* Small print under a thin line; same space above and below the line as .sheet-section */
+.card-note { margin: var(--space-4) 0 0; padding-top: var(--space-16); border-top: var(--border-hairline) solid var(--line); color: var(--ink-muted); text-align: center; }
+.card-note > span { display: block; }
 /* Pills and their table, under a thin line */
 .sheet-section { margin-top: var(--space-16); padding-top: var(--space-16); border-top: var(--border-hairline) solid var(--line); }
 .sheet-section .pills { justify-content: center; margin-bottom: var(--space-16); }

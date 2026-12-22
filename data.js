@@ -48,6 +48,10 @@ export const seasonResults = (year) =>
 export const teamLineups = (year, member) =>
   read('lineups', { year: `eq.${year}`, member: `eq.${member}`, status: 'eq.final' }, 'event_id,dk_points.desc');
 
+// How every team drafted over a season: low-owned and chalk picks, and how they did. One row per team with a lineup.
+export const draftStyles = (year) =>
+  read('draft_styles', { year: `eq.${year}` }, 'member');
+
 // Events where this team's lineup was typed in by the owner (not sent through DraftKings).
 export const manualEntries = (memberId) =>
   read('entries', { member_id: `eq.${memberId}`, dk_entry_id: 'eq.manual', select: 'event_id' }, 'event_id');

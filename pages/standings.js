@@ -1,6 +1,6 @@
-import { seasonStandings, seasonResults, seasonPayouts, schedule, movement, teamLineups, manualEntries } from '../data.js';
+import { seasonStandings, seasonResults, seasonPayouts, schedule, movement, teamLineups, manualEntries, draftStyles } from '../data.js';
 import { num, date, table, tiedRanks, moveColumn, el } from '../ui.js';
-import { openSheet, emptyNote, labeledPicker, panelTabs, pillTabs, statTiles, statCards, summaryCards } from '../sheet.js';
+import { openSheet, emptyNote, labeledPicker, panelTabs, pillTabs, statTiles, statCards, summaryCards, cardGroup, scaleCard, verdictCards, highlightCard, cardNote } from '../sheet.js';
 import config from '../config.js';
 
 export default async function standings({ year }) {
@@ -63,9 +63,9 @@ function profile(r, { rank, winners, year, mine, money }) {
   const statsBox = el('div', {}, emptyNote('Loading stats…'));
   // Lineups load once, the first time they're needed: opening Lineups or Stats, or tapping an event in a list.
   let loading = null;
-  const loadLineups = () => (loading ??= Promise.all([teamLineups(year, r.member), manualEntries(r.member_id)])
-    .then(([rows, manual]) => {
-      const built = lineups(rows, mine, new Set(manual.map((m) => m.event_id)));
+  const loadLineups = () => (loading ??= Promise.all([teamLineups(year, r.member), manualEntries(r.member_id), draftStyles(year)])
+    .then(([rows, manual, styles]) => {
+      const built = lineups(rows, mine, new Set(manual.map((m) => m.event_id)), styles, r.member_id);
       lineupsBox.replaceChildren(...built.content);
       statsBox.replaceChildren(...built.stats);
       return built;
@@ -138,10 +138,43 @@ function profile(r, { rank, winners, year, mine, money }) {
   return tabs;
 }
 
-// The Lineups tab (one event's golfers, picked from a list) and the Stats tab (the two most-picked golfers).
+// Draft Style on the Stats tab: does this team pick golfers few others have, and did it pay off?
+// The definitions live in the draft_styles view; the note below repeats them in words.
+// The league says "low owned", "chalk" and "Chalky" for what the view calls rare, popular and Crowd Favorite.
+// everyone: all teams' rows, to name who is at each end of the line.
+function draftStyleCards(s, everyone) {
+  const tone = { 'Paid off': 'good', Backfired: 'bad' };
+  const verdict = (title, result, points) => {
+    const n = Number(points);
+    const note = n === 0 ? ['Same as', 'the league'] : [`${Math.abs(n).toFixed(1)} DK pts`, `${n < 0 ? 'worse' : 'better'} per pick`];
+    return result ? { title, verdict: result, tone: tone[result] ?? '', note } : { title, verdict: '–', tone: '', note: ['No picks yet'] };
+  };
+  // The left end is the league's highest share of low-owned picks, the right end its lowest.
+  const [low, high] = [Number(s.league_low_share), Number(s.league_high_share)];
+  const position = high > low ? (100 * (high - Number(s.rare_share))) / (high - low) : 50;
+  const holder = (share) => {
+    const names = everyone.filter((o) => Number(o.rare_share) === share).map((o) => o.member);
+    // The % is black and the name gray, so the number stands out.
+    return [el('span', { className: 'stat-value' }, `${Math.round(share)}%`), names.length === 1 ? names[0] : `${names.length} tied`];
+  };
+  const best = s.best_rare_pick;
+  return cardGroup('Draft Style', [
+    scaleCard({ value: s.style === 'Crowd Favorite' ? 'Chalky' : s.style, note: `${Math.round(s.rare_share)}% of picks were low owned`, position, 
+      ends: [['Low owned', [holder(high)[0], ' ', holder(high)[1]]], ['Chalk', [holder(low)[1], ' ', holder(low)[0]]]] }),
+    verdictCards([verdict('Low-owned picks', s.rare_result, s.rare_vs_league), verdict('Chalk picks', s.popular_result, s.popular_vs_league)]),
+    statTiles([{ value: num(s.golfers_used), label: 'Golfers used' }, { value: num(s.solo_picks), label: 'Solo picks' }]),
+    ...(best ? [highlightCard({ label: 'Best low-owned pick', name: best.golfer,
+      detail: `${best.event} · ${best.teams === 1 ? 'Only team to pick him' : `On ${best.teams} teams`}`, value: num(best.points), unit: 'DK pts' })] : []),
+    cardNote(['Low owned: on 3 or fewer teams. Chalk: 25% or more.']),
+  ], { line: true });
+}
+
+// The Lineups tab (one event's golfers, picked from a list) and the Stats tab (the two most-picked golfers, then Draft Style).
 // rows: this team's lineups. mine: its events that count, oldest first. manual: event ids typed in by the owner.
+// styles: every team's row from draft_styles. memberId: this team.
 // Returns { content, stats, select }; select(eventId) shows that event's lineup.
-function lineups(rows, mine, manual) {
+function lineups(rows, mine, manual, styles, memberId) {
+  const style = styles.find((s) => s.member_id === memberId);
   const counted = new Set(mine.map((e) => e.event_id));
   const used = rows.filter((g) => counted.has(g.event_id));
   if (!used.length) return { content: [emptyNote('No lineups yet this season.')], stats: [emptyNote('No stats yet this season.')], select: () => {} };
@@ -187,7 +220,10 @@ function lineups(rows, mine, manual) {
   // The event list, then the event's name (and a Manual badge if the owner typed it in) and the finish, then the lineup.
   const content = [choose.node, el('div', { className: 'lineup-title' }, heading, finish), box];
   const stats = [
-    summaryCards(top.map((t) => ({ title: t.name, stats: [[num(t.picks), 'Picks'], [num(Math.round((t.points / t.picks) * 10) / 10), 'Avg DK pts']] }))),
+    cardGroup('Most Drafted', [
+      summaryCards(top.map((t) => ({ title: t.name, stats: [[num(t.picks), 'Picks'], [num(Math.round((t.points / t.picks) * 10) / 10), 'Avg DK pts']] }))),
+    ]),
+    ...(style ? [draftStyleCards(style, styles)] : []),
   ];
   const select = (id) => { choose.set(id); show(id); };
   return { content, stats, select };
